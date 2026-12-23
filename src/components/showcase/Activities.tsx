@@ -1,0 +1,1056 @@
+import { Fragment, useEffect, useRef, useState } from 'react';
+import { Check, ChevronLeft, ChevronRight, Lightbulb, RotateCcw, X } from 'lucide-react';
+
+/* -------------------------------------------------------------------------- */
+/* 1. Memory Games — Safe Fisher-Yates shuffle & ref-cleaned timeouts         */
+/* -------------------------------------------------------------------------- */
+
+const MEMORY_GLYPHS = [
+  { id: 'circle', label: 'Circle', color: '#582788' },
+  { id: 'triangle', label: 'Triangle', color: '#E0A900' },
+  { id: 'diamond', label: 'Diamond', color: '#3D8A65' },
+  { id: 'square', label: 'Square', color: '#7A49AE' },
+  { id: 'plus', label: 'Plus', color: '#2B0F47' },
+  { id: 'ring', label: 'Ring', color: '#D97706' },
+] as const;
+
+type GlyphId = (typeof MEMORY_GLYPHS)[number]['id'];
+
+function GlyphShape({ id, color }: { id: GlyphId; color: string }) {
+  return (
+    <svg viewBox="0 0 40 40" className="h-9 w-9" aria-hidden="true">
+      {id === 'circle' && <circle cx="20" cy="20" r="11" fill={color} />}
+      {id === 'triangle' && <polygon points="20,8 32,30 8,30" fill={color} />}
+      {id === 'diamond' && <polygon points="20,7 33,20 20,33 7,20" fill={color} />}
+      {id === 'square' && <rect x="9" y="9" width="22" height="22" rx="4" fill={color} />}
+      {id === 'plus' && <path d="M16 8h8v8h8v8h-8v8h-8v-8H8v-8h8V8z" fill={color} />}
+      {id === 'ring' && (
+        <circle cx="20" cy="20" r="10.5" fill="none" stroke={color} strokeWidth="5.5" />
+      )}
+    </svg>
+  );
+}
+
+interface MemoryCard {
+  uid: string;
+  glyph: (typeof MEMORY_GLYPHS)[number];
+}
+
+function createShuffledDeck(): MemoryCard[] {
+  const deck: MemoryCard[] = MEMORY_GLYPHS.flatMap((g) => [
+    { uid: `${g.id}-a`, glyph: g },
+    { uid: `${g.id}-b`, glyph: g },
+  ]);
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  return deck;
+}
+
+export function MemoryPreview() {
+  const [deck, setDeck] = useState<MemoryCard[]>(() => createShuffledDeck());
+  const [flipped, setFlipped] = useState<string[]>([]);
+  const [matched, setMatched] = useState<string[]>([]);
+  const [moves, setMoves] = useState(0);
+  const timerRef = useRef<number | null>(null);
+
+  const clearPendingTimer = () => {
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+  };
+
+  useEffect(() => () => clearPendingTimer(), []);
+
+  const allMatched = matched.length === deck.length;
+
+  const handleFlip = (card: MemoryCard) => {
+    if (timerRef.current !== null) return;
+    if (flipped.includes(card.uid) || matched.includes(card.uid)) return;
+
+    const nextFlipped = [...flipped, card.uid];
+    setFlipped(nextFlipped);
+
+    if (nextFlipped.length === 2) {
+      setMoves((m) => m + 1);
+      const [firstUid, secondUid] = nextFlipped;
+      const first = deck.find((c) => c.uid === firstUid);
+      const second = deck.find((c) => c.uid === secondUid);
+
+      if (first && second && first.glyph.id === second.glyph.id) {
+        setMatched((prev) => [...prev, firstUid, secondUid]);
+        setFlipped([]);
+      } else {
+        timerRef.current = window.setTimeout(() => {
+          setFlipped([]);
+          timerRef.current = null;
+        }, 680);
+      }
+    }
+  };
+
+  const reset = () => {
+    clearPendingTimer();
+    setDeck(createShuffledDeck());
+    setFlipped([]);
+    setMatched([]);
+    setMoves(0);
+  };
+
+  return (
+    <div className="flex flex-col gap-5">
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-[0.9rem] text-ink-secondary">
+          Select two tiles to uncover matching geometric emblems.
+        </p>
+        <button
+          type="button"
+          onClick={reset}
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-border-warm bg-white px-3 py-1.5 text-[0.82rem] font-medium text-purple hover:bg-purple-soft transition-colors"
+        >
+          <RotateCcw className="h-3.5 w-3.5" />
+          Shuffle
+        </button>
+      </div>
+
+      <div className="grid grid-cols-3 sm:grid-cols-4 gap-3 max-w-md mx-auto w-full">
+        {deck.map((card) => {
+          const isOpen = flipped.includes(card.uid) || matched.includes(card.uid);
+          const isMatched = matched.includes(card.uid);
+          return (
+            <button
+              key={card.uid}
+              type="button"
+              onClick={() => handleFlip(card)}
+              aria-label={isOpen ? card.glyph.label : 'Hidden memory tile'}
+              className={`aspect-square rounded-xl border transition-all duration-200 flex items-center justify-center ${
+                isMatched
+                  ? 'border-[#BBD9C8] bg-[#EAF4EE]'
+                  : isOpen
+                    ? 'border-purple bg-white shadow-sm'
+                    : 'border-purple bg-purple hover:bg-purple-hover'
+              }`}
+            >
+              {isOpen ? (
+                <GlyphShape id={card.glyph.id} color={card.glyph.color} />
+              ) : (
+                <span className="h-2.5 w-2.5 rounded-full bg-gold" />
+              )}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="min-h-7 flex items-center justify-center">
+        {allMatched ? (
+          <p className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF4EE] px-3.5 py-1 text-[0.84rem] font-medium text-[#2C6C4D]">
+            <Check className="h-4 w-4" />
+            All six pairs matched in {moves} attempts — nicely observed.
+          </p>
+        ) : (
+          <p className="text-[0.83rem] text-ink-muted">
+            Matched: {matched.length / 2} of {MEMORY_GLYPHS.length} · Attempts: {moves}
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* 2. Dot Joining — Start from dot 1, clear error feedback, closed sailboat   */
+/* -------------------------------------------------------------------------- */
+
+const DOT_POINTS = [
+  { n: 1, x: 168, y: 34, dx: 0, dy: -12, anchor: 'middle' as const },
+  { n: 2, x: 252, y: 146, dx: 12, dy: 4, anchor: 'start' as const },
+  { n: 3, x: 168, y: 146, dx: 11, dy: -10, anchor: 'start' as const },
+  { n: 4, x: 168, y: 174, dx: 11, dy: 16, anchor: 'start' as const },
+  { n: 5, x: 268, y: 174, dx: 12, dy: 4, anchor: 'start' as const },
+  { n: 6, x: 230, y: 218, dx: 8, dy: 17, anchor: 'start' as const },
+  { n: 7, x: 88, y: 218, dx: -8, dy: 17, anchor: 'end' as const },
+  { n: 8, x: 52, y: 174, dx: -12, dy: 4, anchor: 'end' as const },
+  { n: 9, x: 144, y: 174, dx: -11, dy: 16, anchor: 'end' as const },
+  { n: 10, x: 144, y: 74, dx: -12, dy: 0, anchor: 'end' as const },
+  { n: 11, x: 76, y: 146, dx: -12, dy: 4, anchor: 'end' as const },
+  { n: 12, x: 144, y: 146, dx: -10, dy: -11, anchor: 'end' as const },
+];
+
+export function DotJoiningPreview() {
+  const [connected, setConnected] = useState<number[]>([]);
+  const [wrongDot, setWrongDot] = useState<number | null>(null);
+  const [status, setStatus] = useState<'info' | 'warn' | 'done'>('info');
+  const [message, setMessage] = useState<string>('Click dot 1 to begin the path.');
+  const wrongTimerRef = useRef<number | null>(null);
+
+  useEffect(
+    () => () => {
+      if (wrongTimerRef.current !== null) window.clearTimeout(wrongTimerRef.current);
+    },
+    []
+  );
+
+  const complete = connected.length === DOT_POINTS.length;
+  const expected = connected.length + 1;
+
+  const handleDot = (n: number) => {
+    if (complete) return;
+    if (n === expected) {
+      const next = [...connected, n];
+      setConnected(next);
+      setWrongDot(null);
+      if (next.length === DOT_POINTS.length) {
+        setStatus('done');
+        setMessage('Sailboat complete — steady visual tracking!');
+      } else {
+        setStatus('info');
+        setMessage(`Great — now click dot ${next.length + 1}.`);
+      }
+    } else if (n > expected) {
+      setWrongDot(n);
+      setStatus('warn');
+      setMessage(`Oops — connect dot ${expected} before dot ${n}.`);
+      if (wrongTimerRef.current !== null) window.clearTimeout(wrongTimerRef.current);
+      wrongTimerRef.current = window.setTimeout(() => setWrongDot(null), 650);
+    }
+  };
+
+  const reset = () => {
+    if (wrongTimerRef.current !== null) {
+      window.clearTimeout(wrongTimerRef.current);
+      wrongTimerRef.current = null;
+    }
+    setConnected([]);
+    setWrongDot(null);
+    setStatus('info');
+    setMessage('Click dot 1 to begin the path.');
+  };
+
+  const pathPoints = connected
+    .map((n) => DOT_POINTS.find((p) => p.n === n))
+    .filter(Boolean)
+    .map((p) => `${p!.x},${p!.y}`)
+    .join(' ');
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex items-center justify-between gap-3">
+        <p
+          className={`text-[0.9rem] font-medium ${
+            status === 'done'
+              ? 'text-[#2C6C4D]'
+              : status === 'warn'
+                ? 'text-[#9F4300]'
+                : 'text-ink-secondary'
+          }`}
+        >
+          {message}
+        </p>
+        <button
+          type="button"
+          onClick={reset}
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-border-warm bg-white px-3 py-1.5 text-[0.82rem] font-medium text-purple hover:bg-purple-soft transition-colors"
+        >
+          <RotateCcw className="h-3.5 w-3.5" />
+          Restart
+        </button>
+      </div>
+
+      <div className="mx-auto w-full max-w-md rounded-2xl border border-border-warm bg-white p-3 dot-paper">
+        <svg viewBox="0 0 320 250" className="w-full h-auto" role="img" aria-label="Dot joining puzzle canvas">
+          {/* Completed sailboat shapes */}
+          {complete && (
+            <g>
+              <polygon points="168,34 252,146 168,146" fill="#582788" fillOpacity="0.22" stroke="#582788" strokeWidth="2.2" />
+              <polygon points="144,74 76,146 144,146" fill="#F7BE0D" fillOpacity="0.34" stroke="#582788" strokeWidth="2.2" />
+              <polygon points="52,174 268,174 230,218 88,218" fill="#582788" fillOpacity="0.18" stroke="#582788" strokeWidth="2.4" />
+            </g>
+          )}
+          {/* Connected path */}
+          {connected.length > 1 && !complete && (
+            <polyline
+              points={pathPoints}
+              fill="none"
+              stroke="#582788"
+              strokeWidth="2.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          )}
+          {/* Water waves */}
+          <path
+            d="M44 228 Q85 220 125 228 T205 228 T276 228"
+            fill="none"
+            stroke="#C9B7DF"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+          {DOT_POINTS.map((pt) => {
+            const done = connected.includes(pt.n);
+            const isNext = !complete && pt.n === expected;
+            const isWrong = wrongDot === pt.n;
+            return (
+              <g key={pt.n} onClick={() => handleDot(pt.n)} className="cursor-pointer">
+                <circle
+                  cx={pt.x}
+                  cy={pt.y}
+                  r="11"
+                  fill="transparent"
+                />
+                <circle
+                  cx={pt.x}
+                  cy={pt.y}
+                  r="6.5"
+                  fill={isWrong ? '#DF4B38' : done ? '#3D8A65' : isNext ? '#F7BE0D' : '#FFFFFF'}
+                  stroke={isWrong ? '#DF4B38' : done ? '#3D8A65' : isNext ? '#582788' : '#582788'}
+                  strokeWidth="2.2"
+                />
+                <text
+                  x={pt.x + pt.dx}
+                  y={pt.y + pt.dy}
+                  textAnchor={pt.anchor}
+                  className="select-none text-[11px] font-bold"
+                  fill={isWrong ? '#DF4B38' : done ? '#2C6C4D' : '#2B0F47'}
+                >
+                  {pt.n}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+
+      <p className="text-center text-[0.83rem] text-ink-muted">
+        Points joined: {connected.length} of {DOT_POINTS.length}
+      </p>
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* 3. Pattern Recognition — 3 verified multi-round sequences                  */
+/* -------------------------------------------------------------------------- */
+
+type ShapeToken = { shape: 'circle' | 'triangle' | 'square'; color: string; name: string };
+
+const PATTERN_PUZZLES: {
+  prompt: string;
+  explanation: string;
+  hint: string;
+  sequence: ShapeToken[];
+  options: (ShapeToken & { correct: boolean })[];
+}[] = [
+  {
+    prompt: 'Purple circles alternate with another shape. Which token completes the row?',
+    explanation: 'Yes! Purple circle alternates with gold triangle, then green square.',
+    hint: 'Look at every second shape: triangle, square, triangle…',
+    sequence: [
+      { shape: 'circle', color: '#582788', name: 'Purple circle' },
+      { shape: 'triangle', color: '#E0A900', name: 'Gold triangle' },
+      { shape: 'circle', color: '#582788', name: 'Purple circle' },
+      { shape: 'square', color: '#3D8A65', name: 'Green square' },
+      { shape: 'circle', color: '#582788', name: 'Purple circle' },
+      { shape: 'triangle', color: '#E0A900', name: 'Gold triangle' },
+      { shape: 'circle', color: '#582788', name: 'Purple circle' },
+    ],
+    options: [
+      { shape: 'circle', color: '#582788', name: 'Purple circle', correct: false },
+      { shape: 'triangle', color: '#E0A900', name: 'Gold triangle', correct: false },
+      { shape: 'square', color: '#3D8A65', name: 'Green square', correct: true },
+      { shape: 'square', color: '#7A49AE', name: 'Violet square', correct: false },
+    ],
+  },
+  {
+    prompt: 'Spot the repeating group size. Which shape fits the blank slot?',
+    explanation: 'Right! Two purple squares are followed by one gold circle, repeating.',
+    hint: 'Count how many purple squares appear between each gold circle.',
+    sequence: [
+      { shape: 'square', color: '#582788', name: 'Purple square' },
+      { shape: 'square', color: '#582788', name: 'Purple square' },
+      { shape: 'circle', color: '#E0A900', name: 'Gold circle' },
+      { shape: 'square', color: '#582788', name: 'Purple square' },
+      { shape: 'square', color: '#582788', name: 'Purple square' },
+      { shape: 'circle', color: '#E0A900', name: 'Gold circle' },
+      { shape: 'square', color: '#582788', name: 'Purple square' },
+    ],
+    options: [
+      { shape: 'circle', color: '#E0A900', name: 'Gold circle', correct: false },
+      { shape: 'square', color: '#582788', name: 'Purple square', correct: true },
+      { shape: 'triangle', color: '#3D8A65', name: 'Green triangle', correct: false },
+      { shape: 'square', color: '#E0A900', name: 'Gold square', correct: false },
+    ],
+  },
+  {
+    prompt: 'Follow the repeating trio from left to right. What comes next?',
+    explanation: 'Exact match! Triangle → Circle → Square repeats cleanly.',
+    hint: 'Read it aloud in groups of three: triangle, circle, square.',
+    sequence: [
+      { shape: 'triangle', color: '#582788', name: 'Purple triangle' },
+      { shape: 'circle', color: '#E0A900', name: 'Gold circle' },
+      { shape: 'square', color: '#3D8A65', name: 'Green square' },
+      { shape: 'triangle', color: '#582788', name: 'Purple triangle' },
+      { shape: 'circle', color: '#E0A900', name: 'Gold circle' },
+      { shape: 'square', color: '#3D8A65', name: 'Green square' },
+      { shape: 'triangle', color: '#582788', name: 'Purple triangle' },
+    ],
+    options: [
+      { shape: 'circle', color: '#E0A900', name: 'Gold circle', correct: true },
+      { shape: 'square', color: '#3D8A65', name: 'Green square', correct: false },
+      { shape: 'triangle', color: '#582788', name: 'Purple triangle', correct: false },
+      { shape: 'circle', color: '#582788', name: 'Purple circle', correct: false },
+    ],
+  },
+];
+
+function TokenSvg({ shape, color }: { shape: ShapeToken['shape']; color: string }) {
+  return (
+    <svg viewBox="0 0 36 36" className="h-8 w-8" aria-hidden="true">
+      {shape === 'circle' && <circle cx="18" cy="18" r="10" fill={color} />}
+      {shape === 'triangle' && <polygon points="18,7 29,27 7,27" fill={color} />}
+      {shape === 'square' && <rect x="8" y="8" width="20" height="20" rx="4" fill={color} />}
+    </svg>
+  );
+}
+
+export function PatternPreview() {
+  const [puzzleIdx, setPuzzleIdx] = useState(0);
+  const [selected, setSelected] = useState<number | null>(null);
+  const puzzle = PATTERN_PUZZLES[puzzleIdx];
+  const pickedOption = selected !== null ? puzzle.options[selected] : null;
+
+  const go = (dir: -1 | 1) => {
+    setPuzzleIdx((idx) => (idx + dir + PATTERN_PUZZLES.length) % PATTERN_PUZZLES.length);
+    setSelected(null);
+  };
+
+  return (
+    <div className="flex flex-col gap-5">
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-[0.9rem] text-ink-secondary">{puzzle.prompt}</p>
+        <div className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-border-warm bg-white p-1">
+          <button
+            type="button"
+            onClick={() => go(-1)}
+            className="p-1 rounded hover:bg-purple-soft text-purple"
+            aria-label="Previous pattern puzzle"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+          <span className="px-1.5 text-[0.78rem] font-semibold text-purple">
+            {puzzleIdx + 1}/{PATTERN_PUZZLES.length}
+          </span>
+          <button
+            type="button"
+            onClick={() => go(1)}
+            className="p-1 rounded hover:bg-purple-soft text-purple"
+            aria-label="Next pattern puzzle"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-center gap-2.5 rounded-2xl border border-border-warm bg-white px-4 py-6 dot-paper">
+        {puzzle.sequence.map((tok, i) => (
+          <div
+            key={`${puzzleIdx}-${i}`}
+            className="flex h-12 w-12 items-center justify-center rounded-xl border border-border-subtle bg-cream"
+            aria-label={tok.name}
+          >
+            <TokenSvg shape={tok.shape} color={tok.color} />
+          </div>
+        ))}
+        <div
+          className={`flex h-12 w-12 items-center justify-center rounded-xl border-2 border-dashed font-display font-bold text-[1.1rem] ${
+            pickedOption?.correct
+              ? 'border-[#3D8A65] bg-[#EAF4EE]'
+              : 'border-purple bg-purple-soft text-purple'
+          }`}
+          aria-label="Missing pattern slot"
+        >
+          {pickedOption?.correct ? (
+            <TokenSvg shape={pickedOption.shape} color={pickedOption.color} />
+          ) : (
+            '?'
+          )}
+        </div>
+      </div>
+
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-lg mx-auto w-full">
+        {puzzle.options.map((opt, idx) => {
+          const active = selected === idx;
+          return (
+            <button
+              key={opt.name}
+              type="button"
+              onClick={() => setSelected(idx)}
+              className={`flex flex-col items-center gap-2 rounded-xl border px-3 py-3.5 transition-all ${
+                active && opt.correct
+                  ? 'border-[#3D8A65] bg-[#EAF4EE]'
+                  : active && !opt.correct
+                    ? 'border-gold-hover bg-gold-soft'
+                    : 'border-border-warm bg-white hover:border-purple'
+              }`}
+            >
+              <TokenSvg shape={opt.shape} color={opt.color} />
+              <span className="text-[0.78rem] font-medium text-ink-secondary">{opt.name}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="min-h-7 text-center text-[0.87rem]">
+        {pickedOption === null && (
+          <span className="text-ink-muted">Select an option above to check the rule.</span>
+        )}
+        {pickedOption?.correct && (
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF4EE] px-3.5 py-1 font-medium text-[#2C6C4D]">
+            <Check className="h-4 w-4" />
+            {puzzle.explanation}
+          </span>
+        )}
+        {pickedOption && !pickedOption.correct && (
+          <span className="text-gold-ink font-medium">{puzzle.hint}</span>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* 4. Number Puzzles — Live dynamic row & column sum verification             */
+/* -------------------------------------------------------------------------- */
+
+const NUMBER_GRIDS = [
+  {
+    target: 12,
+    cells: [5, 3, 4, 2, null, 4, 5, 3, null] as (number | null)[],
+    answers: { 4: 6, 8: 4 } as Record<number, number>,
+    hint: 'Middle row has 2 + ? + 4 = 12, so ? = 6.',
+  },
+  {
+    target: 10,
+    cells: [4, 3, 3, 2, null, 3, 4, 2, null] as (number | null)[],
+    answers: { 4: 5, 8: 4 } as Record<number, number>,
+    hint: 'Middle column has 3 + ? + 2 = 10, so ? = 5.',
+  },
+  {
+    target: 15,
+    cells: [6, 4, 5, 3, null, 5, 6, 4, null] as (number | null)[],
+    answers: { 4: 7, 8: 5 } as Record<number, number>,
+    hint: 'Last row has 6 + 4 + ? = 15, so ? = 5.',
+  },
+];
+
+export function NumberPuzzlePreview() {
+  const [gridIdx, setGridIdx] = useState(0);
+  const [inputs, setInputs] = useState<Record<number, string>>({});
+  const [showHint, setShowHint] = useState(false);
+
+  const grid = NUMBER_GRIDS[gridIdx];
+
+  const getVal = (index: number): number => {
+    const fixed = grid.cells[index];
+    if (fixed !== null) return fixed;
+    const parsed = parseInt(inputs[index] ?? '', 10);
+    return Number.isFinite(parsed) ? parsed : 0;
+  };
+
+  const rowSums = [0, 1, 2].map(
+    (r) => getVal(r * 3) + getVal(r * 3 + 1) + getVal(r * 3 + 2)
+  );
+  const colSums = [0, 1, 2].map(
+    (c) => getVal(c) + getVal(c + 3) + getVal(c + 6)
+  );
+
+  const allFilled = Object.keys(grid.answers).every((k) => {
+    const v = inputs[Number(k)];
+    return v !== undefined && v.trim() !== '';
+  });
+
+  const allBalanced =
+    allFilled &&
+    rowSums.every((s) => s === grid.target) &&
+    colSums.every((s) => s === grid.target);
+
+  const switchGrid = (dir: -1 | 1) => {
+    setGridIdx((idx) => (idx + dir + NUMBER_GRIDS.length) % NUMBER_GRIDS.length);
+    setInputs({});
+    setShowHint(false);
+  };
+
+  return (
+    <div className="flex flex-col gap-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-[0.9rem] text-ink-secondary">
+          Fill the blank tiles so every row and column adds up to{' '}
+          <strong className="text-purple">{grid.target}</strong>.
+        </p>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setShowHint((h) => !h)}
+            className="inline-flex items-center gap-1 rounded-lg border border-gold-border bg-gold-soft px-2.5 py-1.5 text-[0.8rem] font-medium text-gold-ink"
+          >
+            <Lightbulb className="h-3.5 w-3.5" />
+            Hint
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setInputs({});
+              setShowHint(false);
+            }}
+            className="inline-flex items-center gap-1 rounded-lg border border-border-warm bg-white px-2.5 py-1.5 text-[0.8rem] font-medium text-purple hover:bg-purple-soft"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            Clear
+          </button>
+          <div className="inline-flex items-center gap-0.5 rounded-lg border border-border-warm bg-white p-0.5">
+            <button
+              type="button"
+              onClick={() => switchGrid(-1)}
+              className="p-1 rounded hover:bg-purple-soft text-purple"
+              aria-label="Previous number puzzle"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <span className="px-1 text-[0.76rem] font-semibold text-purple">
+              {gridIdx + 1}/{NUMBER_GRIDS.length}
+            </span>
+            <button
+              type="button"
+              onClick={() => switchGrid(1)}
+              className="p-1 rounded hover:bg-purple-soft text-purple"
+              aria-label="Next number puzzle"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div className="mx-auto grid grid-cols-4 gap-2.5 max-w-xs w-full items-center">
+        {[0, 1, 2].map((r) => (
+          <Fragment key={`row-${r}`}>
+            {[0, 1, 2].map((c) => {
+              const idx = r * 3 + c;
+              const fixed = grid.cells[idx];
+              if (fixed !== null) {
+                return (
+                  <div
+                    key={idx}
+                    className="flex h-14 items-center justify-center rounded-xl border border-border-warm bg-white font-display text-lg font-semibold text-purple-deep"
+                  >
+                    {fixed}
+                  </div>
+                );
+              }
+              const raw = inputs[idx] ?? '';
+              const correct = raw !== '' && Number(raw) === grid.answers[idx];
+              return (
+                <input
+                  key={idx}
+                  type="number"
+                  inputMode="numeric"
+                  min={0}
+                  max={grid.target}
+                  value={raw}
+                  onChange={(e) => {
+                    const v = e.target.value;
+                    if (v === '' || (Number(v) >= 0 && Number(v) <= grid.target)) {
+                      setInputs((prev) => ({ ...prev, [idx]: v }));
+                    }
+                  }}
+                  aria-label={`Missing value row ${r + 1} column ${c + 1}`}
+                  placeholder="?"
+                  className={`h-14 w-full rounded-xl border-2 text-center font-display text-lg font-bold outline-none transition-colors [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none ${
+                    raw === ''
+                      ? 'border-purple bg-purple-soft text-purple-deep'
+                      : correct
+                        ? 'border-[#3D8A65] bg-[#EAF4EE] text-[#2C6C4D]'
+                        : 'border-gold-hover bg-gold-soft text-gold-ink'
+                  }`}
+                />
+              );
+            })}
+            <div
+              key={`rsum-${r}`}
+              className={`flex h-14 items-center justify-center text-[0.78rem] font-semibold ${
+                rowSums[r] === grid.target ? 'text-[#2C6C4D]' : 'text-ink-muted'
+              }`}
+            >
+              {rowSums[r] === grid.target ? `${grid.target} ✓` : `${rowSums[r]}/${grid.target}`}
+            </div>
+          </Fragment>
+        ))}
+
+        {colSums.map((sum, c) => (
+          <div
+            key={`csum-${c}`}
+            className={`text-center text-[0.78rem] font-semibold ${
+              sum === grid.target ? 'text-[#2C6C4D]' : 'text-ink-muted'
+            }`}
+          >
+            {sum === grid.target ? `${grid.target} ✓` : `${sum}/${grid.target}`}
+          </div>
+        ))}
+        <div />
+      </div>
+
+      <div className="min-h-7 text-center text-[0.86rem]">
+        {allBalanced ? (
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF4EE] px-3.5 py-1 font-medium text-[#2C6C4D]">
+            <Check className="h-4 w-4" />
+            Balanced! Every row and column sums to {grid.target}.
+          </span>
+        ) : showHint ? (
+          <span className="text-gold-ink font-medium">{grid.hint}</span>
+        ) : (
+          <span className="text-ink-muted">
+            Watch the live row and column totals update as you type.
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* 5. Logical Challenges — Fixed closure bug + drag-and-drop + live clues     */
+/* -------------------------------------------------------------------------- */
+
+const BLOCKS = [
+  { id: 'purple', label: 'Purple', hex: '#582788' },
+  { id: 'gold', label: 'Gold', hex: '#F7BE0D' },
+  { id: 'sage', label: 'Green', hex: '#3D8A65' },
+] as const;
+
+type BlockId = (typeof BLOCKS)[number]['id'];
+
+export function LogicPreview() {
+  const [slots, setSlots] = useState<(BlockId | null)[]>([null, null, null]);
+  const [activeSlot, setActiveSlot] = useState<number>(0);
+  const [dragBlock, setDragBlock] = useState<BlockId | null>(null);
+
+  const goldIdx = slots.indexOf('gold');
+  const purpleIdx = slots.indexOf('purple');
+  const sageIdx = slots.indexOf('sage');
+
+  // Evaluate each clue independently & accurately once relevant blocks are placed
+  const clue1Pass = goldIdx !== -1 && goldIdx !== 1;
+  const clue1Fail = goldIdx === 1;
+  const clue2Pass = purpleIdx !== -1 && sageIdx !== -1 && sageIdx > purpleIdx;
+  const clue2Fail = purpleIdx !== -1 && sageIdx !== -1 && sageIdx < purpleIdx;
+  const clue3Pass = purpleIdx === 1;
+  const clue3Fail = purpleIdx !== -1 && purpleIdx !== 1;
+
+  const isSolved = clue1Pass && clue2Pass && clue3Pass;
+
+  const assignBlockToSlot = (blockId: BlockId, targetSlot: number) => {
+    const next = slots.map((b) => (b === blockId ? null : b));
+    next[targetSlot] = blockId;
+    setSlots(next);
+    const nextEmpty = next.findIndex((s) => s === null);
+    setActiveSlot(nextEmpty === -1 ? targetSlot : nextEmpty);
+  };
+
+  const handleSlotClick = (idx: number) => {
+    if (slots[idx] !== null && activeSlot === idx) {
+      // Second tap on active filled slot clears it cleanly
+      const next = [...slots];
+      next[idx] = null;
+      setSlots(next);
+      return;
+    }
+    setActiveSlot(idx);
+  };
+
+  const reset = () => {
+    setSlots([null, null, null]);
+    setActiveSlot(0);
+  };
+
+  const clues = [
+    { label: 'Gold is not in the middle.', pass: clue1Pass, fail: clue1Fail },
+    { label: 'Green sits to the right of Purple.', pass: clue2Pass, fail: clue2Fail },
+    { label: 'Purple sits directly between the other two.', pass: clue3Pass, fail: clue3Fail },
+  ];
+
+  return (
+    <div className="flex flex-col gap-5">
+      <div className="flex items-start justify-between gap-3">
+        <ul className="space-y-2 text-[0.88rem]">
+          {clues.map((clue, i) => (
+            <li key={i} className="flex items-center gap-2">
+              <span
+                className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[0.7rem] font-bold ${
+                  clue.pass
+                    ? 'bg-[#EAF4EE] text-[#2C6C4D]'
+                    : clue.fail
+                      ? 'bg-gold-soft text-gold-ink'
+                      : 'bg-purple-soft text-purple'
+                }`}
+              >
+                {clue.pass ? <Check className="h-3 w-3" /> : clue.fail ? <X className="h-3 w-3" /> : i + 1}
+              </span>
+              <span className={clue.pass ? 'text-[#2C6C4D] font-medium' : clue.fail ? 'text-gold-ink' : 'text-ink-secondary'}>
+                {clue.label}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <button
+          type="button"
+          onClick={reset}
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-border-warm bg-white px-3 py-1.5 text-[0.82rem] font-medium text-purple hover:bg-purple-soft transition-colors"
+        >
+          <RotateCcw className="h-3.5 w-3.5" />
+          Reset
+        </button>
+      </div>
+
+      {/* Slots — supports both click-to-select & drop target */}
+      <div className="grid grid-cols-3 gap-3 max-w-md mx-auto w-full">
+        {slots.map((blockId, idx) => {
+          const blk = BLOCKS.find((b) => b.id === blockId);
+          return (
+            <button
+              key={idx}
+              type="button"
+              onClick={() => handleSlotClick(idx)}
+              onDragOver={(e) => e.preventDefault()}
+              onDrop={() => {
+                if (dragBlock) {
+                  assignBlockToSlot(dragBlock, idx);
+                  setDragBlock(null);
+                }
+              }}
+              className={`flex flex-col items-center justify-center gap-2 rounded-xl border-2 p-4 min-h-26.5 transition-all ${
+                activeSlot === idx
+                  ? 'border-purple bg-purple-tint shadow-sm'
+                  : 'border-dashed border-[#D6C6E8] bg-white hover:border-purple'
+              }`}
+            >
+              <span className="text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-ink-muted">
+                Slot {idx + 1}
+              </span>
+              {blk ? (
+                <span className="flex flex-col items-center gap-1">
+                  <span
+                    className="h-9 w-9 rounded-lg shadow-sm"
+                    style={{ backgroundColor: blk.hex }}
+                  />
+                  <span className="text-[0.82rem] font-semibold text-purple-deep">{blk.label}</span>
+                </span>
+              ) : (
+                <span className="text-[0.8rem] text-[#8F80A2]">Drop or click</span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Draggable / clickable token tray */}
+      <div className="flex flex-wrap items-center justify-center gap-2.5">
+        {BLOCKS.map((blk) => {
+          const used = slots.includes(blk.id);
+          return (
+            <button
+              key={blk.id}
+              type="button"
+              draggable
+              onDragStart={() => setDragBlock(blk.id)}
+              onDragEnd={() => setDragBlock(null)}
+              onClick={() => assignBlockToSlot(blk.id, activeSlot)}
+              className={`inline-flex cursor-grab active:cursor-grabbing items-center gap-2 rounded-lg border px-4 py-2 text-[0.86rem] font-medium transition-all ${
+                used
+                  ? 'border-border-warm bg-purple-soft text-purple'
+                  : 'border-[#D6C6E8] bg-white text-purple-deep hover:border-purple shadow-xs'
+              }`}
+            >
+              <span className="h-3.5 w-3.5 rounded" style={{ backgroundColor: blk.hex }} />
+              {blk.label}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="min-h-7 text-center text-[0.86rem]">
+        {isSolved ? (
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF4EE] px-3.5 py-1 font-medium text-[#2C6C4D]">
+            <Check className="h-4 w-4" />
+            All three clues match: Gold · Purple · Green!
+          </span>
+        ) : (
+          <span className="text-ink-muted">
+            Drag any colored tile onto a slot, or click a slot then click a tile.
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* 6. Visual Intelligence — Multi-round with smooth live rotation compare     */
+/* -------------------------------------------------------------------------- */
+
+const VISUAL_ROUNDS = [
+  {
+    instruction: 'Find the tile that matches the Reference simply by rotating it 90° clockwise (not flipped like a mirror).',
+    targetRotate: 90,
+    candidates: [
+      { id: 'a', label: 'Tile A', rotate: 0, flip: true, correct: false },
+      { id: 'b', label: 'Tile B', rotate: 90, flip: false, correct: true },
+      { id: 'c', label: 'Tile C', rotate: 180, flip: true, correct: false },
+      { id: 'd', label: 'Tile D', rotate: 270, flip: true, correct: false },
+    ],
+  },
+  {
+    instruction: 'Round 2: Rotate the Reference 180° — which option is an exact rotation (not mirrored)?',
+    targetRotate: 180,
+    candidates: [
+      { id: 'a', label: 'Tile A', rotate: 90, flip: true, correct: false },
+      { id: 'b', label: 'Tile B', rotate: 180, flip: true, correct: false },
+      { id: 'c', label: 'Tile C', rotate: 180, flip: false, correct: true },
+      { id: 'd', label: 'Tile D', rotate: 0, flip: true, correct: false },
+    ],
+  },
+];
+
+function LShapeGlyph({
+  rotate = 0,
+  flip = false,
+  fill = '#582788',
+  animate = false,
+}: {
+  rotate?: number;
+  flip?: boolean;
+  fill?: string;
+  animate?: boolean;
+}) {
+  return (
+    <svg viewBox="0 0 60 60" className="h-14 w-14" aria-hidden="true">
+      <g
+        style={{
+          transform: `rotate(${rotate}deg) scaleX(${flip ? -1 : 1})`,
+          transformOrigin: '30px 30px',
+          transition: animate ? 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)' : undefined,
+        }}
+      >
+        <path d="M16 12 H28 V34 H46 V46 H16 Z" fill={fill} strokeLinejoin="round" />
+        <circle cx="22" cy="19" r="3.4" fill="#F7BE0D" />
+      </g>
+    </svg>
+  );
+}
+
+export function VisualPreview() {
+  const [roundIdx, setRoundIdx] = useState(0);
+  const [choice, setChoice] = useState<string | null>(null);
+  const [previewRotated, setPreviewRotated] = useState(false);
+
+  const round = VISUAL_ROUNDS[roundIdx];
+  const picked = round.candidates.find((c) => c.id === choice);
+
+  const switchRound = (dir: -1 | 1) => {
+    setRoundIdx((i) => (i + dir + VISUAL_ROUNDS.length) % VISUAL_ROUNDS.length);
+    setChoice(null);
+    setPreviewRotated(false);
+  };
+
+  return (
+    <div className="flex flex-col gap-5">
+      <div className="flex items-start justify-between gap-3">
+        <p className="text-[0.9rem] text-ink-secondary">{round.instruction}</p>
+        <div className="inline-flex shrink-0 items-center gap-0.5 rounded-lg border border-border-warm bg-white p-0.5">
+          <button
+            type="button"
+            onClick={() => switchRound(-1)}
+            className="p-1 rounded hover:bg-purple-soft text-purple"
+            aria-label="Previous visual puzzle"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+          <span className="px-1 text-[0.76rem] font-semibold text-purple">
+            {roundIdx + 1}/{VISUAL_ROUNDS.length}
+          </span>
+          <button
+            type="button"
+            onClick={() => switchRound(1)}
+            className="p-1 rounded hover:bg-purple-soft text-purple"
+            aria-label="Next visual puzzle"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
+
+      <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
+        <button
+          type="button"
+          onClick={() => setPreviewRotated((r) => !r)}
+          className="flex flex-col items-center gap-2 rounded-2xl border border-[#DFD2EE] bg-purple-soft px-7 py-4 hover:border-purple transition-colors"
+          title="Click to rotate reference shape"
+        >
+          <span className="text-[0.72rem] font-semibold uppercase tracking-[0.07em] text-purple">
+            Reference ({previewRotated ? `${round.targetRotate}°` : '0°'})
+          </span>
+          <LShapeGlyph
+            rotate={previewRotated ? round.targetRotate : 0}
+            flip={false}
+            fill="#582788"
+            animate
+          />
+          <span className="text-[0.72rem] text-ink-muted">Tap to test rotation</span>
+        </button>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          {round.candidates.map((cand) => {
+            const active = choice === cand.id;
+            return (
+              <button
+                key={cand.id}
+                type="button"
+                onClick={() => {
+                  setChoice(cand.id);
+                  setPreviewRotated(cand.correct);
+                }}
+                className={`flex flex-col items-center gap-1.5 rounded-xl border p-3.5 transition-all ${
+                  active && cand.correct
+                    ? 'border-[#3D8A65] bg-[#EAF4EE]'
+                    : active && !cand.correct
+                      ? 'border-gold-hover bg-gold-soft'
+                      : 'border-border-warm bg-white hover:border-purple'
+                }`}
+              >
+                <LShapeGlyph rotate={cand.rotate} flip={cand.flip} fill="#6F3CA3" />
+                <span className="text-[0.78rem] font-medium text-ink-secondary">{cand.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="min-h-7 text-center text-[0.86rem]">
+        {!picked && (
+          <span className="text-ink-muted">Follow the golden dot — or tap the Reference tile to check the rotation.</span>
+        )}
+        {picked?.correct && (
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF4EE] px-3.5 py-1 font-medium text-[#2C6C4D]">
+            <Check className="h-4 w-4" />
+            Exact match — {picked.label} rotates {round.targetRotate}° cleanly without flipping.
+          </span>
+        )}
+        {picked && !picked.correct && (
+          <span className="text-gold-ink font-medium">
+            {picked.label} is a mirror image (flipped). Tap the Reference tile to see the true rotation.
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}

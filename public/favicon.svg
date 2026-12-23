@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SharpBrain IQ">
+  <rect width="64" height="64" rx="16" fill="#582788" />
+  <path d="M18 18H31V33L18 46V18Z" fill="#FFFFFF" fill-opacity="0.92" />
+  <path d="M35 18L47 18L39 31H47L33 48L37 35H31L35 18Z" fill="#F7BE0D" />
+</svg>

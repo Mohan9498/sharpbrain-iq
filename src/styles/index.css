@@ -1,0 +1,288 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+  /* Official SharpBrain IQ Logo Palette — Royal Purple & Golden Yellow */
+  --color-purple: #582788;
+  --color-purple-hover: #471E6F;
+  --color-purple-deep: #2B0F47;
+  --color-purple-dark: #1E0933;
+  --color-purple-soft: #F3ECF9;
+  --color-purple-tint: #F9F6FC;
+  --color-purple-border: #E2D6EE;
+
+  --color-gold: #F7BE0D;
+  --color-gold-hover: #E0A900;
+  --color-gold-soft: #FFF7DA;
+  --color-gold-ink: #866100;
+  --color-gold-border: #F2DF99;
+
+  --color-cream: #FCFAFD;
+  --color-cream-deep: #F4EFF9;
+  --color-border-warm: #E4DCEB;
+  --color-border-subtle: #EEE8F4;
+
+  --color-ink: #1F152B;
+  --color-ink-secondary: #4D415B;
+  --color-ink-muted: #6C607B;
+
+  /* Elevation */
+  --shadow-paper: 0 1px 2px rgba(43, 15, 71, 0.05), 0 4px 14px -4px rgba(88, 39, 136, 0.08);
+  --shadow-card: 0 1px 3px rgba(43, 15, 71, 0.05), 0 14px 30px -12px rgba(88, 39, 136, 0.12);
+  --shadow-lift: 0 4px 10px rgba(43, 15, 71, 0.07), 0 22px 44px -14px rgba(88, 39, 136, 0.18);
+  --shadow-stage-glow: 0 0 0 1px rgba(247, 190, 13, 0.55), 0 0 28px rgba(247, 190, 13, 0.25), 0 0 56px rgba(139, 77, 204, 0.32);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-purple);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle dot grid texture for interactive learning workbench */
+.dot-paper {
+  background-image: radial-gradient(rgba(88, 39, 136, 0.12) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Smooth blend for editorial gouache illustrations */
+.illustration-blend {
+  mix-blend-mode: multiply;
+}
+
+/* Tasteful radial glow backdrop for How It Works stage band */
+.how-glow-stage {
+  background:
+    radial-gradient(circle at 20% 25%, rgba(247, 190, 13, 0.15) 0%, transparent 45%),
+    radial-gradient(circle at 80% 70%, rgba(146, 84, 214, 0.28) 0%, transparent 50%),
+    linear-gradient(155deg, #2B0F47 0%, #3E1864 52%, #1E0933 100%);
+}
+
+/* Admin Lunar (Dark) Theme activated by Smoked Optical Glass Theme Switch */
+.admin-dark header {
+  background-color: rgba(16, 19, 29, 0.92);
+  border-color: #232A3B;
+}
+
+.admin-dark header h1 {
+  color: #F4F6FB;
+}
+
+.admin-dark main .bg-white,
+.admin-dark main .bg-cream {
+  background-color: #141824;
+  border-color: #232A3B;
+}
+
+.admin-dark main .bg-cream-deep {
+  background-color: #1B2131;
+}
+
+.admin-dark main .border-border-warm,
+.admin-dark main .border-border-subtle {
+  border-color: #232A3B;
+}
+
+.admin-dark main .text-purple-deep,
+.admin-dark main .text-ink {
+  color: #F3F6FC;
+}
+
+.admin-dark main .text-ink-secondary {
+  color: #C2CAD9;
+}
+
+.admin-dark main .text-ink-muted {
+  color: #8E98AE;
+}
+
+.admin-dark main .text-purple {
+  color: #C4A5F5;
+}
+
+.admin-dark main input,
+.admin-dark main select,
+.admin-dark main textarea {
+  background-color: #0F131E;
+  border-color: #2A3246;
+  color: #F3F6FC;
+}
+
+.admin-dark header a,
+.admin-dark header button[title="Refresh page"] {
+  background-color: #141824;
+  border-color: #2A3246;
+  color: #D7DEF0;
+}
+
+.admin-dark header a:hover,
+.admin-dark header button[title="Refresh page"]:hover {
+  background-color: #1D2334;
+}
+
+.admin-dark main .otp-glass-card {
+  background-color: rgba(20, 24, 36, 0.72);
+  border-color: rgba(196, 165, 245, 0.22);
+  color: #F3F6FC;
+}
+
+.admin-dark main .otp-filled-tile {
+  background-color: #F8FAFC;
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #1E1B4B;
+}
+
+.admin-dark main .otp-caret {
+  background-color: #F7BE0D;
+}
+
+.admin-dark main .otp-autofill-btn {
+  background-color: rgba(88, 39, 136, 0.28);
+  border-color: rgba(196, 165, 245, 0.28);
+}
+
+/* ------------------------------------------------------------------------- */
+/* Smooth Public Page Animations (GPU-only, zero extra JS bundle weight)     */
+/* ------------------------------------------------------------------------- */
+@keyframes sb-clip-up {
+  from {
+    transform: translate3d(0, 108%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sb-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sb-scale-in {
+  from {
+    transform: scale(0.975) translate3d(0, 12px, 0);
+  }
+  to {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sb-page-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sb-drawer-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Masked baseline clip reveal — editorial agency-grade text/button/image entrance */
+.clip-mask {
+  overflow: hidden;
+}
+
+.animate-clip-1 {
+  animation: sb-clip-up 0.62s cubic-bezier(0.16, 1, 0.3, 1) 0.02s both;
+}
+
+.animate-clip-2 {
+  animation: sb-clip-up 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.animate-clip-3 {
+  animation: sb-clip-up 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+}
+
+.animate-clip-4 {
+  animation: sb-clip-up 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.26s both;
+}
+
+.animate-page-in {
+  animation: sb-page-in 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-up {
+  animation: sb-clip-up 0.62s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-up-delay-1 {
+  animation: sb-clip-up 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.animate-hero-up-delay-2 {
+  animation: sb-clip-up 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+.animate-hero-scale {
+  animation: sb-scale-in 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}
+
+.animate-drawer-in {
+  animation: sb-drawer-in 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Smooth CSS grid accordion for expandable dropdown cards */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-panel > div {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-up,
+  .animate-hero-up-delay-1,
+  .animate-hero-up-delay-2,
+  .animate-hero-scale,
+  .animate-float-soft,
+  .animate-drawer-in {
+    animation: none !important;
+  }
+  .accordion-panel {
+    transition: none !important;
+  }
+}
