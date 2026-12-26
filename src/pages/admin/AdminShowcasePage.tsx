@@ -1,13 +1,15 @@
+import { Plus, Trash2 } from 'lucide-react';
 import { useCms } from '../../context/CmsContext';
 import { AdminLayout } from './AdminLayout';
 
 export function AdminShowcasePage() {
-  const { store, updateShowcaseItem } = useCms();
+  const { store, updateShowcaseItem, updateSiteContent } = useCms();
+  const showcaseLinks = store.siteContent.showcaseLinks ?? [];
 
   return (
     <AdminLayout
       title="Interactive Showcase"
-      subtitle="Control which demonstration activities appear on the public website and edit their descriptions."
+      // subtitle="Control which demonstration activities appear on the public website and edit their descriptions."
     >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {store.showcaseItems.map((item) => (
@@ -62,6 +64,82 @@ export function AdminShowcasePage() {
           </div>
         ))}
       </div>
+      <section className="mt-6 rounded-xl border border-border-warm bg-white p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="font-display text-[1.02rem] font-semibold text-purple">
+              Links Below Visual Intelligence
+            </h2>
+            <p className="text-[0.8rem] text-ink-muted">
+              Optional links displayed directly below the Visual Intelligence tab in the Interactive Learning Showcase.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() =>
+              updateSiteContent({
+                showcaseLinks: [
+                  ...showcaseLinks,
+                  { id: `showcase-link-${Date.now()}`, label: '', url: '' },
+                ],
+              })
+            }
+            className="inline-flex items-center gap-1.5 rounded-lg border border-purple-border bg-purple-soft px-3 py-1.5 text-[0.8rem] font-semibold text-purple hover:bg-purple hover:text-white transition-colors cursor-pointer"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            Add Showcase Link
+          </button>
+        </div>
+
+        {showcaseLinks.length > 0 && (
+          <div className="space-y-2.5">
+            {showcaseLinks.map((link, idx) => (
+              <div
+                key={link.id}
+                className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center rounded-lg border border-border-warm bg-cream/60 p-3"
+              >
+                <input
+                  type="text"
+                  aria-label={`Showcase link ${idx + 1} label`}
+                  placeholder="Link title (e.g., Try More Visual Games)"
+                  value={link.label}
+                  onChange={(e) => {
+                    const next = [...showcaseLinks];
+                    next[idx] = { ...link, label: e.target.value };
+                    updateSiteContent({ showcaseLinks: next });
+                  }}
+                  className="sm:col-span-4 rounded-lg border border-[#E0D6EA] bg-white px-3 py-1.5 text-[0.86rem] focus:border-purple focus:outline-none"
+                />
+                <input
+                  type="url"
+                  aria-label={`Showcase link ${idx + 1} URL`}
+                  placeholder="https://example.com"
+                  value={link.url}
+                  onChange={(e) => {
+                    const next = [...showcaseLinks];
+                    next[idx] = { ...link, url: e.target.value };
+                    updateSiteContent({ showcaseLinks: next });
+                  }}
+                  className="sm:col-span-7 rounded-lg border border-[#E0D6EA] bg-white px-3 py-1.5 text-[0.86rem] focus:border-purple focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() =>
+                    updateSiteContent({
+                      showcaseLinks: showcaseLinks.filter((l) => l.id !== link.id),
+                    })
+                  }
+                  aria-label={`Remove showcase link ${idx + 1}`}
+                  className="sm:col-span-1 inline-flex items-center justify-center rounded-lg border border-border-warm bg-white p-2 text-gold-ink hover:bg-gold-soft cursor-pointer"
+                >
+                  <Trash2 className="h-4 w-4" />
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
       <p className="mt-5 text-[0.8rem] text-ink-muted">
         Edits save automatically to local browser storage and update the public showcase immediately.
       </p>

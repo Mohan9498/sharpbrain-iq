@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowDown, Brain, EyeOff, RotateCcw, Sparkles } from 'lucide-react';
+import { ArrowDown, Brain,  RotateCcw, Sparkles } from 'lucide-react';
 import {
   COGNITIVE_PILLARS,
   academicScoreToStandardPosition,
@@ -78,10 +78,10 @@ export function AcademicScorePanel({ score, onScoreChange }: AcademicScorePanelP
                     <Sparkles className="h-3.5 w-3.5 text-gold-ink" />
                     Parent Score Explorer
                   </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-gold-border bg-gold-soft px-3 py-1 text-[0.74rem] font-semibold text-gold-ink">
+                  {/* <span className="inline-flex items-center gap-1.5 rounded-full border border-gold-border bg-gold-soft px-3 py-1 text-[0.74rem] font-semibold text-gold-ink">
                     <EyeOff className="h-3.5 w-3.5" />
                     Not saved · Live preview only
-                  </span>
+                  </span> */}
                 </div>
 
                 <h2 className="font-display text-[1.45rem] sm:text-[2.05rem] font-bold tracking-tight leading-[1.18] text-purple-deep">
@@ -149,6 +149,14 @@ export function AcademicScorePanel({ score, onScoreChange }: AcademicScorePanelP
                   className="w-full accent-purple cursor-pointer"
                 />
 
+                {/* Smooth animated score progress indicator */}
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-purple-soft">
+                  <div
+                    className="h-full rounded-full bg-linear-to-r from-purple via-[#8A56C4] to-gold transition-[width] duration-500 ease-out"
+                    style={{ width: `${safeScore}%` }}
+                  />
+                </div>
+
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-[0.76rem] font-medium text-ink-muted mr-1">Try score:</span>
                   {PRESET_SCORES.map((preset) => {
@@ -158,9 +166,9 @@ export function AcademicScorePanel({ score, onScoreChange }: AcademicScorePanelP
                         key={preset.value}
                         type="button"
                         onClick={() => onScoreChange(preset.value)}
-                        className={`rounded-lg border px-2.5 py-1 text-[0.78rem] font-semibold transition-colors cursor-pointer ${
+                        className={`rounded-lg border px-2.5 py-1 text-[0.78rem] font-semibold transition-all duration-200 active:scale-[0.97] cursor-pointer ${
                           active
-                            ? 'border-purple bg-purple text-gold'
+                            ? 'border-purple bg-purple text-gold shadow-xs'
                             : 'border-purple-border bg-white text-purple-deep hover:border-purple/50 hover:bg-purple-soft'
                         }`}
                       >
@@ -260,7 +268,7 @@ export function AcademicScorePanel({ score, onScoreChange }: AcademicScorePanelP
                       Significantly above
                     </text>
 
-                    {/* Active Score Marker */}
+                    {/* Active Score Marker (smooth glide along curve) */}
                     <line
                       x1={markerX}
                       y1={markerY}
@@ -268,6 +276,7 @@ export function AcademicScorePanel({ score, onScoreChange }: AcademicScorePanelP
                       y2={152}
                       stroke="#F7BE0D"
                       strokeWidth="2"
+                      style={{ transition: 'all 450ms cubic-bezier(0.16, 1, 0.3, 1)' }}
                     />
                     <circle
                       cx={markerX}
@@ -275,6 +284,11 @@ export function AcademicScorePanel({ score, onScoreChange }: AcademicScorePanelP
                       r="9"
                       fill="#F7BE0D"
                       fillOpacity="0.28"
+                      className="animate-milestone-pulse"
+                      style={{
+                        transformOrigin: `${markerX}px ${markerY}px`,
+                        transition: 'all 450ms cubic-bezier(0.16, 1, 0.3, 1)',
+                      }}
                     />
                     <circle
                       cx={markerX}
@@ -283,6 +297,7 @@ export function AcademicScorePanel({ score, onScoreChange }: AcademicScorePanelP
                       fill="#F7BE0D"
                       stroke="#2B0F47"
                       strokeWidth="2"
+                      style={{ transition: 'all 450ms cubic-bezier(0.16, 1, 0.3, 1)' }}
                     />
                   </svg>
                   <p className="mt-1 text-center text-[0.73rem] text-ink-muted">
@@ -315,10 +330,10 @@ export function AcademicScorePanel({ score, onScoreChange }: AcademicScorePanelP
                     return (
                       <div
                         key={pillar.id}
-                        className={`rounded-xl border p-3.5 transition-all ${
+                        className={`rounded-xl border p-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-(--shadow-paper) ${
                           isPrimary
                             ? 'border-purple bg-white shadow-(--shadow-paper)'
-                            : 'border-purple-border/70 bg-white/70 opacity-80'
+                            : 'border-purple-border/70 bg-white/70 opacity-80 hover:opacity-100'
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">

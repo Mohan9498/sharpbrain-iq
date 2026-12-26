@@ -486,7 +486,28 @@
 .animate-stair-boy { animation: stair-boy-struggle 3.6s ease-in-out infinite; }
 .animate-stair-sweat { animation: stair-sweat-pop 3.6s ease-in-out infinite; }
 
+@keyframes sb-milestone-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.45;
+  }
+}
+
+.animate-milestone-pulse {
+  animation: sb-milestone-pulse 2.2s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .animate-clip-1,
+  .animate-clip-2,
+  .animate-clip-3,
+  .animate-clip-4,
+  .animate-page-in,
+  .animate-milestone-pulse,
   .animate-hero-up,
   .animate-hero-up-delay-1,
   .animate-hero-up-delay-2,

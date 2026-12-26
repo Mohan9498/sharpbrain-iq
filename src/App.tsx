@@ -42,9 +42,6 @@ const AdminProgramsPage = lazy(() =>
 const AdminShowcasePage = lazy(() =>
   import('./pages/admin/AdminShowcasePage').then((m) => ({ default: m.AdminShowcasePage }))
 );
-const AdminAqTestPage = lazy(() =>
-  import('./pages/admin/AdminAqTestPage').then((m) => ({ default: m.AdminAqTestPage }))
-);
 const AdminContentPage = lazy(() =>
   import('./pages/admin/AdminContentPage').then((m) => ({ default: m.AdminContentPage }))
 );
@@ -62,7 +59,6 @@ const SECTION_ROUTES = new Set<string>([
   ENDPOINTS.HOW_IT_WORKS,
   ENDPOINTS.BENEFITS,
   ENDPOINTS.SHOWCASE,
-  ENDPOINTS.AQ_TEST,
 ]);
 
 function ScrollToTop() {
@@ -141,14 +137,6 @@ export function App() {
                   }
                 />
                 <Route
-                  path={ENDPOINTS.AQ_TEST}
-                  element={
-                    <PublicLayout>
-                      <HomePage />
-                    </PublicLayout>
-                  }
-                />
-                <Route
                   path={ENDPOINTS.PROGRAM_DETAIL_PATTERN}
                   element={
                     <PublicLayout>
@@ -212,14 +200,6 @@ export function App() {
                   element={
                     <RequireAdmin>
                       <AdminShowcasePage />
-                    </RequireAdmin>
-                  }
-                />
-                <Route
-                  path={ENDPOINTS.ADMIN_AQ_TEST}
-                  element={
-                    <RequireAdmin>
-                      <AdminAqTestPage />
                     </RequireAdmin>
                   }
                 />

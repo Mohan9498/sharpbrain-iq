@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
-import { ArrowRight } from 'lucide-react';
-import { Link, useLocation } from 'react-router-dom';
+// import { Link,ArrowRight } from 'lucide-react';
+import {  useLocation } from 'react-router-dom';
 import { ENDPOINTS } from '../../router/endpoints';
 import brainClean from '../../assets/images/brain-clean.webp';
 import neuroBg from '../../assets/images/neuro-bg.webp';
@@ -43,7 +43,6 @@ export function HomePage() {
     location.pathname === ENDPOINTS.HOW_IT_WORKS ||
     location.pathname === ENDPOINTS.BENEFITS ||
     location.pathname === ENDPOINTS.SHOWCASE ||
-    location.pathname === ENDPOINTS.AQ_TEST ||
     Boolean(location.hash);
 
   const [showBelowFold, setShowBelowFold] = useState<boolean>(hasSectionTarget);
@@ -81,7 +80,6 @@ export function HomePage() {
       [ENDPOINTS.HOW_IT_WORKS]: 'how-it-works',
       [ENDPOINTS.BENEFITS]: 'benefits',
       [ENDPOINTS.SHOWCASE]: 'showcase',
-      [ENDPOINTS.AQ_TEST]: 'aq-test',
     };
     const hashId = location.hash ? location.hash.slice(1) : '';
     const targetId = targetMap[location.pathname] || hashId;
@@ -112,7 +110,7 @@ export function HomePage() {
             fetchPriority="high"
             decoding="sync"
             alt=""
-            className="h-full w-full object-cover object-center"
+            className="animate-bg-drift h-full w-full object-cover object-center will-change-transform"
           />
           <div className="absolute inset-0 bg-[#120724]/42 lg:bg-transparent" />
         </div>
@@ -142,22 +140,22 @@ export function HomePage() {
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
           <div className="max-w-xl lg:max-w-2xl space-y-4 sm:space-y-6">
             <div className="clip-mask">
-              <p className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[0.76rem] sm:text-[0.78rem] font-semibold uppercase tracking-[0.11em] text-gold">
+              <p className="animate-clip-1 inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[0.76rem] sm:text-[0.78rem] font-semibold uppercase tracking-[0.11em] text-gold">
                 <span className="h-2 w-2 rounded-full bg-gold shadow-[0_0_8px_rgba(247,190,13,0.9)]" />
-                <span>IQ Booster Program</span>
+                <span>{siteContent.heroBadge || 'IQ Booster Program'}</span>
                 <span className="text-white/35">·</span>
-                <span className="text-[#E6DAF4]">For Children Aged 1.5 to 8 Years</span>
+                <span className="text-[#E6DAF4]">{siteContent.heroAgeRange || 'For Children Aged 1.5 to 8 Years'}</span>
               </p>
             </div>
 
             <div className="clip-mask">
-              <h1 className="font-display text-[1.85rem] sm:text-[3rem] lg:text-[3.4rem] font-bold tracking-[-0.03em] leading-[1.12] text-white">
+              <h1 className="animate-clip-2 font-display text-[1.85rem] sm:text-[3rem] lg:text-[3.4rem] font-bold tracking-[-0.03em] leading-[1.12] text-white">
                 {siteContent.heroHeading}
               </h1>
             </div>
 
             <div className="clip-mask">
-              <p className="max-w-xl text-[0.98rem] sm:text-[1.08rem] leading-[1.68] text-[#E6DAF4]">
+              <p className="animate-clip-3 max-w-xl text-[0.98rem] sm:text-[1.08rem] leading-[1.68] text-[#E6DAF4]">
                 {siteContent.heroDescription}
               </p>
             </div>
@@ -165,37 +163,36 @@ export function HomePage() {
             <div className="clip-mask">
               <div className="animate-clip-3 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-[0.82rem] sm:text-[0.86rem] font-medium text-white backdrop-blur-xs">
                 <span className="h-1.5 w-1.5 rounded-full bg-gold" />
-                <span>Class Timings: 10:00 AM – 8:00 PM</span>
+                <span>{siteContent.heroTimings || 'Class Timings: 10:00 AM – 8:00 PM'}</span>
               </div>
             </div>
 
-            <div className="clip-mask pt-1">
+            {/* <div className="clip-mask pt-1">
               <div className="animate-clip-4 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-1">
                 <Link
                   to="/get-started"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-gold px-6 py-3.5 text-[0.94rem] font-semibold text-purple-deep transition-all hover:bg-[#ffca28] hover:-translate-y-0.5 shadow-(--shadow-paper)"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-gold px-6 py-3.5 text-[0.94rem] font-semibold text-purple-deep transition-all duration-200 hover:bg-[#ffca28] hover:-translate-y-0.5 active:scale-[0.98] shadow-(--shadow-paper)"
                 >
                   {siteContent.heroPrimaryCta}
                   <ArrowRight className="h-4 w-4 text-purple-deep" />
                 </Link>
                 <a
                   href="#programs"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/10 px-6 py-3.5 text-[0.94rem] font-semibold text-white backdrop-blur-xs transition-all hover:bg-white/18 hover:-translate-y-0.5"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/10 px-6 py-3.5 text-[0.94rem] font-semibold text-white backdrop-blur-xs transition-all duration-200 hover:bg-white/18 hover:-translate-y-0.5 active:scale-[0.98]"
                 >
                   {siteContent.heroSecondaryCta}
                 </a>
               </div>
-            </div>
+            </div> */}
 
             <div className="clip-mask pt-4 mt-2 ">
               <div className="animate-clip-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.82rem] sm:text-[0.84rem] text-[#E6DAF4]">
-                <span>Better Memory &amp; Concentration</span>
-                <span className="hidden sm:inline text-gold/70">·</span>
-                <span>Stronger Thinking Skills</span>
-                <span className="hidden sm:inline text-gold/70">·</span>
-                <span>Early Reading &amp; Writing</span>
-                <span className="hidden sm:inline text-gold/70">·</span>
-                <span>Communication &amp; Creativity</span>
+                {(siteContent.heroHighlights ?? []).map((highlight, idx) => (
+                  <span key={highlight} className="inline-flex items-center gap-x-4">
+                    {idx > 0 && <span className="hidden sm:inline text-gold/70">·</span>}
+                    <span>{highlight}</span>
+                  </span>
+                ))}
               </div>
             </div>
           </div>
@@ -218,7 +215,6 @@ export function HomePage() {
             academicScore={academicScore}
             activeStage={activeStage}
             setActiveStage={setActiveStage}
-            onScoreChange={handleAcademicScoreChange}
           />
         </Suspense>
       ) : (

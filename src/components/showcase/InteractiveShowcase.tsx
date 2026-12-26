@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Eye, GitBranch, Grid2x2, Layers, Shapes, Waypoints } from 'lucide-react';
+import { ArrowUpRight, Eye, GitBranch, Grid2x2, Layers, Shapes, Waypoints } from 'lucide-react';
 import { useCms } from '../../context/CmsContext';
 import type { ShowcaseKey } from '../../types/cms';
 import {
@@ -46,6 +46,18 @@ export function InteractiveShowcase() {
 
   const activeItem =
     enabledItems.find((item) => item.key === activeKey) ?? enabledItems[0];
+
+  const showcaseLinks = (store.siteContent.showcaseLinks ?? [])
+    .map((item) => {
+      const trimmedUrl = item.url.trim();
+      const href = !trimmedUrl
+        ? ''
+        : /^https?:\/\//i.test(trimmedUrl) || trimmedUrl.startsWith('/')
+          ? trimmedUrl
+          : `https://${trimmedUrl}`;
+      return { id: item.id, label: item.label.trim(), href };
+    })
+    .filter((item) => Boolean(item.label && item.href));
 
   if (!activeItem) return null;
 
@@ -95,6 +107,19 @@ export function InteractiveShowcase() {
             </button>
           );
         })}
+
+        {showcaseLinks.map((link) => (
+          <a
+            key={link.id}
+            href={link.href}
+            target={link.href.startsWith('/') ? undefined : '_blank'}
+            rel={link.href.startsWith('/') ? undefined : 'noopener noreferrer'}
+            className="col-span-2 sm:col-span-3 lg:col-span-1 flex items-center justify-between gap-2.5 rounded-xl border border-gold-border bg-gold-soft px-3.5 py-3 lg:px-4 text-[0.86rem] lg:text-[0.92rem] font-semibold text-purple-deep transition-all hover:bg-gold hover:border-gold shadow-xs"
+          >
+            <span className="truncate">{link.label}</span>
+            <ArrowUpRight className="h-4 w-4 shrink-0 text-purple-deep" />
+          </a>
+        ))}
       </div>
 
       {/* Live Preview Canvas */}

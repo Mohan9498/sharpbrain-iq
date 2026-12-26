@@ -8,6 +8,7 @@ interface RevealProps {
   delay?: number;
   y?: number;
   direction?: RevealDirection;
+  once?: boolean;
 }
 
 export function Reveal({
@@ -15,6 +16,7 @@ export function Reveal({
   className = '',
   delay = 0,
   direction = 'up',
+  once = true,
 }: RevealProps) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [visible, setVisible] = useState(() =>
@@ -23,7 +25,14 @@ export function Reveal({
   );
 
   useEffect(() => {
-    if (visible) return;
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      setVisible(true);
+      return;
+    }
+    if (once && visible) return;
     const el = ref.current;
     if (!el || typeof IntersectionObserver === 'undefined') {
       setVisible(true);
@@ -32,17 +41,22 @@ export function Reveal({
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
+        const isIntersecting = Boolean(entries[0]?.isIntersecting);
+        if (once) {
+          if (isIntersecting) {
+            setVisible(true);
+            observer.disconnect();
+          }
+        } else {
+          setVisible(isIntersecting);
         }
       },
-      { threshold: 0.05, rootMargin: '0px 0px -10px 0px' }
+      { threshold: 0.12, rootMargin: once ? '0px 0px -10px 0px' : '-40px 0px -40px 0px' }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [visible]);
+  }, [once, visible]);
 
   const effectiveDelay = Math.min(delay, 0.18);
 
@@ -57,12 +71,13 @@ export function Reveal({
           : 'translate3d(0, 24px, 0)';
 
   return (
-    <div ref={ref} className={`overflow-hidden ${className}`}>
+    <div ref={ref} className={className}>
       <div
+        className={className.includes('h-full') ? 'h-full' : undefined}
         style={{
           opacity: visible ? 1 : 0,
           transform: visible ? 'translate3d(0, 0, 0) scale(1)' : hiddenTransform,
-          transition: `transform 380ms cubic-bezier(0.16, 1, 0.3, 1) ${effectiveDelay}s, opacity 280ms ease ${effectiveDelay}s`,
+          transition: `transform 480ms cubic-bezier(0.16, 1, 0.3, 1) ${effectiveDelay}s, opacity 360ms ease ${effectiveDelay}s`,
           willChange: visible ? 'auto' : 'transform, opacity',
         }}
       >

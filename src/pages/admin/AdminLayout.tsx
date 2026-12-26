@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import {
   BookOpen,
-  ClipboardCheck,
   ExternalLink,
   FileText,
   LayoutDashboard,
@@ -28,7 +27,6 @@ const ADMIN_NAV = [
   { to: ENDPOINTS.ADMIN_OVERVIEW, label: 'Overview', icon: LayoutDashboard, end: true },
   { to: ENDPOINTS.ADMIN_PROGRAMS, label: 'Programs', icon: BookOpen, end: false },
   { to: ENDPOINTS.ADMIN_SHOWCASE, label: 'Learning Showcase', icon: Shapes, end: false },
-  { to: ENDPOINTS.ADMIN_AQ_TEST, label: 'AQ Test', icon: ClipboardCheck, end: false },
   { to: ENDPOINTS.ADMIN_CONTENT, label: 'Website Content', icon: FileText, end: false },
   { to: ENDPOINTS.ADMIN_INQUIRIES, label: 'Inquiries', icon: Mail, end: false },
   { to: ENDPOINTS.ADMIN_ENROLLMENTS, label: 'Enrollments', icon: UserCheck, end: false },
@@ -174,12 +172,12 @@ export function AdminLayout({
   return (
     <div
       data-admin-theme={isDark ? 'dark' : 'light'}
-      className={`min-h-screen flex overflow-x-hidden transition-colors duration-300 ${
+      className={`min-h-screen flex overflow-x-clip transition-colors duration-300 ${
         isDark ? 'admin-dark bg-[#0B0D14] text-[#E5E9F2]' : 'bg-[#F6F2FA]'
       }`}
     >
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-60 lg:flex-col bg-[#230B3B] text-white shrink-0 sticky top-0 h-screen">
+      <aside className="hidden lg:flex lg:w-60 lg:flex-col bg-[#230B3B] text-white shrink-0 sticky top-0 h-screen overflow-y-auto">
         <div className="px-4 py-3.5 border-b border-white/10">
           <Link to={ENDPOINTS.ADMIN_OVERVIEW} aria-label="SharpBrain IQ Admin">
             <BrandLogo variant="light" size="sm" />

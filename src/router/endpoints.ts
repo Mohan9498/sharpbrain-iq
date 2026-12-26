@@ -16,7 +16,6 @@ export const ENDPOINTS = {
   HOW_IT_WORKS: '/how-it-works',
   BENEFITS: '/benefits',
   SHOWCASE: '/showcase',
-  AQ_TEST: '/aq-test',
   CONTACT: '/contact',
   GET_STARTED: '/get-started',
   PRIVACY: '/privacy',
@@ -27,7 +26,6 @@ export const ENDPOINTS = {
   ADMIN_OVERVIEW: '/admin',
   ADMIN_PROGRAMS: '/admin/programs',
   ADMIN_SHOWCASE: '/admin/showcase',
-  ADMIN_AQ_TEST: '/admin/aq-test',
   ADMIN_CONTENT: '/admin/content',
   ADMIN_INQUIRIES: '/admin/inquiries',
   ADMIN_ENROLLMENTS: '/admin/enrollments',
@@ -47,9 +45,6 @@ export const ENDPOINTS = {
 
     SHOWCASE_LIST: '/api/showcase/',
     SHOWCASE_DETAIL: (id: string) => `/api/showcase/${id}/`,
-
-    AQ_QUESTIONS_LIST: '/api/aq-test/questions/',
-    AQ_QUESTION_DETAIL: (id: string) => `/api/aq-test/questions/${id}/`,
 
     SITE_CONTENT: '/api/content/',
 

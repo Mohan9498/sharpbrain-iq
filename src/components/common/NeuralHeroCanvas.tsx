@@ -259,7 +259,7 @@ export function NeuralHeroCanvas() {
     if (prefersReduced) {
       startCanvas();
     } else {
-      startTimer = window.setTimeout(startCanvas, 2600);
+      startTimer = window.setTimeout(startCanvas, 250);
     }
 
     return () => {

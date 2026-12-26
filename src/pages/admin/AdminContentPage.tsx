@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2, Plus, Trash2 } from 'lucide-react';
 import { useCms } from '../../context/CmsContext';
 import type { SiteContent } from '../../types/cms';
 import { AdminLayout } from './AdminLayout';
@@ -32,6 +32,35 @@ export function AdminContentPage() {
           <h2 className="font-display text-[1.05rem] font-semibold text-purple">
             Hero Section
           </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <label className="block space-y-1">
+              <span className="text-[0.82rem] font-medium text-ink-secondary">Hero Badge</span>
+              <input
+                type="text"
+                value={draft.heroBadge}
+                onChange={(e) => setField('heroBadge', e.target.value)}
+                className="w-full rounded-lg border border-[#E0D6EA] px-3.5 py-2 text-[0.9rem]"
+              />
+            </label>
+            <label className="block space-y-1">
+              <span className="text-[0.82rem] font-medium text-ink-secondary">Age Range Label</span>
+              <input
+                type="text"
+                value={draft.heroAgeRange}
+                onChange={(e) => setField('heroAgeRange', e.target.value)}
+                className="w-full rounded-lg border border-[#E0D6EA] px-3.5 py-2 text-[0.9rem]"
+              />
+            </label>
+            <label className="block space-y-1">
+              <span className="text-[0.82rem] font-medium text-ink-secondary">Class Timings Pill</span>
+              <input
+                type="text"
+                value={draft.heroTimings}
+                onChange={(e) => setField('heroTimings', e.target.value)}
+                className="w-full rounded-lg border border-[#E0D6EA] px-3.5 py-2 text-[0.9rem]"
+              />
+            </label>
+          </div>
           <label className="block space-y-1">
             <span className="text-[0.82rem] font-medium text-ink-secondary">Main Heading</span>
             <input
@@ -70,6 +99,47 @@ export function AdminContentPage() {
               />
             </label>
           </div>
+          <label className="block space-y-1">
+            <span className="text-[0.82rem] font-medium text-ink-secondary">
+              Hero Bottom Highlights (one per line)
+            </span>
+            <textarea
+              rows={3}
+              value={(draft.heroHighlights ?? []).join('\n')}
+              onChange={(e) =>
+                setField(
+                  'heroHighlights',
+                  e.target.value.split('\n').map((s) => s.trim()).filter(Boolean)
+                )
+              }
+              className="w-full rounded-lg border border-[#E0D6EA] px-3.5 py-2 text-[0.9rem]"
+            />
+          </label>
+        </section>
+
+        {/* Neuroplasticity */}
+        <section className="rounded-xl border border-border-warm bg-white p-6 space-y-4">
+          <h2 className="font-display text-[1.05rem] font-semibold text-purple">
+            Neuroplasticity Spotlight
+          </h2>
+          <label className="block space-y-1">
+            <span className="text-[0.82rem] font-medium text-ink-secondary">Heading</span>
+            <input
+              type="text"
+              value={draft.neuroHeading}
+              onChange={(e) => setField('neuroHeading', e.target.value)}
+              className="w-full rounded-lg border border-[#E0D6EA] px-3.5 py-2 text-[0.92rem]"
+            />
+          </label>
+          <label className="block space-y-1">
+            <span className="text-[0.82rem] font-medium text-ink-secondary">Description</span>
+            <textarea
+              rows={3}
+              value={draft.neuroDescription}
+              onChange={(e) => setField('neuroDescription', e.target.value)}
+              className="w-full rounded-lg border border-[#E0D6EA] px-3.5 py-2 text-[0.9rem]"
+            />
+          </label>
         </section>
 
         {/* About */}
@@ -115,6 +185,169 @@ export function AdminContentPage() {
               />
             </label>
           </div>
+        </section>
+
+        {/* Why Choose SharpBrain IQ */}
+        <section className="rounded-xl border border-border-warm bg-white p-6 space-y-4">
+          <h2 className="font-display text-[1.05rem] font-semibold text-purple">
+            Why Choose SharpBrain IQ
+          </h2>
+          <label className="block space-y-1">
+            <span className="text-[0.82rem] font-medium text-ink-secondary">Section Heading</span>
+            <input
+              type="text"
+              value={draft.whyHeading}
+              onChange={(e) => setField('whyHeading', e.target.value)}
+              className="w-full rounded-lg border border-[#E0D6EA] px-3.5 py-2 text-[0.92rem]"
+            />
+          </label>
+          <label className="block space-y-1">
+            <span className="text-[0.82rem] font-medium text-ink-secondary">Section Description</span>
+            <textarea
+              rows={2}
+              value={draft.whyDescription}
+              onChange={(e) => setField('whyDescription', e.target.value)}
+              className="w-full rounded-lg border border-[#E0D6EA] px-3.5 py-2 text-[0.9rem]"
+            />
+          </label>
+          <div className="space-y-3 pt-2">
+            {(draft.whyItems ?? []).map((item, idx) => (
+              <div key={item.id} className="rounded-lg border border-border-warm bg-cream/60 p-4 space-y-2.5">
+                <p className="text-[0.76rem] font-semibold uppercase tracking-wider text-purple">
+                  Benefit Card {String(idx + 1).padStart(2, '0')}
+                </p>
+                <input
+                  type="text"
+                  aria-label={`Benefit ${idx + 1} title`}
+                  value={item.title}
+                  onChange={(e) => {
+                    const next = [...draft.whyItems];
+                    next[idx] = { ...item, title: e.target.value };
+                    setField('whyItems', next);
+                  }}
+                  className="w-full rounded-lg border border-[#E0D6EA] bg-white px-3 py-1.5 text-[0.9rem]"
+                />
+                <textarea
+                  rows={2}
+                  aria-label={`Benefit ${idx + 1} description`}
+                  value={item.description}
+                  onChange={(e) => {
+                    const next = [...draft.whyItems];
+                    next[idx] = { ...item, description: e.target.value };
+                    setField('whyItems', next);
+                  }}
+                  className="w-full rounded-lg border border-[#E0D6EA] bg-white px-3 py-1.5 text-[0.86rem]"
+                />
+                <textarea
+                  rows={2}
+                  aria-label={`Benefit ${idx + 1} expanded detail`}
+                  value={item.detail}
+                  onChange={(e) => {
+                    const next = [...draft.whyItems];
+                    next[idx] = { ...item, detail: e.target.value };
+                    setField('whyItems', next);
+                  }}
+                  className="w-full rounded-lg border border-[#E0D6EA] bg-white px-3 py-1.5 text-[0.84rem]"
+                />
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* How It Works & Everyday Benefits */}
+        <section className="rounded-xl border border-border-warm bg-white p-6 space-y-4">
+          <h2 className="font-display text-[1.05rem] font-semibold text-purple">
+            How It Works &amp; Everyday Benefits
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label className="block space-y-1">
+              <span className="text-[0.82rem] font-medium text-ink-secondary">How It Works Heading</span>
+              <input
+                type="text"
+                value={draft.howHeading}
+                onChange={(e) => setField('howHeading', e.target.value)}
+                className="w-full rounded-lg border border-[#E0D6EA] px-3.5 py-2 text-[0.9rem]"
+              />
+            </label>
+            <label className="block space-y-1">
+              <span className="text-[0.82rem] font-medium text-ink-secondary">Benefits Heading</span>
+              <input
+                type="text"
+                value={draft.benefitsHeading}
+                onChange={(e) => setField('benefitsHeading', e.target.value)}
+                className="w-full rounded-lg border border-[#E0D6EA] px-3.5 py-2 text-[0.9rem]"
+              />
+            </label>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label className="block space-y-1">
+              <span className="text-[0.82rem] font-medium text-ink-secondary">How It Works Description</span>
+              <textarea
+                rows={2}
+                value={draft.howDescription}
+                onChange={(e) => setField('howDescription', e.target.value)}
+                className="w-full rounded-lg border border-[#E0D6EA] px-3.5 py-2 text-[0.88rem]"
+              />
+            </label>
+            <label className="block space-y-1">
+              <span className="text-[0.82rem] font-medium text-ink-secondary">Benefits Description</span>
+              <textarea
+                rows={2}
+                value={draft.benefitsDescription}
+                onChange={(e) => setField('benefitsDescription', e.target.value)}
+                className="w-full rounded-lg border border-[#E0D6EA] px-3.5 py-2 text-[0.88rem]"
+              />
+            </label>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            {(draft.howStages ?? []).map((stage, idx) => (
+              <div key={stage.step} className="rounded-lg border border-border-warm bg-cream/60 p-3.5 space-y-2">
+                <span className="text-[0.74rem] font-semibold uppercase tracking-wider text-purple">
+                  Stage {stage.step}
+                </span>
+                <input
+                  type="text"
+                  aria-label={`Stage ${stage.step} title`}
+                  value={stage.title}
+                  onChange={(e) => {
+                    const next = [...draft.howStages];
+                    next[idx] = { ...stage, title: e.target.value };
+                    setField('howStages', next);
+                  }}
+                  className="w-full rounded-lg border border-[#E0D6EA] bg-white px-3 py-1.5 text-[0.88rem]"
+                />
+                <textarea
+                  rows={2}
+                  aria-label={`Stage ${stage.step} description`}
+                  value={stage.description}
+                  onChange={(e) => {
+                    const next = [...draft.howStages];
+                    next[idx] = { ...stage, description: e.target.value };
+                    setField('howStages', next);
+                  }}
+                  className="w-full rounded-lg border border-[#E0D6EA] bg-white px-3 py-1.5 text-[0.84rem]"
+                />
+              </div>
+            ))}
+          </div>
+
+          <label className="block space-y-1 pt-1">
+            <span className="text-[0.82rem] font-medium text-ink-secondary">
+              SharpBrain Staircase Benefit Points (one per line, up to 6)
+            </span>
+            <textarea
+              rows={4}
+              value={(draft.staircaseBenefits ?? []).join('\n')}
+              onChange={(e) =>
+                setField(
+                  'staircaseBenefits',
+                  e.target.value.split('\n').map((s) => s.trim()).filter(Boolean)
+                )
+              }
+              className="w-full rounded-lg border border-[#E0D6EA] px-3.5 py-2 text-[0.9rem]"
+            />
+          </label>
         </section>
 
         {/* Trust & CTA */}
@@ -275,6 +508,76 @@ export function AdminContentPage() {
                 className="w-full rounded-lg border border-[#E0D6EA] px-3.5 py-2 text-[0.9rem] focus:border-purple focus:outline-none"
               />
             </label>
+          </div>
+
+          <div className="pt-3 border-t border-border-subtle space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-[0.84rem] font-semibold text-purple-deep">
+                Additional Footer Links
+              </span>
+              <button
+                type="button"
+                onClick={() =>
+                  setField('customFooterLinks', [
+                    ...(draft.customFooterLinks ?? []),
+                    { id: `footer-${Date.now()}`, label: '', url: '' },
+                  ])
+                }
+                className="inline-flex items-center gap-1.5 rounded-lg border border-purple-border bg-purple-soft px-3 py-1.5 text-[0.8rem] font-semibold text-purple hover:bg-purple hover:text-white transition-colors cursor-pointer"
+              >
+                <Plus className="h-3.5 w-3.5" />
+                Add Footer Link
+              </button>
+            </div>
+
+            {(draft.customFooterLinks ?? []).length > 0 && (
+              <div className="space-y-2.5">
+                {(draft.customFooterLinks ?? []).map((link, idx) => (
+                  <div
+                    key={link.id}
+                    className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center rounded-lg border border-border-warm bg-cream/60 p-3"
+                  >
+                    <input
+                      type="text"
+                      aria-label={`Footer link ${idx + 1} label`}
+                      placeholder="Link label (e.g., Facebook)"
+                      value={link.label}
+                      onChange={(e) => {
+                        const next = [...(draft.customFooterLinks ?? [])];
+                        next[idx] = { ...link, label: e.target.value };
+                        setField('customFooterLinks', next);
+                      }}
+                      className="sm:col-span-4 rounded-lg border border-[#E0D6EA] bg-white px-3 py-1.5 text-[0.86rem] focus:border-purple focus:outline-none"
+                    />
+                    <input
+                      type="url"
+                      aria-label={`Footer link ${idx + 1} URL`}
+                      placeholder="https://example.com"
+                      value={link.url}
+                      onChange={(e) => {
+                        const next = [...(draft.customFooterLinks ?? [])];
+                        next[idx] = { ...link, url: e.target.value };
+                        setField('customFooterLinks', next);
+                      }}
+                      className="sm:col-span-7 rounded-lg border border-[#E0D6EA] bg-white px-3 py-1.5 text-[0.86rem] focus:border-purple focus:outline-none"
+                    />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setField(
+                          'customFooterLinks',
+                          (draft.customFooterLinks ?? []).filter((l) => l.id !== link.id)
+                        )
+                      }
+                      aria-label={`Remove footer link ${idx + 1}`}
+                      className="sm:col-span-1 inline-flex items-center justify-center rounded-lg border border-border-warm bg-white p-2 text-gold-ink hover:bg-gold-soft cursor-pointer"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </section>
 

@@ -48,15 +48,49 @@ export interface ShowcaseItem {
   featured: boolean;
 }
 
+export interface WhyItemContent {
+  id: string;
+  title: string;
+  description: string;
+  detail: string;
+}
+
+export interface HowStageContent {
+  step: string;
+  title: string;
+  description: string;
+}
+
+export interface CustomLinkItem {
+  id: string;
+  label: string;
+  url: string;
+}
+
 export interface SiteContent {
+  heroBadge: string;
+  heroAgeRange: string;
   heroHeading: string;
   heroDescription: string;
+  heroTimings: string;
   heroPrimaryCta: string;
   heroSecondaryCta: string;
+  heroHighlights: string[];
+  neuroHeading: string;
+  neuroDescription: string;
   aboutHeading: string;
   aboutLead: string;
   aboutMission: string;
   aboutVision: string;
+  whyHeading: string;
+  whyDescription: string;
+  whyItems: WhyItemContent[];
+  howHeading: string;
+  howDescription: string;
+  howStages: HowStageContent[];
+  benefitsHeading: string;
+  benefitsDescription: string;
+  staircaseBenefits: string[];
   trustHeading: string;
   trustLead: string;
   finalCtaHeading: string;
@@ -70,6 +104,8 @@ export interface SiteContent {
   whatsappNumber: string;
   instagramUrl: string;
   youtubeUrl: string;
+  customFooterLinks: CustomLinkItem[];
+  showcaseLinks: CustomLinkItem[];
 }
 
 export interface Inquiry {

@@ -11,7 +11,6 @@ const NAV_LINKS = [
   { label: 'Programs', to: ENDPOINTS.PROGRAMS },
   { label: 'How It Works', to: ENDPOINTS.HOW_IT_WORKS },
   { label: 'Benefits', to: ENDPOINTS.BENEFITS },
-  { label: 'AQ Test', to: ENDPOINTS.AQ_TEST },
   { label: 'Contact', to: ENDPOINTS.CONTACT },
 ];
 
@@ -47,7 +46,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-cream text-ink overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-cream text-ink overflow-x-clip">
       <header
         className={`sticky top-0 z-40 w-full transition-colors duration-200 ${
           scrolled
@@ -159,7 +158,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
         )}
       </header>
 
-      <main key={location.pathname} className="flex-1">
+      <main key={location.pathname} className="flex-1 animate-page-in">
         {children}
       </main>
 
@@ -196,7 +195,11 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
                       label: 'YouTube',
                       href: formatExternalUrl(store.siteContent.youtubeUrl),
                     },
-                  ].filter((item) => Boolean(item.href));
+                    ...(store.siteContent.customFooterLinks ?? []).map((item) => ({
+                      label: item.label.trim(),
+                      href: formatExternalUrl(item.url),
+                    })),
+                  ].filter((item) => Boolean(item.label && item.href));
 
                   return socialLinks.map((item) => (
                     <a
@@ -222,24 +225,24 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
               </h2>
               <ul className="space-y-2.5 text-[0.9rem]">
                 <li>
-                  <Link to={ENDPOINTS.HOME} className="text-[#CBBCE0] hover:text-white transition-colors">
+                  <Link to={ENDPOINTS.HOME} className="inline-block text-[#CBBCE0] hover:text-white hover:translate-x-0.5 transition-all">
                     Home
                   </Link>
                 </li>
                 <li>
-                  <Link to={ENDPOINTS.ABOUT} className="text-[#CBBCE0] hover:text-white transition-colors">
+                  <Link to={ENDPOINTS.ABOUT} className="inline-block text-[#CBBCE0] hover:text-white hover:translate-x-0.5 transition-all">
                     About Us
                   </Link>
                 </li>
                 <li>
-                  <Link to={ENDPOINTS.PROGRAMS} className="text-[#CBBCE0] hover:text-white transition-colors">
+                  <Link to={ENDPOINTS.PROGRAMS} className="inline-block text-[#CBBCE0] hover:text-white hover:translate-x-0.5 transition-all">
                     Programs
                   </Link>
                 </li>
                 <li>
                   <Link
                     to={ENDPOINTS.HOW_IT_WORKS}
-                    className="text-[#CBBCE0] hover:text-white transition-colors"
+                    className="inline-block text-[#CBBCE0] hover:text-white hover:translate-x-0.5 transition-all"
                   >
                     How It Works
                   </Link>
@@ -247,13 +250,13 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
                 <li>
                   <Link
                     to={ENDPOINTS.SHOWCASE}
-                    className="text-[#CBBCE0] hover:text-white transition-colors"
+                    className="inline-block text-[#CBBCE0] hover:text-white hover:translate-x-0.5 transition-all"
                   >
                     Learning Showcase
                   </Link>
                 </li>
                 <li>
-                  <Link to={ENDPOINTS.CONTACT} className="text-[#CBBCE0] hover:text-white transition-colors">
+                  <Link to={ENDPOINTS.CONTACT} className="inline-block text-[#CBBCE0] hover:text-white hover:translate-x-0.5 transition-all">
                     Contact
                   </Link>
                 </li>

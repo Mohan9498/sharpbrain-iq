@@ -66,11 +66,23 @@ export const DEFAULT_AQ_QUESTIONS: AqQuestion[] = [
 export const DEFAULT_CMS_STORE: CmsStore = {
   lastUpdated: '2026-12-19T09:00:00.000Z',
   siteContent: {
+    heroBadge: 'IQ Booster Program',
+    heroAgeRange: 'For Children Aged 1.5 to 8 Years',
     heroHeading: "Make Your Child's Brain Potential.",
     heroDescription:
       'Help your child develop stronger memory, concentration, logical thinking, communication and problem-solving skills through engaging early learning activities.',
+    heroTimings: 'Class Timings: 10:00 AM – 8:00 PM',
     heroPrimaryCta: "Start Your Child's Journey",
     heroSecondaryCta: 'Explore Our Programs',
+    heroHighlights: [
+      'Better Memory & Concentration',
+      'Stronger Thinking Skills',
+      'Early Reading & Writing',
+      'Communication & Creativity',
+    ],
+    neuroHeading: 'The Science Behind Growing Minds: Neuroplasticity',
+    neuroDescription:
+      'Neuroplasticity is the brain’s natural ability to adapt, reorganize, and form stronger neural connections through learning and practice—especially during childhood, when thinking habits are actively taking shape.',
     aboutHeading: 'Nurturing Young Minds. Building Brighter Futures.',
     aboutLead:
       'Sharp Brain is an IQ Booster and Early Learning Program thoughtfully designed for children aged 1.5 to 8 years. Through engaging, activity-based sessions, we build essential thinking skills and joyful, independent learning habits.',
@@ -78,6 +90,107 @@ export const DEFAULT_CMS_STORE: CmsStore = {
       'To strengthen memory, concentration, logical thinking, communication, creativity, and problem-solving abilities—alongside early reading, writing, handwriting, and motor skill development.',
     aboutVision:
       'To make learning enjoyable, build stronger minds, and help every child discover their full potential as they prepare for their academic journey.',
+    whyHeading: 'Why Choose SharpBrain IQ?',
+    whyDescription:
+      'We intentionally design for steady thinking habits rather than loud engagement tricks. Every feature supports calm focus, visible growth, and genuine curiosity.',
+    whyItems: [
+      {
+        id: 'interactive-training',
+        title: 'Interactive Brain Training',
+        description:
+          'Hands-on visual and logical exercises keep learners actively reasoning instead of passively watching screens.',
+        detail:
+          'Every activity asks for observation, choice, and checking — turning screen time into calm, active problem-solving.',
+      },
+      {
+        id: 'child-friendly',
+        title: 'Child-Friendly Learning',
+        description:
+          'Calm colours, clear instructions, and unhurried pacing create a welcoming space free from loud distractions.',
+        detail:
+          'No flashing ads, jarring timers, or noisy pop-ups — just clear typography, steady feedback, and breathing room.',
+      },
+      {
+        id: 'structured-skill',
+        title: 'Structured Skill Development',
+        description:
+          'Each program progresses thoughtfully from concrete visual patterns to multi-step abstract challenges.',
+        detail:
+          'Skills build in sequence so learners feel steady competence before stepping up to richer puzzles.',
+      },
+      {
+        id: 'engaging-activities',
+        title: 'Engaging Activities',
+        description:
+          'Short, varied puzzle formats spark curiosity so learners look forward to returning each week.',
+        detail:
+          'Memory matching, dot constellations, shape rotations, and logic deduction keep practice varied and enjoyable.',
+      },
+      {
+        id: 'progress-tracking',
+        title: 'Progress Tracking',
+        description:
+          'Families gain clear, plain-language visibility into completed activities and emerging strengths over time.',
+        detail:
+          'Calm summaries highlight consistency and growing confidence without reducing learning to stressful labels.',
+      },
+      {
+        id: 'personalised-experience',
+        title: 'Personalised Learning Experience',
+        description:
+          'Difficulty and pacing adapt around each learner’s comfort level rather than comparing them to peers.',
+        detail:
+          'Optional hints and flexible session rhythms let curious minds spend extra time wherever they need it most.',
+      },
+      {
+        id: 'future-oriented',
+        title: 'Future-Oriented Development',
+        description:
+          'Builds adaptable thinking habits — observation, patience, and independent reasoning — that serve every subject.',
+        detail:
+          'Strong cognitive foundations support reading comprehension, quantitative fluency, and calm creative confidence.',
+      },
+    ],
+    howHeading: 'A Clear Four-Stage Learning Rhythm',
+    howDescription:
+      'Hover or select any stage below to illuminate how each phase builds calmly toward lasting confidence.',
+    howStages: [
+      {
+        step: '01',
+        title: 'Discover',
+        description:
+          'Begin by exploring which program themes match your learner’s curiosity, interests, and comfort level.',
+      },
+      {
+        step: '02',
+        title: 'Practice',
+        description:
+          'Complete short, focused sessions designed to feel approachable, hands-on, and free from rushed timers.',
+      },
+      {
+        step: '03',
+        title: 'Improve',
+        description:
+          'Gradually step into richer patterns, multi-clue reasoning, and thoughtful self-checking habits.',
+      },
+      {
+        step: '04',
+        title: 'Grow',
+        description:
+          'Carry stronger concentration, curiosity, and quiet problem-solving confidence into everyday learning.',
+      },
+    ],
+    benefitsHeading: 'Skills That Carry Far Beyond the Screen',
+    benefitsDescription:
+      'Consistent, low-pressure cognitive practice supports how learners read, listen, organise ideas, and approach unfamiliar challenges.',
+    staircaseBenefits: [
+      'Better concentration',
+      'Improved memory',
+      'Stronger logical thinking',
+      'Enhanced creativity',
+      'Independent problem-solving',
+      'Improved confidence',
+    ],
     trustHeading: 'Every Child Deserves the Opportunity to Think Bigger.',
     trustLead:
       'Thoughtful cognitive growth takes time, encouragement, and room to explore. Our platform avoids noisy distractions, rushed timers, and rigid labels in favour of calm, meaningful practice.',
@@ -94,6 +207,8 @@ export const DEFAULT_CMS_STORE: CmsStore = {
     whatsappNumber: '919941350646',
     instagramUrl: 'https://www.instagram.com/sharpbrainiq',
     youtubeUrl: 'https://www.youtube.com/@sharpbrainiq',
+    customFooterLinks: [],
+    showcaseLinks: [],
   },
   programs: [
     {

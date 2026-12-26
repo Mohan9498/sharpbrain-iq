@@ -71,11 +71,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sharpbrainiq.example/aq-test</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://sharpbrainiq.example/contact</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
