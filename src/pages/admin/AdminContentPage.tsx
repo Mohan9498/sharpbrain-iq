@@ -24,7 +24,7 @@ export function AdminContentPage() {
   return (
     <AdminLayout
       title="Website Content"
-      subtitle="Edit public headings, editorial copy, call-to-action wording, and contact placeholders."
+      subtitle=""
     >
       <form onSubmit={handleSave} className="space-y-6">
         {/* Hero */}
@@ -231,9 +231,9 @@ export function AdminContentPage() {
             <h2 className="font-display text-[1.05rem] font-semibold text-purple">
               Social Links (Footer)
             </h2>
-            <p className="text-[0.8rem] text-ink-muted mt-0.5">
+            {/* <p className="text-[0.8rem] text-ink-muted mt-0.5">
               These links power the WhatsApp, Instagram, and YouTube buttons in the website footer. Leave a field blank to hide its button.
-            </p>
+            </p> */}
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <label className="block space-y-1">

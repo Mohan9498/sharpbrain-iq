@@ -66,18 +66,18 @@ export const DEFAULT_AQ_QUESTIONS: AqQuestion[] = [
 export const DEFAULT_CMS_STORE: CmsStore = {
   lastUpdated: '2026-12-19T09:00:00.000Z',
   siteContent: {
-    heroHeading: "Unlock Your Child's Brain Potential.",
+    heroHeading: "Make Your Child's Brain Potential.",
     heroDescription:
-      'Help your child develop essential cognitive skills through engaging learning experiences that strengthen logical thinking, memory, concentration, creativity and problem-solving abilities.',
+      'Help your child develop stronger memory, concentration, logical thinking, communication and problem-solving skills through engaging early learning activities.',
     heroPrimaryCta: "Start Your Child's Journey",
     heroSecondaryCta: 'Explore Our Programs',
-    aboutHeading: 'Growing Young Minds. Building Brighter Futures.',
+    aboutHeading: 'Nurturing Young Minds. Building Brighter Futures.',
     aboutLead:
-      'SharpBrain IQ is a children’s cognitive learning platform designed around calm curiosity, structured practice, and thoughtful guidance.',
+      'Sharp Brain is an IQ Booster and Early Learning Program thoughtfully designed for children aged 1.5 to 8 years. Through engaging, activity-based sessions, we build essential thinking skills and joyful, independent learning habits.',
     aboutMission:
-      'To give children a supportive space where foundational thinking habits—focus, reasoning, recall, and creative exploration—are practiced step by step at an thoughtful, steady pace.',
+      'To strengthen memory, concentration, logical thinking, communication, creativity, and problem-solving abilities—alongside early reading, writing, handwriting, and motor skill development.',
     aboutVision:
-      'A generation of young learners who approach unfamiliar questions with patience, curiosity, and confidence in their own reasoning.',
+      'To make learning enjoyable, build stronger minds, and help every child discover their full potential as they prepare for their academic journey.',
     trustHeading: 'Every Child Deserves the Opportunity to Think Bigger.',
     trustLead:
       'Thoughtful cognitive growth takes time, encouragement, and room to explore. Our platform avoids noisy distractions, rushed timers, and rigid labels in favour of calm, meaningful practice.',
@@ -86,12 +86,12 @@ export const DEFAULT_CMS_STORE: CmsStore = {
       'Explore our eight structured programs and request a guided introduction tailored to your learner’s curiosity and pace.',
     finalCtaButton: 'Get Started Today',
     contactEmail: 'hello@sharpbrainiq.example',
-    contactPhone: '+1 (555) 234-8901',
+    contactPhone: '+91 9941350646',
     contactAddress: '240 Learning Commons Way, Suite 300',
-    officeHours: 'Monday – Friday, 9:00 AM – 5:30 PM',
+    officeHours: 'Monday – Friday, 9:00 AM – 8:00 PM',
     footerDescription:
       'Calm, structured cognitive learning programs crafted to help children build lasting habits in reasoning, memory, focus, and creative problem-solving.',
-    whatsappNumber: '919876543210',
+    whatsappNumber: '919941350646',
     instagramUrl: 'https://www.instagram.com/sharpbrainiq',
     youtubeUrl: 'https://www.youtube.com/@sharpbrainiq',
   },

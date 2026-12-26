@@ -202,6 +202,7 @@ function MonthlyBarChart({
 
               <div className="w-full max-w-11.5 flex items-end justify-center gap-1.5 h-full pt-6">
                 <div
+                  role="img"
                   className={`w-1/2 rounded-t-md transition-all duration-300 ${
                     m.inq > 0 ? 'bg-purple' : 'bg-border-subtle'
                   } ${isHovered && m.inq > 0 ? 'bg-purple-hover' : ''}`}
@@ -209,6 +210,7 @@ function MonthlyBarChart({
                   aria-label={`${m.label} inquiries: ${m.inq}`}
                 />
                 <div
+                  role="img"
                   className={`w-1/2 rounded-t-md transition-all duration-300 ${
                     m.enr > 0 ? 'bg-gold' : 'bg-border-subtle'
                   } ${isHovered && m.enr > 0 ? 'bg-gold-hover' : ''}`}

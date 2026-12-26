@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Edit2, Plus, Trash2, X } from 'lucide-react';
+import { CustomSelect } from '../../components/common/CustomSelect';
 import { ProgramIcon } from '../../components/common/ProgramIcon';
 import { useCms } from '../../context/CmsContext';
 import type { Program, ProgramAccent, ProgramIconName } from '../../types/cms';
@@ -243,54 +244,60 @@ export function AdminProgramsPage() {
               </label>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <label className="block space-y-1">
-                  <span className="text-[0.82rem] font-medium text-purple">Icon</span>
-                  <select
+                <div className="block space-y-1">
+                  <span className="block text-[0.82rem] font-medium text-purple">Icon</span>
+                  <CustomSelect
                     value={editing.iconName}
-                    onChange={(e) =>
-                      setEditing({ ...editing, iconName: e.target.value as ProgramIconName })
+                    onChange={(val) =>
+                      setEditing({ ...editing, iconName: val as ProgramIconName })
                     }
-                    className="w-full rounded-lg border border-[#E0D6EA] px-3 py-2 text-[0.9rem] focus:border-purple focus:outline-none"
-                  >
-                    <option value="compass">Compass</option>
-                    <option value="layers">Layers</option>
-                    <option value="gitBranch">Logic Branch</option>
-                    <option value="target">Target</option>
-                    <option value="grid">Grid</option>
-                    <option value="sparkles">Sparkles</option>
-                    <option value="puzzle">Puzzle</option>
-                    <option value="eye">Eye</option>
-                  </select>
-                </label>
-                <label className="block space-y-1">
-                  <span className="text-[0.82rem] font-medium text-purple">Accent Tone</span>
-                  <select
+                    ariaLabel="Icon"
+                    buttonClassName="py-2 text-[0.9rem] rounded-lg"
+                    options={[
+                      { value: 'compass', label: 'Compass' },
+                      { value: 'layers', label: 'Layers' },
+                      { value: 'gitBranch', label: 'Logic Branch' },
+                      { value: 'target', label: 'Target' },
+                      { value: 'grid', label: 'Grid' },
+                      { value: 'sparkles', label: 'Sparkles' },
+                      { value: 'puzzle', label: 'Puzzle' },
+                      { value: 'eye', label: 'Eye' },
+                    ]}
+                  />
+                </div>
+                <div className="block space-y-1">
+                  <span className="block text-[0.82rem] font-medium text-purple">Accent Tone</span>
+                  <CustomSelect
                     value={editing.accent}
-                    onChange={(e) =>
-                      setEditing({ ...editing, accent: e.target.value as ProgramAccent })
+                    onChange={(val) =>
+                      setEditing({ ...editing, accent: val as ProgramAccent })
                     }
-                    className="w-full rounded-lg border border-[#E0D6EA] px-3 py-2 text-[0.9rem] focus:border-purple focus:outline-none"
-                  >
-                    <option value="navy">Royal Purple</option>
-                    <option value="slate">Deep Violet</option>
-                    <option value="lavender">Soft Lavender</option>
-                    <option value="coral">Golden Yellow</option>
-                    <option value="sage">Fresh Green</option>
-                  </select>
-                </label>
-                <label className="block space-y-1">
-                  <span className="text-[0.82rem] font-medium text-purple">Status</span>
-                  <select
+                    ariaLabel="Accent Tone"
+                    buttonClassName="py-2 text-[0.9rem] rounded-lg"
+                    options={[
+                      { value: 'navy', label: 'Royal Purple' },
+                      { value: 'slate', label: 'Deep Violet' },
+                      { value: 'lavender', label: 'Soft Lavender' },
+                      { value: 'coral', label: 'Golden Yellow' },
+                      { value: 'sage', label: 'Fresh Green' },
+                    ]}
+                  />
+                </div>
+                <div className="block space-y-1">
+                  <span className="block text-[0.82rem] font-medium text-purple">Status</span>
+                  <CustomSelect
                     value={editing.status}
-                    onChange={(e) =>
-                      setEditing({ ...editing, status: e.target.value as 'published' | 'draft' })
+                    onChange={(val) =>
+                      setEditing({ ...editing, status: val as 'published' | 'draft' })
                     }
-                    className="w-full rounded-lg border border-[#E0D6EA] px-3 py-2 text-[0.9rem] focus:border-purple focus:outline-none"
-                  >
-                    <option value="published">Published</option>
-                    <option value="draft">Draft</option>
-                  </select>
-                </label>
+                    ariaLabel="Status"
+                    buttonClassName="py-2 text-[0.9rem] rounded-lg"
+                    options={[
+                      { value: 'published', label: 'Published' },
+                      { value: 'draft', label: 'Draft' },
+                    ]}
+                  />
+                </div>
               </div>
 
               <label className="block space-y-1">

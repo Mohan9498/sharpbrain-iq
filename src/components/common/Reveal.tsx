@@ -37,24 +37,24 @@ export function Reveal({
           observer.disconnect();
         }
       },
-      { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
+      { threshold: 0.05, rootMargin: '0px 0px -10px 0px' }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
   }, [visible]);
 
-  const effectiveDelay = Math.min(delay, 0.28);
+  const effectiveDelay = Math.min(delay, 0.18);
 
   // Subtle masked clip-up reveal matching editorial agency motion
   const hiddenTransform =
     direction === 'scale'
-      ? 'translate3d(0, 28px, 0) scale(0.97)'
+      ? 'translate3d(0, 20px, 0) scale(0.98)'
       : direction === 'left'
-        ? 'translate3d(-18px, 24px, 0)'
+        ? 'translate3d(-14px, 18px, 0)'
         : direction === 'right'
-          ? 'translate3d(18px, 24px, 0)'
-          : 'translate3d(0, 100%, 0)';
+          ? 'translate3d(14px, 18px, 0)'
+          : 'translate3d(0, 24px, 0)';
 
   return (
     <div ref={ref} className={`overflow-hidden ${className}`}>
@@ -62,7 +62,7 @@ export function Reveal({
         style={{
           opacity: visible ? 1 : 0,
           transform: visible ? 'translate3d(0, 0, 0) scale(1)' : hiddenTransform,
-          transition: `transform 620ms cubic-bezier(0.16, 1, 0.3, 1) ${effectiveDelay}s, opacity 420ms ease ${effectiveDelay}s`,
+          transition: `transform 380ms cubic-bezier(0.16, 1, 0.3, 1) ${effectiveDelay}s, opacity 280ms ease ${effectiveDelay}s`,
           willChange: visible ? 'auto' : 'transform, opacity',
         }}
       >

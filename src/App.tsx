@@ -5,13 +5,29 @@ import { RequireAdmin } from './components/layout/RequireAdmin';
 import { AuthProvider } from './context/AuthContext';
 import { CmsProvider } from './context/CmsContext';
 import { ENDPOINTS } from './router/endpoints';
-import { AboutPage } from './pages/public/AboutPage';
-import { ContactPage } from './pages/public/ContactPage';
-import { GetStartedPage } from './pages/public/GetStartedPage';
 import { HomePage } from './pages/public/HomePage';
-import { PrivacyPolicyPage, TermsPage } from './pages/public/LegalPages';
-import { ProgramDetailPage } from './pages/public/ProgramDetailPage';
-import { ProgramsPage } from './pages/public/ProgramsPage';
+
+const AboutPage = lazy(() =>
+  import('./pages/public/AboutPage').then((m) => ({ default: m.AboutPage }))
+);
+const ContactPage = lazy(() =>
+  import('./pages/public/ContactPage').then((m) => ({ default: m.ContactPage }))
+);
+const GetStartedPage = lazy(() =>
+  import('./pages/public/GetStartedPage').then((m) => ({ default: m.GetStartedPage }))
+);
+const PrivacyPolicyPage = lazy(() =>
+  import('./pages/public/LegalPages').then((m) => ({ default: m.PrivacyPolicyPage }))
+);
+const TermsPage = lazy(() =>
+  import('./pages/public/LegalPages').then((m) => ({ default: m.TermsPage }))
+);
+const ProgramDetailPage = lazy(() =>
+  import('./pages/public/ProgramDetailPage').then((m) => ({ default: m.ProgramDetailPage }))
+);
+const ProgramsPage = lazy(() =>
+  import('./pages/public/ProgramsPage').then((m) => ({ default: m.ProgramsPage }))
+);
 
 // Code-split Admin CMS routes so public visitors only load public pages
 const AdminLoginPage = lazy(() =>

@@ -6,28 +6,78 @@ import { Check, ChevronLeft, ChevronRight, Lightbulb, RotateCcw, X } from 'lucid
 /* -------------------------------------------------------------------------- */
 
 const MEMORY_GLYPHS = [
-  { id: 'circle', label: 'Circle', color: '#582788' },
-  { id: 'triangle', label: 'Triangle', color: '#E0A900' },
-  { id: 'diamond', label: 'Diamond', color: '#3D8A65' },
-  { id: 'square', label: 'Square', color: '#7A49AE' },
-  { id: 'plus', label: 'Plus', color: '#2B0F47' },
-  { id: 'ring', label: 'Ring', color: '#D97706' },
+  { id: 'fan', label: 'Fan' },
+  { id: 'car', label: 'Car' },
+  { id: 'cup', label: 'Cup' },
+  { id: 'bus', label: 'Bus' },
+  { id: 'cat', label: 'Cat' },
+  { id: 'bag', label: 'Bag' },
 ] as const;
 
 type GlyphId = (typeof MEMORY_GLYPHS)[number]['id'];
 
-function GlyphShape({ id, color }: { id: GlyphId; color: string }) {
+function GlyphShape({ id }: { id: GlyphId }) {
   return (
-    <svg viewBox="0 0 40 40" className="h-9 w-9" aria-hidden="true">
-      {id === 'circle' && <circle cx="20" cy="20" r="11" fill={color} />}
-      {id === 'triangle' && <polygon points="20,8 32,30 8,30" fill={color} />}
-      {id === 'diamond' && <polygon points="20,7 33,20 20,33 7,20" fill={color} />}
-      {id === 'square' && <rect x="9" y="9" width="22" height="22" rx="4" fill={color} />}
-      {id === 'plus' && <path d="M16 8h8v8h8v8h-8v8h-8v-8H8v-8h8V8z" fill={color} />}
-      {id === 'ring' && (
-        <circle cx="20" cy="20" r="10.5" fill="none" stroke={color} strokeWidth="5.5" />
-      )}
-    </svg>
+    <div className="flex flex-col items-center justify-center gap-1">
+      <svg viewBox="0 0 40 40" className="h-9 w-9" aria-hidden="true">
+        {id === 'fan' && (
+          <>
+            <circle cx="20" cy="17" r="3" fill="#F7BE0D" stroke="#582788" strokeWidth="1.6" />
+            <ellipse cx="20" cy="9.5" rx="3" ry="5.5" fill="#582788" />
+            <ellipse cx="26.5" cy="20.8" rx="5.5" ry="3" transform="rotate(-30 26.5 20.8)" fill="#582788" />
+            <ellipse cx="13.5" cy="20.8" rx="5.5" ry="3" transform="rotate(30 13.5 20.8)" fill="#582788" />
+            <path d="M20 20v12M14 33h12" stroke="#2B0F47" strokeWidth="2.4" strokeLinecap="round" />
+          </>
+        )}
+        {id === 'car' && (
+          <>
+            <path d="M8 21l3-7h14l4 7h3a2 2 0 0 1 2 2v5H6v-5a2 2 0 0 1 2-2z" fill="#582788" />
+            <path d="M12.5 15.5h5v4.5h-6.5l1.5-4.5zm7 0h4.8l2 4.5h-6.8v-4.5z" fill="#F2EBF9" />
+            <circle cx="12.5" cy="28.5" r="3.4" fill="#F7BE0D" stroke="#2B0F47" strokeWidth="1.8" />
+            <circle cx="27.5" cy="28.5" r="3.4" fill="#F7BE0D" stroke="#2B0F47" strokeWidth="1.8" />
+          </>
+        )}
+        {id === 'cup' && (
+          <>
+            <path d="M10 14h15v9.5a6.5 6.5 0 0 1-6.5 6.5h-2a6.5 6.5 0 0 1-6.5-6.5V14z" fill="#582788" />
+            <path d="M25 16.5h3a3 3 0 0 1 0 6h-3" fill="none" stroke="#582788" strokeWidth="2.5" strokeLinecap="round" />
+            <path d="M14.5 10c0-1.8 1.8-2.2 1.8-4M19.5 10c0-1.8 1.8-2.2 1.8-4" fill="none" stroke="#F7BE0D" strokeWidth="2" strokeLinecap="round" />
+          </>
+        )}
+        {id === 'bus' && (
+          <>
+            <rect x="6" y="10" width="28" height="17" rx="3.5" fill="#F7BE0D" stroke="#582788" strokeWidth="2" />
+            <rect x="9.5" y="13.5" width="6" height="6" rx="1" fill="#FFFFFF" stroke="#582788" strokeWidth="1.2" />
+            <rect x="17" y="13.5" width="6" height="6" rx="1" fill="#FFFFFF" stroke="#582788" strokeWidth="1.2" />
+            <rect x="24.5" y="13.5" width="6" height="6" rx="1" fill="#FFFFFF" stroke="#582788" strokeWidth="1.2" />
+            <circle cx="12.5" cy="28.5" r="3.2" fill="#582788" />
+            <circle cx="27.5" cy="28.5" r="3.2" fill="#582788" />
+          </>
+        )}
+        {id === 'cat' && (
+          <>
+            <polygon points="10,16 12,7 18,13" fill="#582788" />
+            <polygon points="30,16 28,7 22,13" fill="#582788" />
+            <circle cx="20" cy="22" r="10" fill="#FFF8DD" stroke="#582788" strokeWidth="2.2" />
+            <circle cx="16.5" cy="20.5" r="1.5" fill="#2B0F47" />
+            <circle cx="23.5" cy="20.5" r="1.5" fill="#2B0F47" />
+            <polygon points="20,23.5 18.2,21.8 21.8,21.8" fill="#F7BE0D" />
+            <path d="M8 22h4M8 25h4M28 22h4M28 25h4" stroke="#582788" strokeWidth="1.4" strokeLinecap="round" />
+          </>
+        )}
+        {id === 'bag' && (
+          <>
+            <path d="M15 13v-2a5 5 0 0 1 10 0v2" fill="none" stroke="#582788" strokeWidth="2.4" strokeLinecap="round" />
+            <rect x="9" y="13" width="22" height="19" rx="4" fill="#582788" />
+            <path d="M9 19h22" stroke="#F7BE0D" strokeWidth="2.4" />
+            <rect x="17" y="17.5" width="6" height="4" rx="1" fill="#F7BE0D" />
+          </>
+        )}
+      </svg>
+      <span className="font-display text-[0.72rem] font-semibold text-purple-deep capitalize">
+        {id}
+      </span>
+    </div>
   );
 }
 
@@ -100,22 +150,22 @@ export function MemoryPreview() {
   };
 
   return (
-    <div className="flex flex-col gap-5">
-      <div className="flex items-center justify-between gap-3">
+    <div className="flex flex-col gap-1">
+      <div className="flex items-center justify-between ">
         <p className="text-[0.9rem] text-ink-secondary">
-          Select two tiles to uncover matching geometric emblems.
+          Select two tiles to uncover matching picture pairs (fan, car, cup, bus, cat, bag).
         </p>
         <button
           type="button"
           onClick={reset}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-border-warm bg-white px-3 py-1.5 text-[0.82rem] font-medium text-purple hover:bg-purple-soft transition-colors"
+          className="inline-flex shrink-0 items-center gap-0.5 rounded-lg border border-border-warm bg-white px-3 py-1.5 text-[0.82rem] font-medium text-purple hover:bg-purple-soft transition-colors"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           Shuffle
         </button>
       </div>
 
-      <div className="grid grid-cols-3 sm:grid-cols-4 gap-3 max-w-md mx-auto w-full">
+      <div className="grid grid-cols-3 sm:grid-cols-4 gap-4 max-w-md mx-auto w-full">
         {deck.map((card) => {
           const isOpen = flipped.includes(card.uid) || matched.includes(card.uid);
           const isMatched = matched.includes(card.uid);
@@ -134,7 +184,7 @@ export function MemoryPreview() {
               }`}
             >
               {isOpen ? (
-                <GlyphShape id={card.glyph.id} color={card.glyph.color} />
+                <GlyphShape id={card.glyph.id} />
               ) : (
                 <span className="h-2.5 w-2.5 rounded-full bg-gold" />
               )}
@@ -993,7 +1043,7 @@ export function VisualPreview() {
         <button
           type="button"
           onClick={() => setPreviewRotated((r) => !r)}
-          className="flex flex-col items-center gap-2 rounded-2xl border border-[#DFD2EE] bg-purple-soft px-7 py-4 hover:border-purple transition-colors"
+          className="flex flex-col items-center gap-2 rounded-2xl border border-purple-border bg-purple-soft px-7 py-4 hover:border-purple transition-colors"
           title="Click to rotate reference shape"
         >
           <span className="text-[0.72rem] font-semibold uppercase tracking-[0.07em] text-purple">

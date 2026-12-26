@@ -18,29 +18,42 @@ export function AboutPage() {
 
   return (
     <div>
-      <section className="bg-cream py-16 sm:py-20 border-b border-border-subtle">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <section className="bg-white py-10 sm:py-16 border-b border-border-subtle">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <Reveal className="lg:col-span-6 space-y-5">
-            <p className="text-[0.76rem] font-semibold uppercase tracking-[0.11em] text-purple">
-              About SharpBrain IQ
+            <p className="inline-flex items-center gap-2 text-[0.76rem] font-semibold uppercase tracking-[0.11em] text-purple">
+              <span className="h-2 w-2 rounded-full bg-gold" />
+              About Sharp Brain
             </p>
-            <h1 className="font-display text-[2.2rem] sm:text-[2.8rem] font-bold tracking-[-0.03em] leading-[1.12] text-purple">
-              {siteContent.aboutHeading}
+            <h1 className="font-display text-[2.2rem] sm:text-[2.75rem] font-bold tracking-[-0.03em] leading-[1.12] text-purple-deep">
+              Nurturing Young Minds, Building Brighter Futures.
             </h1>
-            <p className="text-[1.04rem] leading-[1.68] text-ink-secondary">
-              {siteContent.aboutLead}
+            <p className="text-[1.02rem] leading-[1.7] text-ink-secondary">
+              Sharp Brain is an IQ Booster and Early Learning Program designed for children aged{' '}
+              <strong className="font-semibold text-purple-deep">1.5 to 8 years</strong>. Our program focuses on developing essential skills through engaging and activity-based learning.
             </p>
+            <p className="text-[0.98rem] leading-[1.68] text-ink-secondary">
+              We help children strengthen their{' '}
+              <strong className="font-semibold text-purple-deep">memory, concentration, logical thinking, communication, creativity, and problem-solving abilities</strong>{' '}
+              while building confidence and independent learning habits. Our activities also support early reading, writing, handwriting, and overall cognitive and motor skill development.
+            </p>
+            <div className="rounded-xl border border-gold-border bg-gold-soft/70 px-5 py-4">
+              <p className="text-[0.94rem] leading-relaxed text-purple-deep">
+                <strong className="font-display font-bold text-purple">Our Goal:</strong>{' '}
+                To make learning enjoyable, build stronger minds, and help every child discover their potential.
+              </p>
+            </div>
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
                 to="/programs"
                 className="inline-flex items-center gap-2 rounded-lg bg-purple px-5 py-3 text-[0.92rem] font-semibold text-white hover:bg-purple-hover transition-colors"
               >
                 Explore Programs
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4 text-gold" />
               </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 rounded-lg border border-[#D4C3E6] bg-white px-5 py-3 text-[0.92rem] font-semibold text-purple hover:bg-cream-deep transition-colors"
+                className="inline-flex items-center gap-2 rounded-lg border border-purple-border bg-white px-5 py-3 text-[0.92rem] font-semibold text-purple hover:bg-purple-soft transition-colors"
               >
                 Contact Our Team
               </Link>
@@ -52,7 +65,9 @@ export function AboutPage() {
               src={aboutFlatlay}
               width={1152}
               height={864}
-              loading="lazy"
+              loading="eager"
+              fetchPriority="high"
+              decoding="sync"
               alt="Overhead flat-lay of wooden tangrams, abacus, magnifying glass, and geometric tiles"
               className="w-full h-auto rounded-2xl"
             />

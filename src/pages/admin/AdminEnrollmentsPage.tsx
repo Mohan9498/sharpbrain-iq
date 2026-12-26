@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Trash2 } from 'lucide-react';
+import { CustomSelect } from '../../components/common/CustomSelect';
 import { useCms } from '../../context/CmsContext';
 import type { EnrollmentRequest } from '../../types/cms';
 import { AdminLayout } from './AdminLayout';
@@ -24,16 +25,16 @@ export function AdminEnrollmentsPage() {
   return (
     <AdminLayout
       title="Enrollment Requests"
-      subtitle="Track parent requests submitted through the Get Started form."
+      // subtitle="Track parent requests submitted through the Get Started form."
     >
       <div className="space-y-5">
-        <div className="inline-flex flex-wrap gap-1 rounded-xl border border-border-warm bg-white p-1">
+        <div className="flex flex-wrap sm:flex-nowrap w-full sm:w-auto sm:inline-flex items-center gap-1 rounded-xl border border-border-warm bg-white p-1">
           {STATUS_TABS.map((tab) => (
             <button
               key={tab}
               type="button"
               onClick={() => setFilter(tab)}
-              className={`rounded-lg px-3.5 py-1.5 text-[0.84rem] font-medium capitalize transition-colors ${
+              className={`shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[0.78rem] sm:px-3 sm:text-[0.82rem] font-medium capitalize transition-colors ${
                 filter === tab
                   ? 'bg-purple text-white'
                   : 'text-ink-secondary hover:bg-cream-deep'
@@ -58,14 +59,14 @@ export function AdminEnrollmentsPage() {
             {items.map((enr) => (
               <article
                 key={enr.id}
-                className="rounded-xl border border-border-warm bg-white p-5 space-y-3"
+                className="min-w-0 rounded-xl border border-border-warm bg-white p-4 sm:p-5 space-y-3"
               >
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <h2 className="font-display text-[1.04rem] font-semibold text-purple-deep">
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <h2 className="font-display text-[1.04rem] font-semibold text-purple-deep wrap-anywhere">
                       {enr.childFirstName} — {enr.programName}
                     </h2>
-                    <p className="text-[0.83rem] text-ink-muted">
+                    <p className="text-[0.83rem] leading-relaxed text-ink-muted wrap-anywhere">
                       Parent: {enr.parentName} · {enr.parentEmail}
                       {enr.phone ? ` · ${enr.phone}` : ''} ·{' '}
                       {new Date(enr.createdAt).toLocaleString(undefined, {
@@ -74,26 +75,29 @@ export function AdminEnrollmentsPage() {
                       })}
                     </p>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <select
+                  <div className="flex w-full sm:w-auto items-center justify-between sm:justify-end gap-2 pt-1 sm:pt-0">
+                    <CustomSelect
                       value={enr.status}
-                      onChange={(e) =>
+                      onChange={(val) =>
                         updateEnrollment(enr.id, {
-                          status: e.target.value as EnrollmentRequest['status'],
+                          status: val as EnrollmentRequest['status'],
                         })
                       }
-                      aria-label={`Status for ${enr.childFirstName}`}
-                      className="rounded-lg border border-border-warm bg-cream px-2.5 py-1.5 text-[0.8rem] font-medium text-purple"
-                    >
-                      <option value="new">New</option>
-                      <option value="contacted">Contacted</option>
-                      <option value="scheduled">Scheduled</option>
-                      <option value="archived">Archived</option>
-                    </select>
+                      ariaLabel={`Status for ${enr.childFirstName}`}
+                      menuAlign="left"
+                      className="flex-1 sm:flex-initial sm:min-w-34"
+                      buttonClassName="py-1.5 px-3 text-[0.8rem] rounded-lg"
+                      options={[
+                        { value: 'new', label: 'New' },
+                        { value: 'contacted', label: 'Contacted' },
+                        { value: 'scheduled', label: 'Scheduled' },
+                        { value: 'archived', label: 'Archived' },
+                      ]}
+                    />
                     <button
                       type="button"
                       onClick={() => deleteEnrollment(enr.id)}
-                      className="rounded-lg border border-border-warm p-1.5 text-gold-ink hover:bg-gold-soft"
+                      className="shrink-0 rounded-lg border border-border-warm p-2 text-gold-ink hover:bg-gold-soft"
                       aria-label={`Delete enrollment for ${enr.childFirstName}`}
                     >
                       <Trash2 className="h-4 w-4" />
@@ -102,7 +106,7 @@ export function AdminEnrollmentsPage() {
                 </div>
 
                 {enr.notes && (
-                  <p className="text-[0.88rem] text-ink-secondary rounded-lg bg-cream px-3.5 py-2.5">
+                  <p className="text-[0.88rem] text-ink-secondary rounded-lg bg-cream px-3.5 py-2.5 wrap-anywhere">
                     <strong className="text-purple">Parent note:</strong> {enr.notes}
                   </p>
                 )}
@@ -117,7 +121,7 @@ export function AdminEnrollmentsPage() {
                     onChange={(e) =>
                       updateEnrollment(enr.id, { internalNote: e.target.value })
                     }
-                    placeholder="Add internal scheduling or call notes…"
+                    placeholder="Add follow-up or call notes…"
                     className="w-full rounded-lg border border-border-warm px-3 py-1.5 text-[0.85rem] focus:border-purple focus:outline-none"
                   />
                 </label>

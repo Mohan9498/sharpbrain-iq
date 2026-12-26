@@ -22,6 +22,7 @@ export function AdminShowcasePage() {
                 </p>
                 <input
                   type="text"
+                  aria-label={`${item.key} activity title`}
                   value={item.title}
                   onChange={(e) => updateShowcaseItem(item.id, { title: e.target.value })}
                   className="mt-1 font-display text-[1.08rem] font-semibold text-purple bg-transparent border-b border-transparent focus:border-purple focus:outline-none w-full"

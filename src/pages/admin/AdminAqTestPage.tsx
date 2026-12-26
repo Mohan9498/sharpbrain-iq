@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { CheckCircle2, Plus, RotateCcw, Save, Trash2 } from 'lucide-react';
+import { CustomSelect } from '../../components/common/CustomSelect';
 import { useCms } from '../../context/CmsContext';
 import type { AqArea, AqQuestion } from '../../types/cms';
 import { AdminLayout } from './AdminLayout';
@@ -130,18 +131,16 @@ export function AdminAqTestPage() {
                   <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-purple text-[0.76rem] font-bold text-gold">
                     {idx + 1}
                   </span>
-                  <select
+                  <CustomSelect
                     value={q.area}
-                    onChange={(e) => handleFieldChange(q.id, 'area', e.target.value as AqArea)}
-                    aria-label={`Category for question ${idx + 1}`}
-                    className="rounded-lg border border-[#E0D6EA] bg-cream px-2.5 py-1 text-[0.8rem] font-medium text-purple-deep focus:border-purple focus:outline-none"
-                  >
-                    {AREA_OPTIONS.map((area) => (
-                      <option key={area} value={area}>
-                        {area}
-                      </option>
-                    ))}
-                  </select>
+                    onChange={(val) => handleFieldChange(q.id, 'area', val as AqArea)}
+                    ariaLabel={`Category for question ${idx + 1}`}
+                    buttonClassName="py-1.5 px-3 text-[0.8rem] rounded-lg"
+                    options={AREA_OPTIONS.map((area) => ({
+                      value: area,
+                      label: area,
+                    }))}
+                  />
                 </div>
 
                 <button

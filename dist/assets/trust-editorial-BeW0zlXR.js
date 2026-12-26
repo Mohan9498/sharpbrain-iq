@@ -1,0 +1,1 @@
+var e=`/assets/about-flatlay-BG6poz-7.webp`,t=`/assets/trust-editorial-WmUWOlqy.webp`;export{e as n,t};

@@ -16,25 +16,11 @@ function mobilePerfPlugin(): Plugin {
 
         // 1. Preload the hashed hero LCP WebP image on byte 1 (eliminates LCP request discovery delay)
         const heroAsset = Object.keys(bundle).find(
-          (key) => key.includes('founder-portrait-opt') && key.endsWith('.webp')
+          (key) => key.includes('neuro-bg') && key.endsWith('.webp')
         )
         if (heroAsset) {
           const preloadTag = `<link rel="preload" as="image" type="image/webp" href="/${heroAsset}" fetchpriority="high" />`
           result = result.replace('</head>', `    ${preloadTag}\n  </head>`)
-        }
-
-        // 2. Inline the single compact CSS bundle (eliminates render-blocking CSS request on Slow 4G)
-        const cssAssetKey = Object.keys(bundle).find(
-          (key) => key.startsWith('assets/index-') && key.endsWith('.css')
-        )
-        if (cssAssetKey) {
-          const cssAsset = bundle[cssAssetKey]
-          if (cssAsset && cssAsset.type === 'asset' && typeof cssAsset.source === 'string') {
-            const linkRegex = new RegExp(`<link[^>]*href="/${cssAssetKey.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"[^>]*>`)
-            if (linkRegex.test(result)) {
-              result = result.replace(linkRegex, `<style>${cssAsset.source}</style>`)
-            }
-          }
         }
 
         return result

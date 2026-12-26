@@ -52,6 +52,7 @@ export function BrandLogo({ variant = 'dark', size = 'md', transparent = false }
         src={logoImg}
         width={360}
         height={167}
+        fetchPriority="high"
         decoding="async"
         alt="SharpBrain IQ — IQ Booster Program"
         className={imgClass}

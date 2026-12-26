@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { CustomSelect } from '../../components/common/CustomSelect';
 import { useCms } from '../../context/CmsContext';
 import { usePageMeta } from '../../hooks/usePageMeta';
 
@@ -58,9 +59,9 @@ export function GetStartedPage() {
   };
 
   return (
-    <div className="bg-cream py-16 sm:py-20">
-      <div className="mx-auto max-w-3xl px-5 sm:px-8">
-        <div className="text-center max-w-xl mx-auto mb-10 space-y-3">
+    <div className="bg-cream py-10 sm:py-16">
+      <div className="mx-auto max-w-3xl px-4 sm:px-8">
+        <div className="text-center max-w-xl mx-auto mb-8 sm:mb-10 space-y-3">
           <p className="text-[0.76rem] font-semibold uppercase tracking-[0.11em] text-purple">
             Start Your Child&apos;s Journey
           </p>
@@ -72,7 +73,7 @@ export function GetStartedPage() {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-border-warm bg-white p-7 sm:p-10 shadow-(--shadow-card)">
+        <div className="rounded-2xl border border-border-warm bg-white p-5 sm:p-10 shadow-(--shadow-card)">
           {submitted ? (
             <div className="py-10 text-center space-y-4">
               <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#EAF4EE] text-[#3D8A65]">
@@ -122,22 +123,20 @@ export function GetStartedPage() {
                   />
                 </label>
 
-                <label className="block space-y-1.5">
-                  <span className="text-[0.84rem] font-medium text-purple-deep">
+                <div className="block space-y-1.5">
+                  <span className="block text-[0.84rem] font-medium text-purple-deep">
                     Program of Interest
                   </span>
-                  <select
+                  <CustomSelect
                     value={programSlug}
-                    onChange={(e) => setProgramSlug(e.target.value)}
-                    className="w-full rounded-lg border border-[#E0D6EA] bg-cream px-3.5 py-2.5 text-[0.92rem] focus:border-purple focus:bg-white focus:outline-none"
-                  >
-                    {publishedPrograms.map((p) => (
-                      <option key={p.id} value={p.slug}>
-                        {p.title}
-                      </option>
-                    ))}
-                  </select>
-                </label>
+                    onChange={setProgramSlug}
+                    ariaLabel="Program of Interest"
+                    options={publishedPrograms.map((p) => ({
+                      value: p.slug,
+                      label: p.title,
+                    }))}
+                  />
+                </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#F0EAF6]">

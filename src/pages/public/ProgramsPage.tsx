@@ -1,13 +1,19 @@
-import { useState } from 'react';
-import { ChevronDown, Search } from 'lucide-react';
+import { Suspense, lazy, useState } from 'react';
+import { ChevronDown } from 'lucide-react';
 import { ProgramIcon } from '../../components/common/ProgramIcon';
 import { Reveal } from '../../components/common/Reveal';
 import { useCms } from '../../context/CmsContext';
 import { usePageMeta } from '../../hooks/usePageMeta';
 
+const ProgramMiniGame = lazy(() =>
+  import('../../components/programs/ProgramMiniGame').then((m) => ({
+    default: m.ProgramMiniGame,
+  }))
+);
+
 export function ProgramsPage() {
   const { store } = useCms();
-  const [query, setQuery] = useState('');
+  const [query] = useState('');
   const [expandedPrograms, setExpandedPrograms] = useState<Record<string, boolean>>({});
 
   usePageMeta({
@@ -35,8 +41,8 @@ export function ProgramsPage() {
     });
 
   return (
-    <div className="bg-cream py-16 sm:py-20">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+    <div className="bg-cream py-10 sm:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl space-y-3">
             <p className="text-[0.76rem] font-semibold uppercase tracking-[0.11em] text-purple">
@@ -50,7 +56,7 @@ export function ProgramsPage() {
             </p>
           </div>
 
-          <div className="relative w-full md:w-72">
+          {/* <div className="relative w-full md:w-72">
             <Search className="h-4 w-4 text-[#8E7DA4] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
@@ -59,7 +65,7 @@ export function ProgramsPage() {
               placeholder="Search programs or skills…"
               className="w-full rounded-xl border border-border-warm bg-white pl-10 pr-4 py-2.5 text-[0.9rem] text-ink placeholder:text-[#8E7DA4] focus:border-purple focus:outline-none"
             />
-          </div>
+          </div> */}
         </Reveal>
 
         {filtered.length === 0 ? (
@@ -72,15 +78,15 @@ export function ProgramsPage() {
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-start">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {filtered.map((program) => {
               const isExpanded = Boolean(expandedPrograms[program.id]);
               return (
                 <article
                   key={program.id}
-                  className="group flex flex-col rounded-2xl border border-border-warm bg-white p-6 transition-all hover:-translate-y-0.5 hover:border-purple/40 hover:shadow-(--shadow-card)"
+                  className="group flex h-full flex-col rounded-2xl border border-border-warm bg-white p-6 transition-all hover:-translate-y-0.5 hover:border-purple/40 hover:shadow-(--shadow-card)"
                 >
-                  <div className="mb-5 flex items-start justify-between gap-3">
+                  <div className="mb-5 flex items-start justify-between gap-3 ">
                     <ProgramIcon name={program.iconName} accent={program.accent} size="md" />
                     <button
                       type="button"
@@ -111,8 +117,8 @@ export function ProgramsPage() {
                   </h2>
                   <p
                     id={`directory-program-summary-${program.id}`}
-                    className={`text-[0.9rem] leading-relaxed text-ink-secondary mb-5 ${
-                      isExpanded ? '' : 'line-clamp-2'
+                    className={`text-[0.9rem] leading-relaxed text-ink-secondary mb-4 ${
+                      isExpanded ? 'min-h-24' : 'line-clamp-2'
                     }`}
                   >
                     {program.summary}
@@ -125,6 +131,21 @@ export function ProgramsPage() {
                       </li>
                     ))}
                   </ul>
+                  <div className="accordion-panel mt-auto" data-open={isExpanded ? 'true' : 'false'}>
+                    <div>
+                      {isExpanded && (
+                        <div className="mt-3 pt-3 border-t border-border-subtle">
+                          <Suspense
+                            fallback={
+                              <div className="h-36 rounded-xl border border-border-warm bg-cream/70" />
+                            }
+                          >
+                            <ProgramMiniGame slug={program.slug} />
+                          </Suspense>
+                        </div>
+                      )}
+                    </div>
+                  </div>
                 </article>
               );
             })}

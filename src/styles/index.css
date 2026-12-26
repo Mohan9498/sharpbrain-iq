@@ -4,25 +4,25 @@
   --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
 
-  /* Official SharpBrain IQ Logo Palette — Royal Purple & Golden Yellow */
+  /* Official SharpBrain IQ 60-30-10 Palette: 60% White · 30% Purple · 10% Yellow */
   --color-purple: #582788;
   --color-purple-hover: #471E6F;
   --color-purple-deep: #2B0F47;
   --color-purple-dark: #1E0933;
-  --color-purple-soft: #F3ECF9;
-  --color-purple-tint: #F9F6FC;
-  --color-purple-border: #E2D6EE;
+  --color-purple-soft: #F2EBF9;
+  --color-purple-tint: #F8F4FC;
+  --color-purple-border: #DFD2EE;
 
   --color-gold: #F7BE0D;
   --color-gold-hover: #E0A900;
-  --color-gold-soft: #FFF7DA;
-  --color-gold-ink: #866100;
-  --color-gold-border: #F2DF99;
+  --color-gold-soft: #FFF8DD;
+  --color-gold-ink: #825D00;
+  --color-gold-border: #F2DB8A;
 
-  --color-cream: #FCFAFD;
-  --color-cream-deep: #F4EFF9;
-  --color-border-warm: #E4DCEB;
-  --color-border-subtle: #EEE8F4;
+  --color-cream: #FFFFFF;
+  --color-cream-deep: #F2EBF9;
+  --color-border-warm: #E5DCEF;
+  --color-border-subtle: #EFE9F5;
 
   --color-ink: #1F152B;
   --color-ink-secondary: #4D415B;
@@ -118,10 +118,25 @@
 
 .admin-dark main input,
 .admin-dark main select,
-.admin-dark main textarea {
+.admin-dark main textarea,
+.admin-dark main [role="combobox"] {
   background-color: #0F131E;
   border-color: #2A3246;
   color: #F3F6FC;
+}
+
+.admin-dark main .sb-select-menu {
+  background-color: #141824;
+  border-color: #2A3246;
+}
+
+.admin-dark main .sb-select-menu button {
+  color: #D7DEF0;
+}
+
+.admin-dark main .sb-select-menu button:hover {
+  background-color: #1D2334;
+  color: #FFFFFF;
 }
 
 .admin-dark header a,
@@ -273,13 +288,235 @@
   overflow: hidden;
 }
 
+@keyframes sb-brain-breathe {
+  0%, 100% {
+    transform: translateY(-50%) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(calc(-50% - 5px)) scale(1.024);
+    opacity: 0.92;
+  }
+}
+
+@keyframes sb-halo-pulse {
+  0%, 100% {
+    opacity: 0.55;
+    transform: translateY(-50%) scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateY(-50%) scale(1.08);
+  }
+}
+
+@keyframes sb-bg-drift {
+  0%, 100% {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+.animate-brain-breathe {
+  animation: sb-brain-breathe 6.5s ease-in-out infinite;
+}
+
+.animate-halo-pulse {
+  animation: sb-halo-pulse 5.2s ease-in-out infinite;
+}
+
+.animate-bg-drift {
+  animation: sb-bg-drift 18s ease-in-out infinite;
+}
+
+/* Lightweight animated mini-games inside Learning Program cards */
+@keyframes pg-pop {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.16); opacity: 1; }
+}
+@keyframes pg-reveal {
+  0%, 25% { opacity: 0.15; transform: rotate(45deg) scale(0.5); }
+  55%, 85% { opacity: 1; transform: rotate(45deg) scale(1); }
+  100% { opacity: 0.15; transform: rotate(45deg) scale(0.5); }
+}
+@keyframes pg-flip {
+  0%, 100% { transform: perspective(220px) rotateY(0deg); border-color: rgba(88, 39, 136, 0.25); }
+  40%, 60% { transform: perspective(220px) rotateY(18deg) scale(1.06); border-color: #F7BE0D; background-color: #FFF8DD; }
+}
+@keyframes pg-trace {
+  0% { stroke-dashoffset: 130; }
+  65%, 90% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 130; }
+}
+@keyframes pg-maze {
+  0% { stroke-dashoffset: 190; }
+  65%, 90% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 190; }
+}
+@keyframes pg-pulse {
+  0%, 100% { transform: scale(1); transform-origin: center; }
+  50% { transform: scale(1.18); transform-origin: center; }
+}
+@keyframes pg-ring {
+  0%, 100% { transform: scale(0.95); opacity: 0.45; }
+  50% { transform: scale(1.08); opacity: 0.9; }
+}
+@keyframes pg-focus {
+  0%, 100% { transform: translate(-8px, -4px); }
+  33% { transform: translate(7px, -3px); }
+  66% { transform: translate(0, 0) scale(1.22); }
+}
+@keyframes pg-slide-r {
+  0%, 100% { transform: translateX(0); }
+  45%, 65% { transform: translateX(3px); }
+}
+@keyframes pg-slide-l {
+  0%, 100% { transform: translateX(0); }
+  45%, 65% { transform: translateX(-3px); }
+}
+@keyframes pg-answer {
+  0%, 30% { transform: scale(0.92); opacity: 0.72; }
+  55%, 85% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(0.92); opacity: 0.72; }
+}
+@keyframes pg-tangram-a {
+  0%, 100% { transform: translate(-20px, 6px) rotate(0deg); }
+  50% { transform: translate(-8px, -4px) rotate(12deg); }
+}
+@keyframes pg-tangram-b {
+  0%, 100% { transform: translate(18px, -8px) scale(0.95); }
+  50% { transform: translate(6px, 4px) scale(1.1); }
+}
+@keyframes pg-tangram-c {
+  0%, 100% { transform: translate(2px, 12px) rotate(45deg); }
+  50% { transform: translate(14px, -6px) rotate(90deg); }
+}
+@keyframes pg-rotate {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(72deg); }
+}
+
+.animate-pg-pop { animation: pg-pop 2.4s ease-in-out infinite; }
+.animate-pg-reveal { animation: pg-reveal 2.8s ease-in-out infinite; }
+.animate-pg-flip { animation: pg-flip 3.2s ease-in-out infinite; }
+.animate-pg-trace { animation: pg-trace 3s ease-in-out infinite; }
+.animate-pg-maze { animation: pg-maze 3.6s ease-in-out infinite; }
+.animate-pg-pulse { animation: pg-pulse 2s ease-in-out infinite; }
+.animate-pg-ring { animation: pg-ring 2.6s ease-in-out infinite; }
+.animate-pg-focus { animation: pg-focus 3.2s ease-in-out infinite; }
+.animate-pg-slide-r { animation: pg-slide-r 2.6s ease-in-out infinite; }
+.animate-pg-slide-l { animation: pg-slide-l 2.6s ease-in-out infinite; }
+.animate-pg-answer { animation: pg-answer 2.6s ease-in-out infinite; }
+.animate-pg-tangram-a { animation: pg-tangram-a 3.4s ease-in-out infinite; }
+.animate-pg-tangram-b { animation: pg-tangram-b 3.4s ease-in-out infinite; }
+.animate-pg-tangram-c { animation: pg-tangram-c 3.4s ease-in-out infinite; }
+.animate-pg-rotate { animation: pg-rotate 4.5s ease-in-out infinite; }
+
+/* Mirror-shatter blast & 3rd-try finger hint for Problem-Solving drag puzzle */
+@keyframes pg-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px) rotate(-3deg); }
+  40% { transform: translateX(5px) rotate(3deg); }
+  60% { transform: translateX(-4px) rotate(-2deg); }
+  80% { transform: translateX(4px) rotate(2deg); }
+}
+@keyframes pg-shard-fly {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--sx), var(--sy)) rotate(var(--sr)) scale(0.45);
+  }
+}
+@keyframes pg-finger-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes pg-spark-pop {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.4); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--sx), var(--sy)) scale(1.1); }
+}
+
+.animate-pg-shake { animation: pg-shake 0.42s ease-in-out; }
+.animate-pg-shard { animation: pg-shard-fly 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.animate-pg-finger { animation: pg-finger-bounce 0.85s ease-in-out infinite; }
+.animate-pg-spark { animation: pg-spark-pop 0.7s ease-out forwards; }
+
+/* Animated staircase illustration (Normal Studying Children) */
+@keyframes stair-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes trophy-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes stair-rays-pulse {
+  0%, 100% { opacity: 0.72; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+@keyframes stair-boy-struggle {
+  0%, 15% { transform: translate(0, 0) rotate(0deg); }
+  28%, 42% { transform: translate(-4px, -15px) rotate(-4deg); }
+  50% { transform: translate(-2px, -10px) rotate(1deg); }
+  58% { transform: translate(-5px, -16px) rotate(-5deg); }
+  74%, 100% { transform: translate(0, 0) rotate(0deg); }
+}
+@keyframes stair-sweat-pop {
+  0%, 26% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+  42%, 58% { opacity: 0.95; transform: translate(4px, -5px) scale(1); }
+  74%, 100% { opacity: 0; transform: translate(7px, 2px) scale(0.7); }
+}
+
+.animate-stair-step { animation: stair-step-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-stair-trophy { animation: stair-step-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-trophy-float { animation: trophy-float 3.2s ease-in-out infinite; }
+.animate-stair-rays { animation: stair-rays-pulse 2.8s ease-in-out infinite; }
+.animate-stair-boy { animation: stair-boy-struggle 3.6s ease-in-out infinite; }
+.animate-stair-sweat { animation: stair-sweat-pop 3.6s ease-in-out infinite; }
+
 @media (prefers-reduced-motion: reduce) {
   .animate-hero-up,
   .animate-hero-up-delay-1,
   .animate-hero-up-delay-2,
   .animate-hero-scale,
   .animate-float-soft,
-  .animate-drawer-in {
+  .animate-drawer-in,
+  .animate-brain-breathe,
+  .animate-halo-pulse,
+  .animate-bg-drift,
+  .animate-pg-pop,
+  .animate-pg-reveal,
+  .animate-pg-flip,
+  .animate-pg-trace,
+  .animate-pg-maze,
+  .animate-pg-pulse,
+  .animate-pg-ring,
+  .animate-pg-focus,
+  .animate-pg-slide-r,
+  .animate-pg-slide-l,
+  .animate-pg-answer,
+  .animate-pg-tangram-a,
+  .animate-pg-tangram-b,
+  .animate-pg-tangram-c,
+  .animate-pg-rotate,
+  .animate-stair-step,
+  .animate-stair-trophy,
+  .animate-trophy-float,
+  .animate-stair-rays,
+  .animate-stair-boy,
+  .animate-stair-sweat {
     animation: none !important;
   }
   .accordion-panel {

@@ -47,12 +47,12 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-cream text-ink">
+    <div className="min-h-screen flex flex-col bg-cream text-ink overflow-x-hidden">
       <header
         className={`sticky top-0 z-40 w-full transition-colors duration-200 ${
           scrolled
-            ? 'bg-white/95 backdrop-blur-md border-b border-border-warm'
-            : 'bg-cream border-b border-transparent'
+            ? 'bg-white/98 backdrop-blur-md border-b border-purple-border shadow-(--shadow-paper)'
+            : 'bg-white border-b border-border-subtle'
         }`}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
@@ -82,7 +82,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
           <div className="hidden lg:flex items-center gap-2.5">
             <Link
               to={ENDPOINTS.GET_STARTED}
-              className="inline-flex items-center justify-center rounded-lg bg-purple px-4.5 py-2.5 text-[0.88rem] font-semibold text-white transition-all hover:bg-purple-hover hover:-translate-y-0.5 shadow-(--shadow-paper)"
+              className="inline-flex items-center justify-center rounded-lg bg-purple px-4.5 py-2.5 text-[0.88rem] font-semibold text-white transition-all hover:bg-purple-hover hover:-translate-y-0.5 shadow-(--shadow-paper) border-b-2 border-gold"
             >
               Get Started
             </Link>
@@ -159,11 +159,11 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
         )}
       </header>
 
-      <main key={location.pathname} className="flex-1 animate-page-in">
+      <main key={location.pathname} className="flex-1">
         {children}
       </main>
 
-      <footer className="bg-[#230B3B] text-[#E6DDF0] border-t border-[#3B185F]">
+      <footer className="bg-purple-deep text-[#F0E8FA] border-t-4 border-gold">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 pt-16 pb-10">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
             {/* Brand column */}
@@ -217,9 +217,9 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
 
             {/* Quick Navigation */}
             <div className="lg:col-span-2">
-              <h3 className="font-display text-[0.82rem] font-semibold uppercase tracking-[0.08em] text-gold mb-4">
+              <h2 className="font-display text-[0.82rem] font-semibold uppercase tracking-[0.08em] text-gold mb-4">
                 Navigation
-              </h3>
+              </h2>
               <ul className="space-y-2.5 text-[0.9rem]">
                 <li>
                   <Link to={ENDPOINTS.HOME} className="text-[#CBBCE0] hover:text-white transition-colors">
@@ -262,9 +262,9 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
 
             {/* Programs */}
             <div className="lg:col-span-3">
-              <h3 className="font-display text-[0.82rem] font-semibold uppercase tracking-[0.08em] text-gold mb-4">
+              <h2 className="font-display text-[0.82rem] font-semibold uppercase tracking-[0.08em] text-gold mb-4">
                 Programs
-              </h3>
+              </h2>
               <ul className="grid grid-cols-1 gap-2.5 text-[0.9rem]">
                 {publishedPrograms.slice(0, 8).map((prog) => (
                   <li key={prog.id}>
@@ -281,9 +281,9 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
 
             {/* Contact Info */}
             <div className="lg:col-span-3">
-              <h3 className="font-display text-[0.82rem] font-semibold uppercase tracking-[0.08em] text-gold mb-4">
+              <h2 className="font-display text-[0.82rem] font-semibold uppercase tracking-[0.08em] text-gold mb-4">
                 Contact
-              </h3>
+              </h2>
               <ul className="space-y-3 text-[0.88rem] text-[#CBBCE0]">
                 <li className="flex items-start gap-2.5">
                   <Mail className="h-4 w-4 mt-0.5 shrink-0 text-gold" />

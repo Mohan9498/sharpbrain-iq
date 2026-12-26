@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Trash2 } from 'lucide-react';
+import { CustomSelect } from '../../components/common/CustomSelect';
 import { useCms } from '../../context/CmsContext';
 import type { Inquiry } from '../../types/cms';
 import { AdminLayout } from './AdminLayout';
@@ -18,20 +19,19 @@ export function AdminInquiriesPage() {
   return (
     <AdminLayout
       title="Inquiries & Messages"
-      subtitle="Review messages submitted through the public Contact page."
+    // subtitle="Review messages submitted through the public Contact page."
     >
       <div className="space-y-5">
-        <div className="inline-flex flex-wrap gap-1 rounded-xl border border-border-warm bg-white p-1">
+        <div className="flex w-full sm:w-auto sm:inline-flex items-center gap-1 overflow-x-auto rounded-xl border border-border-warm bg-white p-1">
           {STATUS_TABS.map((tab) => (
             <button
               key={tab}
               type="button"
               onClick={() => setFilter(tab)}
-              className={`rounded-lg px-3.5 py-1.5 text-[0.84rem] font-medium capitalize transition-colors ${
-                filter === tab
+              className={`shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-[0.82rem] font-medium capitalize transition-colors ${filter === tab
                   ? 'bg-purple text-white'
                   : 'text-ink-secondary hover:bg-cream-deep'
-              }`}
+                }`}
             >
               {tab}
             </button>
@@ -52,14 +52,14 @@ export function AdminInquiriesPage() {
             {items.map((inq) => (
               <article
                 key={inq.id}
-                className="rounded-xl border border-border-warm bg-white p-5 space-y-3"
+                className="min-w-0 rounded-xl border border-border-warm bg-white p-4 sm:p-5 space-y-3"
               >
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <h2 className="font-display text-[1.02rem] font-semibold text-purple">
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <h2 className="font-display text-[1.02rem] font-semibold text-purple wrap-anywhere">
                       {inq.subject}
                     </h2>
-                    <p className="text-[0.83rem] text-ink-muted">
+                    <p className="text-[0.83rem] leading-relaxed text-ink-muted wrap-anywhere">
                       {inq.name} · {inq.email} ·{' '}
                       {new Date(inq.createdAt).toLocaleString(undefined, {
                         dateStyle: 'medium',
@@ -67,30 +67,33 @@ export function AdminInquiriesPage() {
                       })}
                     </p>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <select
+                  <div className="flex w-full sm:w-auto items-center justify-between sm:justify-end gap-2 pt-1 sm:pt-0">
+                    <CustomSelect
                       value={inq.status}
-                      onChange={(e) =>
-                        updateInquiryStatus(inq.id, e.target.value as Inquiry['status'])
+                      onChange={(val) =>
+                        updateInquiryStatus(inq.id, val as Inquiry['status'])
                       }
-                      aria-label={`Status for inquiry from ${inq.name}`}
-                      className="rounded-lg border border-border-warm bg-cream px-2.5 py-1.5 text-[0.8rem] font-medium text-purple"
-                    >
-                      <option value="new">New</option>
-                      <option value="reviewed">Reviewed</option>
-                      <option value="archived">Archived</option>
-                    </select>
+                      ariaLabel={`Status for inquiry from ${inq.name}`}
+                      menuAlign="left"
+                      className="flex-1 sm:flex-initial sm:min-w-34"
+                      buttonClassName="py-1.5 px-3 text-[0.8rem] rounded-lg"
+                      options={[
+                        { value: 'new', label: 'New' },
+                        { value: 'reviewed', label: 'Reviewed' },
+                        { value: 'archived', label: 'Archived' },
+                      ]}
+                    />
                     <button
                       type="button"
                       onClick={() => deleteInquiry(inq.id)}
-                      className="rounded-lg border border-border-warm p-1.5 text-gold-ink hover:bg-gold-soft"
+                      className="shrink-0 rounded-lg border border-border-warm p-2 text-gold-ink hover:bg-gold-soft"
                       aria-label={`Delete inquiry from ${inq.name}`}
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
                   </div>
                 </div>
-                <p className="text-[0.92rem] leading-relaxed text-ink-secondary whitespace-pre-wrap">
+                <p className="text-[0.92rem] leading-relaxed text-ink-secondary whitespace-pre-wrap wrap-anywhere">
                   {inq.message}
                 </p>
               </article>

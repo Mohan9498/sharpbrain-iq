@@ -174,7 +174,7 @@ export function AdminLayout({
   return (
     <div
       data-admin-theme={isDark ? 'dark' : 'light'}
-      className={`min-h-screen flex transition-colors duration-300 ${
+      className={`min-h-screen flex overflow-x-hidden transition-colors duration-300 ${
         isDark ? 'admin-dark bg-[#0B0D14] text-[#E5E9F2]' : 'bg-[#F6F2FA]'
       }`}
     >
@@ -223,17 +223,17 @@ export function AdminLayout({
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border-warm text-purple"
+              className="lg:hidden inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border-warm text-purple"
               aria-label="Open admin menu"
             >
               <Menu className="h-4.5 w-4.5" />
             </button>
             <div className="min-w-0">
-              <h1 className="font-display text-[1.15rem] sm:text-[1.25rem] font-bold tracking-[-0.02em] text-purple-deep leading-tight truncate">
+              <h1 className="font-display text-[1.12rem] sm:text-[1.25rem] font-bold tracking-[-0.02em] text-purple-deep leading-tight">
                 {title}
               </h1>
               {subtitle && (
-                <p className="text-[0.78rem] text-ink-muted truncate">{subtitle}</p>
+                <p className="text-[0.78rem] text-ink-muted leading-snug sm:truncate">{subtitle}</p>
               )}
             </div>
           </div>
@@ -262,7 +262,7 @@ export function AdminLayout({
           </div>
         </header>
 
-        <main className="flex-1 px-4 sm:px-6 py-5 w-full max-w-7xl mx-auto">
+        <main className="flex-1 min-w-0 px-4 sm:px-6 py-5 w-full max-w-7xl mx-auto">
           {children}
         </main>
       </div>
