@@ -7,6 +7,7 @@ export const ENDPOINTS = {
   HOME: '/',
   ABOUT: '/about',
   PROGRAMS: '/programs',
+  PRODUCTS: '/products',
   PROGRAM_DETAIL_PATTERN: '/programs/:slug',
   PROGRAM_DETAIL: (slug: string) => `/programs/${slug}`,
   PROGRAM_DETAIL_QUERY: (slug: string, params: Record<string, string>) => {
@@ -25,6 +26,7 @@ export const ENDPOINTS = {
   ADMIN_LOGIN: '/admin/login',
   ADMIN_OVERVIEW: '/admin',
   ADMIN_PROGRAMS: '/admin/programs',
+  ADMIN_PRODUCTS: '/admin/products',
   ADMIN_SHOWCASE: '/admin/showcase',
   ADMIN_CONTENT: '/admin/content',
   ADMIN_INQUIRIES: '/admin/inquiries',

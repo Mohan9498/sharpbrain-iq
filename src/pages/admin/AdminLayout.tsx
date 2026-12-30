@@ -7,6 +7,7 @@ import {
   LogOut,
   Mail,
   Menu,
+  Package,
   RefreshCw,
   Settings,
   Shapes,
@@ -26,6 +27,7 @@ const ADMIN_THEME_KEY = 'sharpbrain_admin_theme';
 const ADMIN_NAV = [
   { to: ENDPOINTS.ADMIN_OVERVIEW, label: 'Overview', icon: LayoutDashboard, end: true },
   { to: ENDPOINTS.ADMIN_PROGRAMS, label: 'Programs', icon: BookOpen, end: false },
+  { to: ENDPOINTS.ADMIN_PRODUCTS, label: 'Our Products', icon: Package, end: false },
   { to: ENDPOINTS.ADMIN_SHOWCASE, label: 'Learning Showcase', icon: Shapes, end: false },
   { to: ENDPOINTS.ADMIN_CONTENT, label: 'Website Content', icon: FileText, end: false },
   { to: ENDPOINTS.ADMIN_INQUIRIES, label: 'Inquiries', icon: Mail, end: false },
@@ -172,7 +174,7 @@ export function AdminLayout({
   return (
     <div
       data-admin-theme={isDark ? 'dark' : 'light'}
-      className={`min-h-screen flex overflow-x-clip transition-colors duration-300 ${
+      className={`min-h-screen flex overflow-x-clip ${
         isDark ? 'admin-dark bg-[#0B0D14] text-[#E5E9F2]' : 'bg-[#F6F2FA]'
       }`}
     >
@@ -196,7 +198,7 @@ export function AdminLayout({
             onClick={() => setSidebarOpen(false)}
             aria-hidden="true"
           />
-          <aside className="relative z-10 w-60 max-w-[82vw] bg-[#230B3B] text-white flex flex-col h-full">
+          <aside className="relative z-10 w-60 max-w-[82vw] bg-[#230B3B] text-white flex flex-col h-full overflow-y-auto">
             <div className="px-6 py-3.5 border-b border-white/10 flex items-center justify-between">
               <BrandLogo variant="light" size="sm" />
               <button
@@ -216,12 +218,12 @@ export function AdminLayout({
 
       {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-border-warm px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-30 bg-white border-b border-border-warm px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border-warm text-purple"
+              className="lg:hidden inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border-warm text-purple"
               aria-label="Open admin menu"
             >
               <Menu className="h-4.5 w-4.5" />
@@ -240,7 +242,7 @@ export function AdminLayout({
             <button
               type="button"
               onClick={handleRefresh}
-              className="inline-flex items-center gap-1 rounded-lg border border-border-warm bg-cream px-3 py-1.5 text-[0.8rem] font-medium text-purple hover:bg-cream-deep transition-colors cursor-pointer"
+              className="inline-flex h-10 w-10 sm:w-auto items-center justify-center gap-1 rounded-lg border border-border-warm bg-cream px-2.5 sm:px-3 py-2 text-[0.8rem] font-medium text-purple hover:bg-cream-deep transition-colors cursor-pointer"
               title="Refresh page"
               aria-label="Refresh page"
             >
@@ -248,7 +250,6 @@ export function AdminLayout({
                 className={`h-3.5 w-3.5 ${refreshing ? 'animate-spin' : ''}`}
                 strokeWidth={2}
               />
-              <span className="hidden sm:inline"></span>
             </button>
             <Link
               to={ENDPOINTS.HOME}

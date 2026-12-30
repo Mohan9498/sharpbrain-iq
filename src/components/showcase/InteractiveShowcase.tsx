@@ -1,6 +1,7 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Eye, GitBranch, Grid2x2, Layers, Shapes, Waypoints } from 'lucide-react';
+import { ArrowUpRight, Eye, GitBranch, Grid2x2, Layers, Package, Shapes, Waypoints } from 'lucide-react';
 import { useCms } from '../../context/CmsContext';
 import type { ShowcaseKey } from '../../types/cms';
 import {
@@ -108,7 +109,22 @@ export function InteractiveShowcase() {
           );
         })}
 
-        {showcaseLinks.map((link) => (
+        <Link
+          to="/products"
+          className="col-span-2 sm:col-span-3 lg:col-span-1 flex items-center justify-between gap-2.5 rounded-xl border border-gold-border bg-gold-soft px-3.5 py-3 lg:px-4 text-[0.86rem] lg:text-[0.92rem] font-semibold text-purple-deep transition-all hover:bg-gold hover:border-gold shadow-xs"
+        >
+          <span className="flex items-center gap-2.5 min-w-0">
+            <span className="flex h-7 w-7 lg:h-8 lg:w-8 shrink-0 items-center justify-center rounded-lg bg-gold text-purple-deep">
+              <Package className="h-3.5 w-3.5 lg:h-4 lg:w-4" strokeWidth={1.9} />
+            </span>
+            <span className="truncate font-display">Our Products</span>
+          </span>
+          <ArrowUpRight className="h-4 w-4 shrink-0 text-purple-deep" />
+        </Link>
+
+        {showcaseLinks
+          .filter((link) => link.href !== '/products')
+          .map((link) => (
           <a
             key={link.id}
             href={link.href}
@@ -124,7 +140,7 @@ export function InteractiveShowcase() {
 
       {/* Live Preview Canvas */}
       <div className="lg:col-span-8 rounded-2xl border border-border-warm bg-white shadow-(--shadow-card) overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle bg-purple-tint px-6 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border-subtle bg-purple-tint px-4 sm:px-6 py-3.5 sm:py-4">
           <div>
             <h3 className="font-display text-[1.12rem] font-semibold text-purple-deep">
               {activeItem.title}
@@ -136,7 +152,7 @@ export function InteractiveShowcase() {
           </span> */}
         </div>
 
-        <div className="p-6 sm:p-8 min-h-92.5 flex flex-col justify-center">
+        <div className="p-4 sm:p-8 min-h-72 sm:min-h-92.5 flex flex-col justify-center">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeItem.key}

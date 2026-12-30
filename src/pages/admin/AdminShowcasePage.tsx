@@ -58,7 +58,7 @@ export function AdminShowcasePage() {
                 type="text"
                 value={item.skillFocus}
                 onChange={(e) => updateShowcaseItem(item.id, { skillFocus: e.target.value })}
-                className="w-full rounded-lg border border-border-warm bg-cream/50 px-3 py-1.5 text-[0.84rem] focus:border-purple focus:bg-white focus:outline-none"
+                className="w-full rounded-lg border border-border-warm bg-cream/50 px-3 py-2.5 text-[0.84rem] focus:border-purple focus:bg-white focus:outline-none"
               />
             </label>
           </div>
@@ -84,7 +84,7 @@ export function AdminShowcasePage() {
                 ],
               })
             }
-            className="inline-flex items-center gap-1.5 rounded-lg border border-purple-border bg-purple-soft px-3 py-1.5 text-[0.8rem] font-semibold text-purple hover:bg-purple hover:text-white transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-purple-border bg-purple-soft px-3.5 py-2 text-[0.82rem] font-semibold text-purple hover:bg-purple hover:text-white transition-colors cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" />
             Add Showcase Link
@@ -108,7 +108,7 @@ export function AdminShowcasePage() {
                     next[idx] = { ...link, label: e.target.value };
                     updateSiteContent({ showcaseLinks: next });
                   }}
-                  className="sm:col-span-4 rounded-lg border border-[#E0D6EA] bg-white px-3 py-1.5 text-[0.86rem] focus:border-purple focus:outline-none"
+                  className="sm:col-span-4 rounded-lg border border-[#E0D6EA] bg-white px-3 py-2.5 text-[0.86rem] focus:border-purple focus:outline-none"
                 />
                 <input
                   type="url"
@@ -120,7 +120,7 @@ export function AdminShowcasePage() {
                     next[idx] = { ...link, url: e.target.value };
                     updateSiteContent({ showcaseLinks: next });
                   }}
-                  className="sm:col-span-7 rounded-lg border border-[#E0D6EA] bg-white px-3 py-1.5 text-[0.86rem] focus:border-purple focus:outline-none"
+                  className="sm:col-span-7 rounded-lg border border-[#E0D6EA] bg-white px-3 py-2.5 text-[0.86rem] focus:border-purple focus:outline-none"
                 />
                 <button
                   type="button"

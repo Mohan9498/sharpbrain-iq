@@ -67,6 +67,55 @@ export interface CustomLinkItem {
   url: string;
 }
 
+export interface ProductHeaderImage {
+  id: string;
+  imageUrl: string;
+  caption: string;
+}
+
+export interface ProductVideoItem {
+  id: string;
+  title: string;
+  description: string;
+  videoUrl: string;
+}
+
+export interface ProductContentCard {
+  id: string;
+  title: string;
+  summary: string;
+  detail: string;
+  iconName: ProgramIconName;
+  accent: ProgramAccent;
+}
+
+export interface ProductsPageContent {
+  badge: string;
+  heading: string;
+  description: string;
+  headerImages: ProductHeaderImage[];
+  videos: ProductVideoItem[];
+  explanationHeading?: string;
+  explanationBody?: string;
+  productCards?: ProductContentCard[];
+}
+
+export interface NeuroPillarContent {
+  step: string;
+  title: string;
+  copy: string;
+}
+
+export interface AboutPillarContent {
+  label: string;
+  note: string;
+}
+
+export interface TrustPrincipleContent {
+  title: string;
+  text: string;
+}
+
 export interface SiteContent {
   heroBadge: string;
   heroAgeRange: string;
@@ -78,10 +127,15 @@ export interface SiteContent {
   heroHighlights: string[];
   neuroHeading: string;
   neuroDescription: string;
+  neuroPillars: NeuroPillarContent[];
+  neuroComparisonLeft: string;
+  neuroComparisonRight: string;
   aboutHeading: string;
   aboutLead: string;
   aboutMission: string;
   aboutVision: string;
+  aboutPillars: AboutPillarContent[];
+  programsHeading: string;
   whyHeading: string;
   whyDescription: string;
   whyItems: WhyItemContent[];
@@ -91,8 +145,11 @@ export interface SiteContent {
   benefitsHeading: string;
   benefitsDescription: string;
   staircaseBenefits: string[];
+  showcaseHeading: string;
+  showcaseDescription: string;
   trustHeading: string;
   trustLead: string;
+  trustPrinciples: TrustPrincipleContent[];
   finalCtaHeading: string;
   finalCtaDescription: string;
   finalCtaButton: string;
@@ -104,8 +161,11 @@ export interface SiteContent {
   whatsappNumber: string;
   instagramUrl: string;
   youtubeUrl: string;
+  playStoreUrl?: string;
+  appStoreUrl?: string;
   customFooterLinks: CustomLinkItem[];
   showcaseLinks: CustomLinkItem[];
+  productsPage?: ProductsPageContent;
 }
 
 export interface Inquiry {

@@ -1,7 +1,6 @@
 import { Suspense, lazy, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { ProgramIcon } from '../../components/common/ProgramIcon';
-import { Reveal } from '../../components/common/Reveal';
 import { useCms } from '../../context/CmsContext';
 import { usePageMeta } from '../../hooks/usePageMeta';
 
@@ -41,14 +40,14 @@ export function ProgramsPage() {
     });
 
   return (
-    <div className="bg-cream py-10 sm:py-20">
+    <div className="bg-cream py-8 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-12">
           <div className="max-w-2xl space-y-3">
             <p className="text-[0.76rem] font-semibold uppercase tracking-[0.11em] text-purple">
               Program Directory
             </p>
-            <h1 className="font-display text-[2.2rem] sm:text-[2.7rem] font-bold tracking-[-0.03em] leading-[1.12] text-purple-deep">
+            <h1 className="font-display text-[1.8rem] sm:text-[2.7rem] font-bold tracking-[-0.03em] leading-[1.12] text-purple-deep">
               Cognitive Development Programs
             </h1>
             <p className="text-[1.01rem] leading-relaxed text-ink-secondary">
@@ -66,7 +65,7 @@ export function ProgramsPage() {
               className="w-full rounded-xl border border-border-warm bg-white pl-10 pr-4 py-2.5 text-[0.9rem] text-ink placeholder:text-[#8E7DA4] focus:border-purple focus:outline-none"
             />
           </div> */}
-        </Reveal>
+        </div>
 
         {filtered.length === 0 ? (
           <div className="rounded-2xl border border-border-warm bg-white p-12 text-center">
@@ -78,15 +77,17 @@ export function ProgramsPage() {
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 items-start">
             {filtered.map((program) => {
               const isExpanded = Boolean(expandedPrograms[program.id]);
               return (
                 <article
                   key={program.id}
-                  className="group flex h-full flex-col rounded-2xl border border-border-warm bg-white p-6 transition-all hover:-translate-y-0.5 hover:border-purple/40 hover:shadow-(--shadow-card)"
+                  className={`group flex flex-col rounded-2xl border border-border-warm bg-white p-4 sm:p-6 transition-all hover:-translate-y-0.5 hover:border-purple/40 hover:shadow-(--shadow-card) ${
+                    isExpanded ? '' : 'min-h-70'
+                  }`}
                 >
-                  <div className="mb-5 flex items-start justify-between gap-3 ">
+                  <div className="mb-4 sm:mb-5 flex items-start justify-between gap-3 ">
                     <ProgramIcon name={program.iconName} accent={program.accent} size="md" />
                     <button
                       type="button"
@@ -118,12 +119,12 @@ export function ProgramsPage() {
                   <p
                     id={`directory-program-summary-${program.id}`}
                     className={`text-[0.9rem] leading-relaxed text-ink-secondary mb-4 ${
-                      isExpanded ? 'min-h-24' : 'line-clamp-2'
+                      isExpanded ? 'min-h-24' : 'line-clamp-2 min-h-12'
                     }`}
                   >
                     {program.summary}
                   </p>
-                  <ul className="space-y-1.5 text-[0.82rem] text-ink-muted">
+                  <ul className="min-h-19 space-y-1.5 text-[0.82rem] text-ink-muted">
                     {program.focusAreas.slice(0, 2).map((area) => (
                       <li key={area} className="flex items-start gap-2">
                         <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-gold shrink-0" />

@@ -41,8 +41,8 @@ export function ProgramDetailPage() {
 
   return (
     <div className="bg-cream">
-      <section className="py-12 sm:py-16 border-b border-border-subtle">
-        <div className="mx-auto max-w-5xl px-5 sm:px-8">
+      <section className="py-10 sm:py-16 border-b border-border-subtle">
+        <div className="mx-auto max-w-5xl px-4 sm:px-8">
           <Link
             to="/programs"
             className="inline-flex items-center gap-1.5 text-[0.86rem] font-medium text-purple hover:text-purple-deep mb-8 transition-colors"
@@ -53,7 +53,7 @@ export function ProgramDetailPage() {
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-5 mb-6">
             <ProgramIcon name={program.iconName} accent={program.accent} size="lg" />
-            <h1 className="font-display text-[2.1rem] sm:text-[2.6rem] font-bold tracking-[-0.03em] leading-[1.12] text-purple-deep">
+            <h1 className="font-display text-[1.8rem] sm:text-[2.6rem] font-bold tracking-[-0.03em] leading-[1.12] text-purple-deep">
               {program.title}
             </h1>
           </div>
@@ -64,8 +64,8 @@ export function ProgramDetailPage() {
         </div>
       </section>
 
-      <section className="py-14 sm:py-16 bg-white border-b border-border-subtle">
-        <div className="mx-auto max-w-5xl px-5 sm:px-8 grid grid-cols-1 md:grid-cols-12 gap-10">
+      <section className="py-10 sm:py-16 bg-white border-b border-border-subtle">
+        <div className="mx-auto max-w-5xl px-4 sm:px-8 grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10">
           <div className="md:col-span-7 space-y-8">
             <div>
               <h2 className="font-display text-[1.3rem] font-semibold text-purple-deep mb-4">
@@ -127,8 +127,8 @@ export function ProgramDetailPage() {
         </div>
       </section>
 
-      <section className="py-14 sm:py-16">
-        <div className="mx-auto max-w-5xl px-5 sm:px-8">
+      <section className="py-10 sm:py-16">
+        <div className="mx-auto max-w-5xl px-4 sm:px-8">
           <h2 className="font-display text-[1.35rem] font-semibold text-purple-deep mb-6">
             Explore Related Programs
           </h2>

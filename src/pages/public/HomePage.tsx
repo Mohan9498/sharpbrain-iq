@@ -5,10 +5,15 @@ import { ENDPOINTS } from '../../router/endpoints';
 import brainClean from '../../assets/images/brain-clean.webp';
 import neuroBg from '../../assets/images/neuro-bg.webp';
 import { NeuralHeroCanvas } from '../../components/common/NeuralHeroCanvas';
-import { AcademicScorePanel } from '../../components/home/AcademicScorePanel';
 import { useCms } from '../../context/CmsContext';
 import { usePageMeta } from '../../hooks/usePageMeta';
 import { getScoreProfile } from '../../utils/academicScoreFlow';
+
+const AcademicScorePanel = lazy(() =>
+  import('../../components/home/AcademicScorePanel').then((m) => ({
+    default: m.AcademicScorePanel,
+  }))
+);
 
 const HomeBelowFold = lazy(() =>
   import('../../components/home/HomeBelowFold').then((m) => ({
@@ -110,7 +115,7 @@ export function HomePage() {
             fetchPriority="high"
             decoding="sync"
             alt=""
-            className="animate-bg-drift h-full w-full object-cover object-center will-change-transform"
+            className="animate-bg-drift h-full w-full object-cover object-center"
           />
           <div className="absolute inset-0 bg-[#120724]/42 lg:bg-transparent" />
         </div>
@@ -124,7 +129,7 @@ export function HomePage() {
         {/* Layer 3: Live 60 FPS animated neural filaments & traveling cyan/gold pulses */}
         <NeuralHeroCanvas />
 
-        {/* Layer 4: Color-harmonized glowing brain seamlessly blended via mix-blend-screen */}
+        {/* Layer 4: Desktop/tablet glowing brain on the right */}
         <img
           src={brainClean}
           width={760}
@@ -134,7 +139,7 @@ export function HomePage() {
           decoding="async"
           alt=""
           aria-hidden="true"
-          className="animate-brain-breathe pointer-events-none absolute right-0 sm:right-4 lg:right-8 top-1/2 w-[78%] max-w-80 sm:max-w-120 lg:max-w-150 h-auto object-contain mix-blend-screen opacity-35 sm:opacity-82 will-change-transform"
+          className="hidden sm:block animate-brain-breathe pointer-events-none absolute right-4 lg:right-8 top-1/2 w-[78%] max-w-120 lg:max-w-150 h-auto object-contain mix-blend-screen opacity-82 will-change-transform"
         />
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
@@ -196,16 +201,48 @@ export function HomePage() {
               </div>
             </div>
           </div>
+
+          {/* Mobile-only clearly visible glowing brain below hero text */}
+          <div className="sm:hidden relative mt-6 mx-auto w-[86%] max-w-75 pointer-events-none">
+            <img
+              src={brainClean}
+              width={760}
+              height={458}
+              loading="eager"
+              fetchPriority="low"
+              decoding="async"
+              alt=""
+              aria-hidden="true"
+              className="animate-brain-breathe-mobile w-full h-auto object-contain mix-blend-screen opacity-90 will-change-transform"
+            />
+          </div>
         </div>
       </section>
 
       {/* ------------------------------------------------------------------ */}
       {/* B1. ACADEMIC SCORE PLANNER — Ephemeral live score-reactive guide   */}
       {/* ------------------------------------------------------------------ */}
-      <AcademicScorePanel
-        score={academicScore}
-        onScoreChange={handleAcademicScoreChange}
-      />
+      {showBelowFold ? (
+        <Suspense
+          fallback={
+            <section
+              id="score-planner"
+              className="relative bg-white py-10 sm:py-16 border-b border-purple-border"
+            >
+              <div className="mx-auto max-w-7xl px-4 sm:px-8">
+                <div className="h-96 rounded-2xl sm:rounded-3xl border border-purple-border bg-white" />
+              </div>
+            </section>
+          }
+        >
+          <AcademicScorePanel
+            score={academicScore}
+            onScoreChange={handleAcademicScoreChange}
+          />
+        </Suspense>
+      ) : (
+        <div className="h-64 bg-white border-b border-purple-border" />
+      )}
 
       <div ref={belowFoldSentinelRef} aria-hidden="true" className="h-px w-full" />
 

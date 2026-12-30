@@ -28,7 +28,7 @@ export function AdminInquiriesPage() {
               key={tab}
               type="button"
               onClick={() => setFilter(tab)}
-              className={`shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-[0.82rem] font-medium capitalize transition-colors ${filter === tab
+              className={`shrink-0 whitespace-nowrap rounded-lg px-3.5 py-2 text-[0.82rem] font-medium capitalize transition-colors ${filter === tab
                   ? 'bg-purple text-white'
                   : 'text-ink-secondary hover:bg-cream-deep'
                 }`}
@@ -76,7 +76,7 @@ export function AdminInquiriesPage() {
                       ariaLabel={`Status for inquiry from ${inq.name}`}
                       menuAlign="left"
                       className="flex-1 sm:flex-initial sm:min-w-34"
-                      buttonClassName="py-1.5 px-3 text-[0.8rem] rounded-lg"
+                      buttonClassName="py-2.5 px-3 text-[0.82rem] rounded-lg"
                       options={[
                         { value: 'new', label: 'New' },
                         { value: 'reviewed', label: 'Reviewed' },

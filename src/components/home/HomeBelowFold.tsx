@@ -77,15 +77,15 @@ function DeferredStaircases({
   }, []);
 
   return (
-    <div ref={ref} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+    <div ref={ref} className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-stretch">
       <div className="lg:col-span-6 h-full overflow-hidden rounded-2xl border border-purple-border bg-white shadow-(--shadow-card)">
-        <div className="flex items-center justify-between border-b border-border-subtle bg-purple-tint px-5 py-3">
+        <div className="flex items-center justify-between border-b border-border-subtle bg-purple-tint px-4 sm:px-5 py-2.5 sm:py-3">
           <span className="inline-flex items-center gap-2 font-display text-[0.95rem] font-semibold text-purple-deep">
             <span className="h-2 w-2 rounded-full bg-purple/60" />
             Normal Studying Children
           </span>
         </div>
-        <div className="p-3 bg-white min-h-70">
+        <div className="p-2 sm:p-3 bg-white min-h-70">
           {shouldLoad ? (
             <Suspense fallback={<div className="h-70 rounded-xl bg-cream/60" />}>
               <NormalStudyingStaircase />
@@ -97,13 +97,13 @@ function DeferredStaircases({
       </div>
 
       <div className="lg:col-span-6 h-full overflow-hidden rounded-2xl border border-gold-border bg-white shadow-(--shadow-card)">
-        <div className="flex items-center justify-between border-b border-gold-border/70 bg-gold-soft/75 px-5 py-3">
+        <div className="flex items-center justify-between border-b border-gold-border/70 bg-gold-soft/75 px-4 sm:px-5 py-2.5 sm:py-3">
           <span className="inline-flex items-center gap-2 font-display text-[0.95rem] font-semibold text-purple-deep">
             <span className="h-2 w-2 rounded-full bg-gold" />
             With SharpBrain IQ
           </span>
         </div>
-        <div className="p-3 bg-white min-h-70">
+        <div className="p-2 sm:p-3 bg-white min-h-70">
           {shouldLoad ? (
             <Suspense fallback={<div className="h-70 rounded-xl bg-cream/60" />}>
               <SharpBrainStaircase
@@ -337,15 +337,15 @@ export function HomeBelowFold({
       {/* ------------------------------------------------------------------ */}
       <section
         id="neuroplasticity"
-        className="relative bg-purple-tint py-16 sm:py-20 border-b border-purple-border"
+        className="cv-auto relative bg-purple-tint py-12 sm:py-20 border-b border-purple-border"
       >
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <Reveal>
             <div className="rounded-3xl border border-purple-border bg-white shadow-(--shadow-card) overflow-hidden">
               {/* Top golden-yellow accent rail (10% accent) */}
               <div className="h-1.5 w-full bg-linear-to-r from-purple via-gold to-purple" />
 
-              <div className="p-7 sm:p-10 lg:p-12">
+              <div className="p-5 sm:p-10 lg:p-12">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
                   {/* Left: Editorial headline & clear definition */}
                   <div className="lg:col-span-5 space-y-4">
@@ -371,27 +371,8 @@ export function HomeBelowFold({
 
                   {/* Right: 3 clear pillars showing how plasticity works */}
                   <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    {[
-                      {
-                        step: '01',
-                        title: 'Forming Connections',
-                        copy: 'Every new puzzle, pattern, or idea encourages neurons to link together and communicate more clearly.',
-                        icon: Sparkles,
-                      },
-                      {
-                        step: '02',
-                        title: 'Strengthening Pathways',
-                        copy: 'Steady, focused repetition reinforces helpful pathways—making recall, attention, and reasoning smoother.',
-                        icon: TrendingUp,
-                      },
-                      {
-                        step: '03',
-                        title: 'Adapting With Confidence',
-                        copy: 'Varied challenges teach young minds to stay flexible, check assumptions, and learn calmly from mistakes.',
-                        icon: Compass,
-                      },
-                    ].map((pillar) => {
-                      const Icon = pillar.icon;
+                    {(siteContent.neuroPillars ?? []).map((pillar, idx) => {
+                      const Icon = [Sparkles, TrendingUp, Compass][idx] ?? Sparkles;
                       return (
                         <div
                           key={pillar.step}
@@ -422,13 +403,13 @@ export function HomeBelowFold({
                   <div className="flex items-start gap-3 rounded-xl bg-purple-soft/60 px-4 py-3.5 border border-purple-border">
                     <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-purple" />
                     <p className="text-[0.86rem] leading-relaxed text-ink-secondary">
-                      <strong className="font-semibold text-purple-deep">Neurodevelopment</strong> is the overall journey of how a child&rsquo;s brain grows and organizes attention, memory, language, and reasoning over time.
+                      {siteContent.neuroComparisonLeft}
                     </p>
                   </div>
                   <div className="flex items-start gap-3 rounded-xl bg-gold-soft/75 px-4 py-3.5 border border-gold-border">
                     <span className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-gold" />
                     <p className="text-[0.86rem] leading-relaxed text-ink-secondary">
-                      <strong className="font-semibold text-purple-deep">Neuroplasticity</strong> is the everyday mechanism inside that journey—how guided curiosity and structured practice help young minds grow stronger.
+                      {siteContent.neuroComparisonRight}
                     </p>
                   </div>
                 </div>
@@ -441,8 +422,8 @@ export function HomeBelowFold({
       {/* ------------------------------------------------------------------ */}
       {/* C. ABOUT SECTION — White canvas (60%) + Purple & Gold accents      */}
       {/* ------------------------------------------------------------------ */}
-      <section id="about" className="bg-white py-20 sm:py-24 border-b border-border-subtle">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <section id="about" className="cv-auto bg-white py-12 sm:py-24 border-b border-border-subtle">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
             <Reveal className="lg:col-span-6 order-2 lg:order-1" direction="left">
               <div className="overflow-hidden rounded-2xl border border-purple-border bg-purple-soft p-2">
@@ -482,13 +463,8 @@ export function HomeBelowFold({
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-x-6 gap-y-4 pt-3 border-t border-purple-border">
-                {[
-                  { label: 'Ages 1.5 to 8 Years', note: 'Early learning & foundational growth.' },
-                  { label: 'Memory & Focus', note: 'Stronger recall, attention & logic.' },
-                  { label: 'Reading & Writing', note: 'Early literacy & neat handwriting.' },
-                  { label: 'Motor & Speech Skills', note: 'Communication, fine & gross motor.' },
-                ].map((pillar) => (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 pt-3 border-t border-purple-border">
+                {(siteContent.aboutPillars ?? []).map((pillar) => (
                   <div key={pillar.label}>
                     <p className="font-display text-[0.9rem] font-semibold text-purple-deep">
                       {pillar.label}
@@ -507,15 +483,15 @@ export function HomeBelowFold({
       {/* ------------------------------------------------------------------ */}
       {/* D. PROGRAMS SECTION — Soft Purple band (30%) + crisp White cards   */}
       {/* ------------------------------------------------------------------ */}
-      <section id="programs" className="bg-purple-tint py-20 sm:py-24 border-b border-purple-border">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <section id="programs" className="cv-auto bg-purple-tint py-12 sm:py-24 border-b border-purple-border">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
             <div className="max-w-2xl space-y-3">
               <p className="text-[0.76rem] font-semibold uppercase tracking-[0.11em] text-purple">
                 Learning Programs
               </p>
               <h2 className="font-display text-[1.85rem] sm:text-[2.15rem] font-bold tracking-tight leading-[1.16] text-purple-deep">
-                Eight Focused Pathways for Growing Minds
+                {siteContent.programsHeading || 'Eight Focused Pathways for Growing Minds'}
               </h2>
               <p className="text-[0.98rem] leading-relaxed text-ink-secondary">
                 Explore our core cognitive disciplines — prioritized for a{' '}
@@ -525,14 +501,14 @@ export function HomeBelowFold({
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 items-start">
             {publishedPrograms.map((program, idx) => {
               const isExpanded = Boolean(expandedPrograms[program.id]);
               const isRecommended = scoreProfile.recommendedSlugs.includes(program.slug);
               return (
-                <Reveal key={program.id} delay={Math.min(idx * 0.04, 0.2)} className="h-full">
+                <Reveal key={program.id} delay={Math.min(idx * 0.04, 0.2)}>
                   <article
-                    className={`group flex h-full flex-col rounded-2xl border bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-(--shadow-card) ${isRecommended
+                    className={`group flex flex-col rounded-2xl border bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-(--shadow-card) ${isRecommended
                         ? 'border-purple/55 ring-1 ring-gold/60 hover:border-purple'
                         : 'border-border-warm hover:border-purple/40'
                       }`}
@@ -609,8 +585,8 @@ export function HomeBelowFold({
       {/* ------------------------------------------------------------------ */}
       {/* E. WHY CHOOSE SHARPBRAIN IQ? — Interactive Click + Drag Cards      */}
       {/* ------------------------------------------------------------------ */}
-      <section className="bg-white py-20 sm:py-24 border-b border-border-subtle">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <section className="bg-white py-12 sm:py-24 border-b border-border-subtle">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <Reveal className="lg:col-span-5 lg:sticky lg:top-28 space-y-5">
               <p className="inline-flex items-center gap-2 text-[0.76rem] font-semibold uppercase tracking-[0.11em] text-purple">
@@ -707,9 +683,9 @@ export function HomeBelowFold({
       {/* ------------------------------------------------------------------ */}
       <section
         id="how-it-works"
-        className="how-glow-stage relative overflow-hidden text-white py-20 sm:py-24"
+        className="cv-auto how-glow-stage relative overflow-hidden text-white py-12 sm:py-24"
       >
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 relative z-10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8 relative z-10">
           <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div className="max-w-2xl space-y-3">
               <p className="inline-flex items-center gap-2 text-[0.76rem] font-semibold uppercase tracking-[0.11em] text-gold">
@@ -814,8 +790,8 @@ export function HomeBelowFold({
       {/* ------------------------------------------------------------------ */}
       {/* G. BENEFITS SECTION — Side-by-side staircase comparison + benefits */}
       {/* ------------------------------------------------------------------ */}
-      <section id="benefits" className="bg-cream py-20 sm:py-24 border-b border-border-subtle">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 space-y-12">
+      <section id="benefits" className="cv-auto bg-cream py-10 sm:py-24 border-b border-border-subtle">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8 space-y-6 sm:space-y-12">
           <Reveal className="max-w-2xl space-y-3">
             <p className="inline-flex items-center gap-2 text-[0.76rem] font-semibold uppercase tracking-[0.11em] text-purple">
               <span className="h-2 w-2 rounded-full bg-gold" />
@@ -840,17 +816,17 @@ export function HomeBelowFold({
       {/* ------------------------------------------------------------------ */}
       {/* H. INTERACTIVE LEARNING SHOWCASE                                   */}
       {/* ------------------------------------------------------------------ */}
-      <section id="showcase" className="bg-cream-deep py-20 sm:py-24 border-b border-[#E4DAEE]">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <section id="showcase" className="cv-auto bg-cream-deep py-12 sm:py-24 border-b border-[#E4DAEE]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <Reveal className="max-w-2xl space-y-3 mb-10">
             <p className="text-[0.76rem] font-semibold uppercase tracking-[0.11em] text-purple">
               Interactive Learning Showcase
             </p>
             <h2 className="font-display text-[2rem] sm:text-[2.35rem] font-bold tracking-tight leading-[1.16] text-purple-deep">
-              Explore Calm, Playable Activity Previews
+              {siteContent.showcaseHeading}
             </h2>
             <p className="text-[0.98rem] leading-relaxed text-ink-secondary">
-              Try six verified interactive demonstrations illustrating the thinking skills practiced across our programs. These previews are for exploration only and do not generate assessments or record learner data.
+              {siteContent.showcaseDescription}
             </p>
           </Reveal>
 
@@ -861,8 +837,8 @@ export function HomeBelowFold({
       {/* ------------------------------------------------------------------ */}
       {/* I. PARENT TRUST SECTION                                            */}
       {/* ------------------------------------------------------------------ */}
-      <section className="bg-cream py-20 sm:py-24 border-b border-border-subtle">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <section className="cv-auto bg-cream py-12 sm:py-24 border-b border-border-subtle">
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
             <Reveal className="lg:col-span-6 space-y-6">
               <p className="text-[0.76rem] font-semibold uppercase tracking-[0.11em] text-gold-ink">
@@ -876,7 +852,7 @@ export function HomeBelowFold({
               </p>
 
               <dl className="divide-y divide-[#EAE2F2] border-t border-b border-[#EAE2F2]">
-                {TRUST_PRINCIPLES.map((item) => (
+                {(siteContent.trustPrinciples?.length ? siteContent.trustPrinciples : TRUST_PRINCIPLES).map((item) => (
                   <div key={item.title} className="py-3.5 sm:grid sm:grid-cols-12 sm:gap-4">
                     <dt className="font-display text-[0.92rem] font-semibold text-purple sm:col-span-5">
                       {item.title}
@@ -910,10 +886,10 @@ export function HomeBelowFold({
       {/* ------------------------------------------------------------------ */}
       {/* J. FINAL CALL TO ACTION — Deep Purple band + Golden Yellow CTA     */}
       {/* ------------------------------------------------------------------ */}
-      <section className="bg-white py-20 sm:py-24">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <section className="cv-auto bg-white py-12 sm:py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-8">
           <Reveal>
-            <div className="relative overflow-hidden rounded-3xl border border-purple-deep bg-purple-deep px-7 py-14 sm:px-14 sm:py-16 shadow-(--shadow-lift)">
+            <div className="relative overflow-hidden rounded-3xl border border-purple-deep bg-purple-deep px-5 py-10 sm:px-14 sm:py-16 shadow-(--shadow-lift)">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-gold/18 blur-3xl"

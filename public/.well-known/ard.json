@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "name": "SharpBrain IQ",
+  "description": "Early learning and cognitive development programs for children aged 1.5 to 8 years.",
+  "url": "https://sharpbrainiq.example/",
+  "resources": [
+    { "name": "Programs", "url": "/programs" },
+    { "name": "About", "url": "/about" },
+    { "name": "Contact", "url": "/contact" },
+    { "name": "Get Started", "url": "/get-started" }
+  ]
+}

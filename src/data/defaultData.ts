@@ -83,6 +83,27 @@ export const DEFAULT_CMS_STORE: CmsStore = {
     neuroHeading: 'The Science Behind Growing Minds: Neuroplasticity',
     neuroDescription:
       'Neuroplasticity is the brain’s natural ability to adapt, reorganize, and form stronger neural connections through learning and practice—especially during childhood, when thinking habits are actively taking shape.',
+    neuroPillars: [
+      {
+        step: '01',
+        title: 'Forming Connections',
+        copy: 'Every new puzzle, pattern, or idea encourages neurons to link together and communicate more clearly.',
+      },
+      {
+        step: '02',
+        title: 'Strengthening Pathways',
+        copy: 'Steady, focused repetition reinforces helpful pathways—making recall, attention, and reasoning smoother.',
+      },
+      {
+        step: '03',
+        title: 'Adapting With Confidence',
+        copy: 'Varied challenges teach young minds to stay flexible, check assumptions, and learn calmly from mistakes.',
+      },
+    ],
+    neuroComparisonLeft:
+      'Neurodevelopment is the overall journey of how a child’s brain grows and organizes attention, memory, language, and reasoning over time.',
+    neuroComparisonRight:
+      'Neuroplasticity is the everyday mechanism inside that journey—how guided curiosity and structured practice help young minds grow stronger.',
     aboutHeading: 'Nurturing Young Minds. Building Brighter Futures.',
     aboutLead:
       'Sharp Brain is an IQ Booster and Early Learning Program thoughtfully designed for children aged 1.5 to 8 years. Through engaging, activity-based sessions, we build essential thinking skills and joyful, independent learning habits.',
@@ -90,6 +111,13 @@ export const DEFAULT_CMS_STORE: CmsStore = {
       'To strengthen memory, concentration, logical thinking, communication, creativity, and problem-solving abilities—alongside early reading, writing, handwriting, and motor skill development.',
     aboutVision:
       'To make learning enjoyable, build stronger minds, and help every child discover their full potential as they prepare for their academic journey.',
+    aboutPillars: [
+      { label: 'Ages 1.5 to 8 Years', note: 'Early learning & foundational growth.' },
+      { label: 'Memory & Focus', note: 'Stronger recall, attention & logic.' },
+      { label: 'Reading & Writing', note: 'Early literacy & neat handwriting.' },
+      { label: 'Motor & Speech Skills', note: 'Communication, fine & gross motor.' },
+    ],
+    programsHeading: 'Eight Focused Pathways for Growing Minds',
     whyHeading: 'Why Choose SharpBrain IQ?',
     whyDescription:
       'We intentionally design for steady thinking habits rather than loud engagement tricks. Every feature supports calm focus, visible growth, and genuine curiosity.',
@@ -191,9 +219,34 @@ export const DEFAULT_CMS_STORE: CmsStore = {
       'Independent problem-solving',
       'Improved confidence',
     ],
+    showcaseHeading: 'Explore Calm, Playable Activity Previews',
+    showcaseDescription:
+      'Try six verified interactive demonstrations illustrating the thinking skills practiced across our programs. These previews are for exploration only and do not generate assessments or record learner data.',
     trustHeading: 'Every Child Deserves the Opportunity to Think Bigger.',
     trustLead:
       'Thoughtful cognitive growth takes time, encouragement, and room to explore. Our platform avoids noisy distractions, rushed timers, and rigid labels in favour of calm, meaningful practice.',
+    trustPrinciples: [
+      {
+        title: 'Thoughtful learning philosophy',
+        text: 'Grounded in patience, clarity, and structured progression rather than rushed drilling.',
+      },
+      {
+        title: 'Child-friendly environment',
+        text: 'Quiet editorial aesthetics designed to protect attention — no flashing pop-ups or noisy gimmicks.',
+      },
+      {
+        title: 'Respect for individual pace',
+        text: 'Every learner develops curiosity on their own timeline; our activities leave space to think.',
+      },
+      {
+        title: 'Encouragement and confidence',
+        text: 'Gentle hints frame every misstep as a helpful clue instead of a penalty.',
+      },
+      {
+        title: 'Meaningful cognitive skills',
+        text: 'Focuses on durable habits of observation, recall, reasoning, and creative expression.',
+      },
+    ],
     finalCtaHeading: 'Give Your Child a Smarter Start Today.',
     finalCtaDescription:
       'Explore our eight structured programs and request a guided introduction tailored to your learner’s curiosity and pace.',
@@ -207,8 +260,21 @@ export const DEFAULT_CMS_STORE: CmsStore = {
     whatsappNumber: '919941350646',
     instagramUrl: 'https://www.instagram.com/sharpbrainiq',
     youtubeUrl: 'https://www.youtube.com/@sharpbrainiq',
+    playStoreUrl: 'https://play.google.com/store',
+    appStoreUrl: 'https://apps.apple.com',
     customFooterLinks: [],
     showcaseLinks: [],
+    productsPage: {
+      badge: 'Our Products',
+      heading: 'SharpBrain IQ Learning Kits & Tools',
+      description:
+        'Explore our hands-on cognitive kits, visual thinking cards, and guided learning tools crafted to build focus, memory, and problem-solving at home.',
+      headerImages: [],
+      videos: [],
+      explanationHeading: 'How Our Products Support Everyday Brain Growth',
+      explanationBody:
+        'Each SharpBrain IQ kit is thoughtfully structured to turn short, screen-free moments into meaningful cognitive practice.\n\nUse this section to explain product features, age suitability, included materials, and how families can integrate each kit into a calm daily routine.',
+    },
   },
   programs: [
     {

@@ -47,14 +47,14 @@ export function ContactPage() {
   };
 
   return (
-    <div className="bg-cream py-8 sm:py-10">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <div className="bg-cream py-6 sm:py-10">
+      <div className="mx-auto max-w-6xl px-4 sm:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           <div className="lg:col-span-5 space-y-4">
             <p className="text-[0.76rem] font-semibold uppercase tracking-[0.11em] text-purple">
               Contact Us
             </p>
-            <h1 className="font-display text-[1.9rem] sm:text-[2.3rem] font-bold tracking-[-0.03em] leading-[1.12] text-purple">
+            <h1 className="font-display text-[1.75rem] sm:text-[2.3rem] font-bold tracking-[-0.03em] leading-[1.12] text-purple">
               We&apos;re Happy to Answer Your Questions.
             </h1>
             <p className="text-[0.94rem] leading-relaxed text-ink-secondary">
@@ -85,7 +85,7 @@ export function ContactPage() {
             </p>
           </div>
 
-          <div className="lg:col-span-7 rounded-2xl border border-border-warm bg-white p-6 sm:p-7 shadow-(--shadow-paper)">
+          <div className="lg:col-span-7 rounded-2xl border border-border-warm bg-white p-4 sm:p-7 shadow-(--shadow-paper)">
             {submitted ? (
               <div className="py-8 text-center space-y-3.5">
                 <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#E8F3ED] text-[#3D8A65]">

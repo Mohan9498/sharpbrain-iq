@@ -210,29 +210,36 @@ export function MemoryPreview() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* 2. Dot Joining — Start from dot 1, clear error feedback, closed sailboat   */
+/* 2. Dot Joining — Drag to connect matching vertical dot pairs               */
 /* -------------------------------------------------------------------------- */
 
-const DOT_POINTS = [
-  { n: 1, x: 168, y: 34, dx: 0, dy: -12, anchor: 'middle' as const },
-  { n: 2, x: 252, y: 146, dx: 12, dy: 4, anchor: 'start' as const },
-  { n: 3, x: 168, y: 146, dx: 11, dy: -10, anchor: 'start' as const },
-  { n: 4, x: 168, y: 174, dx: 11, dy: 16, anchor: 'start' as const },
-  { n: 5, x: 268, y: 174, dx: 12, dy: 4, anchor: 'start' as const },
-  { n: 6, x: 230, y: 218, dx: 8, dy: 17, anchor: 'start' as const },
-  { n: 7, x: 88, y: 218, dx: -8, dy: 17, anchor: 'end' as const },
-  { n: 8, x: 52, y: 174, dx: -12, dy: 4, anchor: 'end' as const },
-  { n: 9, x: 144, y: 174, dx: -11, dy: 16, anchor: 'end' as const },
-  { n: 10, x: 144, y: 74, dx: -12, dy: 0, anchor: 'end' as const },
-  { n: 11, x: 76, y: 146, dx: -12, dy: 4, anchor: 'end' as const },
-  { n: 12, x: 144, y: 146, dx: -10, dy: -11, anchor: 'end' as const },
+interface DotPair {
+  id: number;
+  x: number;
+  topY: number;
+  bottomY: number;
+}
+
+const DOT_PAIRS: DotPair[] = [
+  { id: 1, x: 74, topY: 48, bottomY: 202 },
+  { id: 2, x: 160, topY: 48, bottomY: 202 },
+  { id: 3, x: 246, topY: 48, bottomY: 202 },
 ];
 
 export function DotJoiningPreview() {
-  const [connected, setConnected] = useState<number[]>([]);
-  const [wrongDot, setWrongDot] = useState<number | null>(null);
+  const svgRef = useRef<SVGSVGElement | null>(null);
+  const [connectedPairs, setConnectedPairs] = useState<number[]>([]);
+  const [dragging, setDragging] = useState<{
+    pairId: number;
+    fromEnd: 'top' | 'bottom';
+    startX: number;
+    startY: number;
+    curX: number;
+    curY: number;
+  } | null>(null);
+  const [wrongPair, setWrongPair] = useState<number | null>(null);
   const [status, setStatus] = useState<'info' | 'warn' | 'done'>('info');
-  const [message, setMessage] = useState<string>('Click dot 1 to begin the path.');
+  const [message, setMessage] = useState<string>('Drag from one dot to its matching dot to build the path.');
   const wrongTimerRef = useRef<number | null>(null);
 
   useEffect(
@@ -242,29 +249,102 @@ export function DotJoiningPreview() {
     []
   );
 
-  const complete = connected.length === DOT_POINTS.length;
-  const expected = connected.length + 1;
+  const complete = connectedPairs.length === DOT_PAIRS.length;
 
-  const handleDot = (n: number) => {
-    if (complete) return;
-    if (n === expected) {
-      const next = [...connected, n];
-      setConnected(next);
-      setWrongDot(null);
-      if (next.length === DOT_POINTS.length) {
+  const toSvgCoords = (clientX: number, clientY: number) => {
+    const svg = svgRef.current;
+    if (!svg) return { x: 0, y: 0 };
+    const rect = svg.getBoundingClientRect();
+    return {
+      x: ((clientX - rect.left) / rect.width) * 320,
+      y: ((clientY - rect.top) / rect.height) * 250,
+    };
+  };
+
+  const completePair = (pairId: number) => {
+    setConnectedPairs((prev) => {
+      if (prev.includes(pairId)) return prev;
+      const next = [...prev, pairId];
+      if (next.length === DOT_PAIRS.length) {
         setStatus('done');
-        setMessage('Sailboat complete — steady visual tracking!');
+        setMessage('All 3 dot pairs connected — steady hand-eye tracking!');
       } else {
         setStatus('info');
-        setMessage(`Great — now click dot ${next.length + 1}.`);
+        setMessage(`Great! ${next.length} of ${DOT_PAIRS.length} paths joined — drag the next pair.`);
       }
-    } else if (n > expected) {
-      setWrongDot(n);
-      setStatus('warn');
-      setMessage(`Oops — connect dot ${expected} before dot ${n}.`);
-      if (wrongTimerRef.current !== null) window.clearTimeout(wrongTimerRef.current);
-      wrongTimerRef.current = window.setTimeout(() => setWrongDot(null), 650);
+      return next;
+    });
+    setWrongPair(null);
+  };
+
+  const handleStartDrag = (
+    e: React.PointerEvent<SVGGElement>,
+    pair: DotPair,
+    fromEnd: 'top' | 'bottom'
+  ) => {
+    if (complete || connectedPairs.includes(pair.id)) return;
+    e.preventDefault();
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+    const startY = fromEnd === 'bottom' ? pair.bottomY : pair.topY;
+    setDragging({
+      pairId: pair.id,
+      fromEnd,
+      startX: pair.x,
+      startY,
+      curX: pair.x,
+      curY: startY,
+    });
+    setWrongPair(null);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
+    if (!dragging) return;
+    const pt = toSvgCoords(e.clientX, e.clientY);
+    const clampedX = Math.max(20, Math.min(300, pt.x));
+    const clampedY = Math.max(20, Math.min(230, pt.y));
+
+    const activePair = DOT_PAIRS.find((p) => p.id === dragging.pairId);
+    if (activePair) {
+      const targetY = dragging.fromEnd === 'bottom' ? activePair.topY : activePair.bottomY;
+      const distToTarget = Math.hypot(clampedX - activePair.x, clampedY - targetY);
+      if (distToTarget <= 24) {
+        setDragging(null);
+        completePair(activePair.id);
+        return;
+      }
     }
+
+    setDragging((prev) => (prev ? { ...prev, curX: clampedX, curY: clampedY } : null));
+  };
+
+  const handlePointerUp = () => {
+    if (!dragging) return;
+    const activePair = DOT_PAIRS.find((p) => p.id === dragging.pairId);
+    if (activePair) {
+      const targetY = dragging.fromEnd === 'bottom' ? activePair.topY : activePair.bottomY;
+      const distToTarget = Math.hypot(dragging.curX - activePair.x, dragging.curY - targetY);
+      if (distToTarget <= 28) {
+        setDragging(null);
+        completePair(activePair.id);
+        return;
+      }
+
+      // Check if user dropped onto a different column's dot
+      const hitWrong = DOT_PAIRS.find(
+        (p) =>
+          p.id !== activePair.id &&
+          (Math.hypot(dragging.curX - p.x, dragging.curY - p.topY) <= 24 ||
+            Math.hypot(dragging.curX - p.x, dragging.curY - p.bottomY) <= 24)
+      );
+      if (hitWrong) {
+        setWrongPair(hitWrong.id);
+        setStatus('warn');
+        setMessage('Oops — drag straight between the two dots in the same column.');
+        if (wrongTimerRef.current !== null) window.clearTimeout(wrongTimerRef.current);
+        wrongTimerRef.current = window.setTimeout(() => setWrongPair(null), 650);
+      }
+    }
+    setDragging(null);
   };
 
   const reset = () => {
@@ -272,17 +352,12 @@ export function DotJoiningPreview() {
       window.clearTimeout(wrongTimerRef.current);
       wrongTimerRef.current = null;
     }
-    setConnected([]);
-    setWrongDot(null);
+    setConnectedPairs([]);
+    setDragging(null);
+    setWrongPair(null);
     setStatus('info');
-    setMessage('Click dot 1 to begin the path.');
+    setMessage('Drag from one dot to its matching dot to build the path.');
   };
-
-  const pathPoints = connected
-    .map((n) => DOT_POINTS.find((p) => p.n === n))
-    .filter(Boolean)
-    .map((p) => `${p!.x},${p!.y}`)
-    .join(' ');
 
   return (
     <div className="flex flex-col gap-4">
@@ -301,7 +376,7 @@ export function DotJoiningPreview() {
         <button
           type="button"
           onClick={reset}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-border-warm bg-white px-3 py-1.5 text-[0.82rem] font-medium text-purple hover:bg-purple-soft transition-colors"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-border-warm bg-white px-3 py-1.5 text-[0.82rem] font-medium text-purple hover:bg-purple-soft transition-colors cursor-pointer"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           Restart
@@ -309,63 +384,177 @@ export function DotJoiningPreview() {
       </div>
 
       <div className="mx-auto w-full max-w-md rounded-2xl border border-border-warm bg-white p-3 dot-paper">
-        <svg viewBox="0 0 320 250" className="w-full h-auto" role="img" aria-label="Dot joining puzzle canvas">
-          {/* Completed sailboat shapes */}
-          {complete && (
-            <g>
-              <polygon points="168,34 252,146 168,146" fill="#582788" fillOpacity="0.22" stroke="#582788" strokeWidth="2.2" />
-              <polygon points="144,74 76,146 144,146" fill="#F7BE0D" fillOpacity="0.34" stroke="#582788" strokeWidth="2.2" />
-              <polygon points="52,174 268,174 230,218 88,218" fill="#582788" fillOpacity="0.18" stroke="#582788" strokeWidth="2.4" />
-            </g>
-          )}
-          {/* Connected path */}
-          {connected.length > 1 && !complete && (
-            <polyline
-              points={pathPoints}
-              fill="none"
-              stroke="#582788"
-              strokeWidth="2.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          )}
-          {/* Water waves */}
-          <path
-            d="M44 228 Q85 220 125 228 T205 228 T276 228"
-            fill="none"
-            stroke="#C9B7DF"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-          {DOT_POINTS.map((pt) => {
-            const done = connected.includes(pt.n);
-            const isNext = !complete && pt.n === expected;
-            const isWrong = wrongDot === pt.n;
+        <svg
+          ref={svgRef}
+          viewBox="0 0 320 250"
+          className="w-full h-auto touch-none select-none"
+          role="img"
+          aria-label="Dot joining drag puzzle canvas"
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
+        >
+          {DOT_PAIRS.map((pair) => {
+            const isConnected = connectedPairs.includes(pair.id);
+            const isDraggingThis = dragging?.pairId === pair.id;
+            const isWrong = wrongPair === pair.id;
+
             return (
-              <g key={pt.n} onClick={() => handleDot(pt.n)} className="cursor-pointer">
-                <circle
-                  cx={pt.x}
-                  cy={pt.y}
-                  r="11"
-                  fill="transparent"
+              <g key={pair.id}>
+                {/* Subtle guide rail */}
+                <line
+                  x1={pair.x}
+                  y1={pair.topY}
+                  x2={pair.x}
+                  y2={pair.bottomY}
+                  stroke="#E8DFF2"
+                  strokeWidth="18"
+                  strokeLinecap="round"
                 />
-                <circle
-                  cx={pt.x}
-                  cy={pt.y}
-                  r="6.5"
-                  fill={isWrong ? '#DF4B38' : done ? '#3D8A65' : isNext ? '#F7BE0D' : '#FFFFFF'}
-                  stroke={isWrong ? '#DF4B38' : done ? '#3D8A65' : isNext ? '#582788' : '#582788'}
-                  strokeWidth="2.2"
+                <line
+                  x1={pair.x}
+                  y1={pair.topY}
+                  x2={pair.x}
+                  y2={pair.bottomY}
+                  stroke="#D8C8EC"
+                  strokeWidth="2"
+                  strokeDasharray="6 6"
+                  strokeLinecap="round"
                 />
-                <text
-                  x={pt.x + pt.dx}
-                  y={pt.y + pt.dy}
-                  textAnchor={pt.anchor}
-                  className="select-none text-[11px] font-bold"
-                  fill={isWrong ? '#DF4B38' : done ? '#2C6C4D' : '#2B0F47'}
+
+                {/* Connected road track */}
+                {isConnected && (
+                  <g>
+                    <line
+                      x1={pair.x}
+                      y1={pair.topY}
+                      x2={pair.x}
+                      y2={pair.bottomY}
+                      stroke="#E9D8A6"
+                      strokeWidth="26"
+                      strokeLinecap="round"
+                    />
+                    <line
+                      x1={pair.x}
+                      y1={pair.topY}
+                      x2={pair.x}
+                      y2={pair.bottomY}
+                      stroke="#4B2274"
+                      strokeWidth="20"
+                      strokeLinecap="round"
+                    />
+                    <line
+                      x1={pair.x}
+                      y1={pair.topY + 6}
+                      x2={pair.x}
+                      y2={pair.bottomY - 6}
+                      stroke="#F7BE0D"
+                      strokeWidth="2.4"
+                      strokeDasharray="7 7"
+                      strokeLinecap="round"
+                    />
+                  </g>
+                )}
+
+                {/* Active drag road track */}
+                {isDraggingThis && dragging && (
+                  <g>
+                    <line
+                      x1={dragging.startX}
+                      y1={dragging.startY}
+                      x2={dragging.curX}
+                      y2={dragging.curY}
+                      stroke="#E9D8A6"
+                      strokeWidth="24"
+                      strokeLinecap="round"
+                    />
+                    <line
+                      x1={dragging.startX}
+                      y1={dragging.startY}
+                      x2={dragging.curX}
+                      y2={dragging.curY}
+                      stroke="#582788"
+                      strokeWidth="18"
+                      strokeLinecap="round"
+                    />
+                    <line
+                      x1={dragging.startX}
+                      y1={dragging.startY}
+                      x2={dragging.curX}
+                      y2={dragging.curY}
+                      stroke="#FFFFFF"
+                      strokeWidth="2"
+                      strokeDasharray="6 6"
+                      strokeLinecap="round"
+                    />
+                  </g>
+                )}
+
+                {/* Top button / dot */}
+                <g
+                  onPointerDown={(e) => handleStartDrag(e, pair, 'top')}
+                  className={isConnected ? 'cursor-default' : 'cursor-grab active:cursor-grabbing'}
                 >
-                  {pt.n}
-                </text>
+                  <circle cx={pair.x} cy={pair.topY} r="22" fill="transparent" />
+                  <circle
+                    cx={pair.x}
+                    cy={pair.topY}
+                    r="13"
+                    fill={isWrong ? '#DF4B38' : isConnected ? '#F7BE0D' : '#8B5CF6'}
+                    stroke={isWrong ? '#B91C1C' : isConnected ? '#C68B00' : '#582788'}
+                    strokeWidth="2.8"
+                  />
+                  {isConnected ? (
+                    <path
+                      d={`M${pair.x - 4.5} ${pair.topY} l3 3 l6 -6`}
+                      fill="none"
+                      stroke="#2B0F47"
+                      strokeWidth="2.4"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  ) : (
+                    <circle cx={pair.x} cy={pair.topY} r="4.5" fill="#F7BE0D" opacity={isDraggingThis ? 1 : 0.75} />
+                  )}
+                </g>
+
+                {/* Bottom button / dot */}
+                <g
+                  onPointerDown={(e) => handleStartDrag(e, pair, 'bottom')}
+                  className={isConnected ? 'cursor-default' : 'cursor-grab active:cursor-grabbing'}
+                >
+                  <circle cx={pair.x} cy={pair.bottomY} r="22" fill="transparent" />
+                  <circle
+                    cx={pair.x}
+                    cy={pair.bottomY}
+                    r="13"
+                    fill={isWrong ? '#DF4B38' : isConnected ? '#582788' : '#8B5CF6'}
+                    stroke={isWrong ? '#B91C1C' : isConnected ? '#F7BE0D' : '#582788'}
+                    strokeWidth="2.8"
+                  />
+                  <circle
+                    cx={pair.x}
+                    cy={pair.bottomY}
+                    r="4.5"
+                    fill={isConnected ? '#F7BE0D' : '#FFFFFF'}
+                    opacity="0.9"
+                  />
+                </g>
+
+                {/* Draggable handle puck following pointer */}
+                {isDraggingThis && dragging && (
+                  <g className="pointer-events-none">
+                    <circle
+                      cx={dragging.curX}
+                      cy={dragging.curY}
+                      r="14"
+                      fill="#F7BE0D"
+                      stroke="#2B0F47"
+                      strokeWidth="2.6"
+                    />
+                    <circle cx={dragging.curX} cy={dragging.curY} r="5" fill="#2B0F47" />
+                  </g>
+                )}
               </g>
             );
           })}
@@ -373,7 +562,7 @@ export function DotJoiningPreview() {
       </div>
 
       <p className="text-center text-[0.83rem] text-ink-muted">
-        Points joined: {connected.length} of {DOT_POINTS.length}
+        Pairs joined: {connectedPairs.length} of {DOT_PAIRS.length}
       </p>
     </div>
   );

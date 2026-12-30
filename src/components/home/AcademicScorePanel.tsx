@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowDown, Brain,  RotateCcw, Sparkles } from 'lucide-react';
+import { ArrowDown, Brain,  RotateCcw,  } from 'lucide-react';
 import {
   COGNITIVE_PILLARS,
   academicScoreToStandardPosition,
@@ -74,10 +74,10 @@ export function AcademicScorePanel({ score, onScoreChange }: AcademicScorePanelP
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
               <div className="lg:col-span-6 space-y-3">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-border bg-purple-soft px-3 py-1 text-[0.74rem] font-semibold uppercase tracking-[0.09em] text-purple">
+                  {/* <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-border bg-purple-soft px-3 py-1 text-[0.74rem] font-semibold uppercase tracking-[0.09em] text-purple">
                     <Sparkles className="h-3.5 w-3.5 text-gold-ink" />
                     Parent Score Explorer
-                  </span>
+                  </span> */}
                   {/* <span className="inline-flex items-center gap-1.5 rounded-full border border-gold-border bg-gold-soft px-3 py-1 text-[0.74rem] font-semibold text-gold-ink">
                     <EyeOff className="h-3.5 w-3.5" />
                     Not saved · Live preview only
@@ -150,12 +150,12 @@ export function AcademicScorePanel({ score, onScoreChange }: AcademicScorePanelP
                 />
 
                 {/* Smooth animated score progress indicator */}
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-purple-soft">
+                {/* <div className="h-1.5 w-full overflow-hidden rounded-full bg-purple-soft">
                   <div
                     className="h-full rounded-full bg-linear-to-r from-purple via-[#8A56C4] to-gold transition-[width] duration-500 ease-out"
                     style={{ width: `${safeScore}%` }}
                   />
-                </div>
+                </div> */}
 
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-[0.76rem] font-medium text-ink-muted mr-1">Try score:</span>

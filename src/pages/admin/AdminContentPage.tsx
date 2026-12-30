@@ -28,7 +28,7 @@ export function AdminContentPage() {
     >
       <form onSubmit={handleSave} className="space-y-6">
         {/* Hero */}
-        <section className="rounded-xl border border-border-warm bg-white p-6 space-y-4">
+        <section className="rounded-xl border border-border-warm bg-white p-4 sm:p-6 space-y-4">
           <h2 className="font-display text-[1.05rem] font-semibold text-purple">
             Hero Section
           </h2>
@@ -118,7 +118,7 @@ export function AdminContentPage() {
         </section>
 
         {/* Neuroplasticity */}
-        <section className="rounded-xl border border-border-warm bg-white p-6 space-y-4">
+        <section className="cv-auto rounded-xl border border-border-warm bg-white p-4 sm:p-6 space-y-4">
           <h2 className="font-display text-[1.05rem] font-semibold text-purple">
             Neuroplasticity Spotlight
           </h2>
@@ -140,10 +140,61 @@ export function AdminContentPage() {
               className="w-full rounded-lg border border-[#E0D6EA] px-3.5 py-2 text-[0.9rem]"
             />
           </label>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+            {(draft.neuroPillars ?? []).map((pillar, idx) => (
+              <div key={pillar.step} className="rounded-lg border border-border-warm bg-cream/60 p-3.5 space-y-2">
+                <span className="text-[0.74rem] font-semibold uppercase tracking-wider text-purple">
+                  Pillar {pillar.step}
+                </span>
+                <input
+                  type="text"
+                  aria-label={`Neuro pillar ${pillar.step} title`}
+                  value={pillar.title}
+                  onChange={(e) => {
+                    const next = [...(draft.neuroPillars ?? [])];
+                    next[idx] = { ...pillar, title: e.target.value };
+                    setField('neuroPillars', next);
+                  }}
+                  className="w-full rounded-lg border border-[#E0D6EA] bg-white px-3 py-2.5 text-[0.88rem]"
+                />
+                <textarea
+                  rows={2}
+                  aria-label={`Neuro pillar ${pillar.step} copy`}
+                  value={pillar.copy}
+                  onChange={(e) => {
+                    const next = [...(draft.neuroPillars ?? [])];
+                    next[idx] = { ...pillar, copy: e.target.value };
+                    setField('neuroPillars', next);
+                  }}
+                  className="w-full rounded-lg border border-[#E0D6EA] bg-white px-3 py-2.5 text-[0.84rem]"
+                />
+              </div>
+            ))}
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label className="block space-y-1">
+              <span className="text-[0.82rem] font-medium text-ink-secondary">Neurodevelopment Note</span>
+              <textarea
+                rows={2}
+                value={draft.neuroComparisonLeft}
+                onChange={(e) => setField('neuroComparisonLeft', e.target.value)}
+                className="w-full rounded-lg border border-[#E0D6EA] px-3.5 py-2 text-[0.86rem]"
+              />
+            </label>
+            <label className="block space-y-1">
+              <span className="text-[0.82rem] font-medium text-ink-secondary">Neuroplasticity Note</span>
+              <textarea
+                rows={2}
+                value={draft.neuroComparisonRight}
+                onChange={(e) => setField('neuroComparisonRight', e.target.value)}
+                className="w-full rounded-lg border border-[#E0D6EA] px-3.5 py-2 text-[0.86rem]"
+              />
+            </label>
+          </div>
         </section>
 
         {/* About */}
-        <section className="rounded-xl border border-border-warm bg-white p-6 space-y-4">
+        <section className="cv-auto rounded-xl border border-border-warm bg-white p-4 sm:p-6 space-y-4">
           <h2 className="font-display text-[1.05rem] font-semibold text-purple">
             About Section
           </h2>
@@ -176,7 +227,7 @@ export function AdminContentPage() {
               />
             </label>
             <label className="block space-y-1">
-              <span className="text-[0.82rem] font-medium text-ink-secondary">Vision</span>
+              <span className="text-[0.82rem] font-medium text-ink-secondary">Our Goal / Vision</span>
               <textarea
                 rows={3}
                 value={draft.aboutVision}
@@ -185,10 +236,50 @@ export function AdminContentPage() {
               />
             </label>
           </div>
+          <div className="space-y-2 pt-1">
+            <span className="text-[0.82rem] font-medium text-ink-secondary">About Highlight Pillars (4)</span>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {(draft.aboutPillars ?? []).map((pillar, idx) => (
+                <div key={idx} className="rounded-lg border border-border-warm bg-cream/60 p-3 space-y-2">
+                  <input
+                    type="text"
+                    aria-label={`About pillar ${idx + 1} title`}
+                    value={pillar.label}
+                    onChange={(e) => {
+                      const next = [...(draft.aboutPillars ?? [])];
+                      next[idx] = { ...pillar, label: e.target.value };
+                      setField('aboutPillars', next);
+                    }}
+                    className="w-full rounded-lg border border-[#E0D6EA] bg-white px-3 py-2.5 text-[0.88rem]"
+                  />
+                  <input
+                    type="text"
+                    aria-label={`About pillar ${idx + 1} note`}
+                    value={pillar.note}
+                    onChange={(e) => {
+                      const next = [...(draft.aboutPillars ?? [])];
+                      next[idx] = { ...pillar, note: e.target.value };
+                      setField('aboutPillars', next);
+                    }}
+                    className="w-full rounded-lg border border-[#E0D6EA] bg-white px-3 py-2.5 text-[0.84rem]"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+          <label className="block space-y-1 pt-1">
+            <span className="text-[0.82rem] font-medium text-ink-secondary">Programs Section Heading</span>
+            <input
+              type="text"
+              value={draft.programsHeading}
+              onChange={(e) => setField('programsHeading', e.target.value)}
+              className="w-full rounded-lg border border-[#E0D6EA] px-3.5 py-2 text-[0.9rem]"
+            />
+          </label>
         </section>
 
         {/* Why Choose SharpBrain IQ */}
-        <section className="rounded-xl border border-border-warm bg-white p-6 space-y-4">
+        <section className="cv-auto rounded-xl border border-border-warm bg-white p-4 sm:p-6 space-y-4">
           <h2 className="font-display text-[1.05rem] font-semibold text-purple">
             Why Choose SharpBrain IQ
           </h2>
@@ -225,7 +316,7 @@ export function AdminContentPage() {
                     next[idx] = { ...item, title: e.target.value };
                     setField('whyItems', next);
                   }}
-                  className="w-full rounded-lg border border-[#E0D6EA] bg-white px-3 py-1.5 text-[0.9rem]"
+                  className="w-full rounded-lg border border-[#E0D6EA] bg-white px-3 py-2.5 text-[0.9rem]"
                 />
                 <textarea
                   rows={2}
@@ -236,7 +327,7 @@ export function AdminContentPage() {
                     next[idx] = { ...item, description: e.target.value };
                     setField('whyItems', next);
                   }}
-                  className="w-full rounded-lg border border-[#E0D6EA] bg-white px-3 py-1.5 text-[0.86rem]"
+                  className="w-full rounded-lg border border-[#E0D6EA] bg-white px-3 py-2.5 text-[0.86rem]"
                 />
                 <textarea
                   rows={2}
@@ -247,7 +338,7 @@ export function AdminContentPage() {
                     next[idx] = { ...item, detail: e.target.value };
                     setField('whyItems', next);
                   }}
-                  className="w-full rounded-lg border border-[#E0D6EA] bg-white px-3 py-1.5 text-[0.84rem]"
+                  className="w-full rounded-lg border border-[#E0D6EA] bg-white px-3 py-2.5 text-[0.84rem]"
                 />
               </div>
             ))}
@@ -255,7 +346,7 @@ export function AdminContentPage() {
         </section>
 
         {/* How It Works & Everyday Benefits */}
-        <section className="rounded-xl border border-border-warm bg-white p-6 space-y-4">
+        <section className="cv-auto rounded-xl border border-border-warm bg-white p-4 sm:p-6 space-y-4">
           <h2 className="font-display text-[1.05rem] font-semibold text-purple">
             How It Works &amp; Everyday Benefits
           </h2>
@@ -315,7 +406,7 @@ export function AdminContentPage() {
                     next[idx] = { ...stage, title: e.target.value };
                     setField('howStages', next);
                   }}
-                  className="w-full rounded-lg border border-[#E0D6EA] bg-white px-3 py-1.5 text-[0.88rem]"
+                  className="w-full rounded-lg border border-[#E0D6EA] bg-white px-3 py-2.5 text-[0.88rem]"
                 />
                 <textarea
                   rows={2}
@@ -326,7 +417,7 @@ export function AdminContentPage() {
                     next[idx] = { ...stage, description: e.target.value };
                     setField('howStages', next);
                   }}
-                  className="w-full rounded-lg border border-[#E0D6EA] bg-white px-3 py-1.5 text-[0.84rem]"
+                  className="w-full rounded-lg border border-[#E0D6EA] bg-white px-3 py-2.5 text-[0.84rem]"
                 />
               </div>
             ))}
@@ -351,7 +442,7 @@ export function AdminContentPage() {
         </section>
 
         {/* Trust & CTA */}
-        <section className="rounded-xl border border-border-warm bg-white p-6 space-y-4">
+        <section className="cv-auto rounded-xl border border-border-warm bg-white p-4 sm:p-6 space-y-4">
           <h2 className="font-display text-[1.05rem] font-semibold text-purple">
             Parent Trust &amp; Final Call-to-Action
           </h2>
@@ -373,6 +464,57 @@ export function AdminContentPage() {
               className="w-full rounded-lg border border-[#E0D6EA] px-3.5 py-2 text-[0.9rem]"
             />
           </label>
+          <div className="space-y-2.5 pt-1">
+            <span className="text-[0.82rem] font-medium text-ink-secondary">Parent Trust Principles (5)</span>
+            <div className="space-y-2">
+              {(draft.trustPrinciples ?? []).map((item, idx) => (
+                <div key={idx} className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 rounded-lg border border-border-warm bg-cream/60 p-3">
+                  <input
+                    type="text"
+                    aria-label={`Trust principle ${idx + 1} title`}
+                    value={item.title}
+                    onChange={(e) => {
+                      const next = [...(draft.trustPrinciples ?? [])];
+                      next[idx] = { ...item, title: e.target.value };
+                      setField('trustPrinciples', next);
+                    }}
+                    className="sm:col-span-5 rounded-lg border border-[#E0D6EA] bg-white px-3 py-2.5 text-[0.86rem]"
+                  />
+                  <input
+                    type="text"
+                    aria-label={`Trust principle ${idx + 1} text`}
+                    value={item.text}
+                    onChange={(e) => {
+                      const next = [...(draft.trustPrinciples ?? [])];
+                      next[idx] = { ...item, text: e.target.value };
+                      setField('trustPrinciples', next);
+                    }}
+                    className="sm:col-span-7 rounded-lg border border-[#E0D6EA] bg-white px-3 py-2.5 text-[0.84rem]"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-border-subtle">
+            <label className="block space-y-1">
+              <span className="text-[0.82rem] font-medium text-ink-secondary">Showcase Heading</span>
+              <input
+                type="text"
+                value={draft.showcaseHeading}
+                onChange={(e) => setField('showcaseHeading', e.target.value)}
+                className="w-full rounded-lg border border-[#E0D6EA] px-3.5 py-2 text-[0.9rem]"
+              />
+            </label>
+            <label className="block space-y-1">
+              <span className="text-[0.82rem] font-medium text-ink-secondary">Showcase Description</span>
+              <textarea
+                rows={2}
+                value={draft.showcaseDescription}
+                onChange={(e) => setField('showcaseDescription', e.target.value)}
+                className="w-full rounded-lg border border-[#E0D6EA] px-3.5 py-2 text-[0.86rem]"
+              />
+            </label>
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <label className="block space-y-1">
               <span className="text-[0.82rem] font-medium text-ink-secondary">CTA Heading</span>
@@ -405,7 +547,7 @@ export function AdminContentPage() {
         </section>
 
         {/* Contact & Footer */}
-        <section className="rounded-xl border border-border-warm bg-white p-6 space-y-4">
+        <section className="cv-auto rounded-xl border border-border-warm bg-white p-4 sm:p-6 space-y-4">
           <h2 className="font-display text-[1.05rem] font-semibold text-purple">
             Contact &amp; Footer Information
           </h2>
@@ -459,7 +601,7 @@ export function AdminContentPage() {
         </section>
 
         {/* Social Links */}
-        <section className="rounded-xl border border-border-warm bg-white p-6 space-y-4">
+        <section className="cv-auto rounded-xl border border-border-warm bg-white p-4 sm:p-6 space-y-4">
           <div>
             <h2 className="font-display text-[1.05rem] font-semibold text-purple">
               Social Links (Footer)
@@ -510,6 +652,33 @@ export function AdminContentPage() {
             </label>
           </div>
 
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <label className="block space-y-1">
+              <span className="text-[0.82rem] font-medium text-ink-secondary">
+                Google Play Store URL (SharpBrain App)
+              </span>
+              <input
+                type="url"
+                value={draft.playStoreUrl ?? ''}
+                onChange={(e) => setField('playStoreUrl', e.target.value)}
+                placeholder="https://play.google.com/store/apps/details?id=..."
+                className="w-full rounded-lg border border-[#E0D6EA] px-3.5 py-2.5 text-[0.9rem] focus:border-purple focus:outline-none"
+              />
+            </label>
+            <label className="block space-y-1">
+              <span className="text-[0.82rem] font-medium text-ink-secondary">
+                Apple App Store URL (SharpBrain App)
+              </span>
+              <input
+                type="url"
+                value={draft.appStoreUrl ?? ''}
+                onChange={(e) => setField('appStoreUrl', e.target.value)}
+                placeholder="https://apps.apple.com/app/..."
+                className="w-full rounded-lg border border-[#E0D6EA] px-3.5 py-2.5 text-[0.9rem] focus:border-purple focus:outline-none"
+              />
+            </label>
+          </div>
+
           <div className="pt-3 border-t border-border-subtle space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-[0.84rem] font-semibold text-purple-deep">
@@ -523,7 +692,7 @@ export function AdminContentPage() {
                     { id: `footer-${Date.now()}`, label: '', url: '' },
                   ])
                 }
-                className="inline-flex items-center gap-1.5 rounded-lg border border-purple-border bg-purple-soft px-3 py-1.5 text-[0.8rem] font-semibold text-purple hover:bg-purple hover:text-white transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-purple-border bg-purple-soft px-3.5 py-2 text-[0.82rem] font-semibold text-purple hover:bg-purple hover:text-white transition-colors cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5" />
                 Add Footer Link
@@ -547,7 +716,7 @@ export function AdminContentPage() {
                         next[idx] = { ...link, label: e.target.value };
                         setField('customFooterLinks', next);
                       }}
-                      className="sm:col-span-4 rounded-lg border border-[#E0D6EA] bg-white px-3 py-1.5 text-[0.86rem] focus:border-purple focus:outline-none"
+                      className="sm:col-span-4 rounded-lg border border-[#E0D6EA] bg-white px-3 py-2.5 text-[0.86rem] focus:border-purple focus:outline-none"
                     />
                     <input
                       type="url"
@@ -559,7 +728,7 @@ export function AdminContentPage() {
                         next[idx] = { ...link, url: e.target.value };
                         setField('customFooterLinks', next);
                       }}
-                      className="sm:col-span-7 rounded-lg border border-[#E0D6EA] bg-white px-3 py-1.5 text-[0.86rem] focus:border-purple focus:outline-none"
+                      className="sm:col-span-7 rounded-lg border border-[#E0D6EA] bg-white px-3 py-2.5 text-[0.86rem] focus:border-purple focus:outline-none"
                     />
                     <button
                       type="button"
@@ -581,7 +750,7 @@ export function AdminContentPage() {
           </div>
         </section>
 
-        <div className="flex items-center justify-between gap-4 pt-2">
+        <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 pt-2">
           <div>
             {saved && (
               <span className="inline-flex items-center gap-1.5 text-[0.88rem] font-medium text-[#2D6E4F]">
@@ -592,7 +761,7 @@ export function AdminContentPage() {
           </div>
           <button
             type="submit"
-            className="rounded-lg bg-purple px-6 py-2.5 text-[0.9rem] font-semibold text-white hover:bg-purple-hover transition-colors"
+            className="w-full sm:w-auto rounded-lg bg-purple px-6 py-3 text-[0.9rem] font-semibold text-white hover:bg-purple-hover transition-colors"
           >
             Save Website Content
           </button>

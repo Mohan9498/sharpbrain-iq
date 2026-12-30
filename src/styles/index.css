@@ -319,8 +319,23 @@
   }
 }
 
+@keyframes sb-brain-breathe-mobile {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.88;
+  }
+  50% {
+    transform: translateY(-5px) scale(1.024);
+    opacity: 0.98;
+  }
+}
+
 .animate-brain-breathe {
   animation: sb-brain-breathe 6.5s ease-in-out infinite;
+}
+
+.animate-brain-breathe-mobile {
+  animation: sb-brain-breathe-mobile 6.5s ease-in-out infinite;
 }
 
 .animate-halo-pulse {
@@ -515,6 +530,7 @@
   .animate-float-soft,
   .animate-drawer-in,
   .animate-brain-breathe,
+  .animate-brain-breathe-mobile,
   .animate-halo-pulse,
   .animate-bg-drift,
   .animate-pg-pop,
@@ -543,4 +559,10 @@
   .accordion-panel {
     transition: none !important;
   }
+}
+
+/* Defer layout/paint for off-screen admin form sections */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
 }

@@ -28,6 +28,9 @@ const ProgramDetailPage = lazy(() =>
 const ProgramsPage = lazy(() =>
   import('./pages/public/ProgramsPage').then((m) => ({ default: m.ProgramsPage }))
 );
+const ProductsPage = lazy(() =>
+  import('./pages/public/ProductsPage').then((m) => ({ default: m.ProductsPage }))
+);
 
 // Code-split Admin CMS routes so public visitors only load public pages
 const AdminLoginPage = lazy(() =>
@@ -38,6 +41,9 @@ const AdminOverviewPage = lazy(() =>
 );
 const AdminProgramsPage = lazy(() =>
   import('./pages/admin/AdminProgramsPage').then((m) => ({ default: m.AdminProgramsPage }))
+);
+const AdminProductsPage = lazy(() =>
+  import('./pages/admin/AdminProductsPage').then((m) => ({ default: m.AdminProductsPage }))
 );
 const AdminShowcasePage = lazy(() =>
   import('./pages/admin/AdminShowcasePage').then((m) => ({ default: m.AdminShowcasePage }))
@@ -109,6 +115,14 @@ export function App() {
                   element={
                     <PublicLayout>
                       <ProgramsPage />
+                    </PublicLayout>
+                  }
+                />
+                <Route
+                  path={ENDPOINTS.PRODUCTS}
+                  element={
+                    <PublicLayout>
+                      <ProductsPage />
                     </PublicLayout>
                   }
                 />
@@ -192,6 +206,14 @@ export function App() {
                   element={
                     <RequireAdmin>
                       <AdminProgramsPage />
+                    </RequireAdmin>
+                  }
+                />
+                <Route
+                  path={ENDPOINTS.ADMIN_PRODUCTS}
+                  element={
+                    <RequireAdmin>
+                      <AdminProductsPage />
                     </RequireAdmin>
                   }
                 />

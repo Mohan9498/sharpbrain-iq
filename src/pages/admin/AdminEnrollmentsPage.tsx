@@ -34,7 +34,7 @@ export function AdminEnrollmentsPage() {
               key={tab}
               type="button"
               onClick={() => setFilter(tab)}
-              className={`shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[0.78rem] sm:px-3 sm:text-[0.82rem] font-medium capitalize transition-colors ${
+              className={`shrink-0 whitespace-nowrap rounded-lg px-3 py-2 text-[0.78rem] sm:text-[0.82rem] font-medium capitalize transition-colors ${
                 filter === tab
                   ? 'bg-purple text-white'
                   : 'text-ink-secondary hover:bg-cream-deep'
@@ -86,7 +86,7 @@ export function AdminEnrollmentsPage() {
                       ariaLabel={`Status for ${enr.childFirstName}`}
                       menuAlign="left"
                       className="flex-1 sm:flex-initial sm:min-w-34"
-                      buttonClassName="py-1.5 px-3 text-[0.8rem] rounded-lg"
+                      buttonClassName="py-2.5 px-3 text-[0.82rem] rounded-lg"
                       options={[
                         { value: 'new', label: 'New' },
                         { value: 'contacted', label: 'Contacted' },
@@ -122,7 +122,7 @@ export function AdminEnrollmentsPage() {
                       updateEnrollment(enr.id, { internalNote: e.target.value })
                     }
                     placeholder="Add follow-up or call notes…"
-                    className="w-full rounded-lg border border-border-warm px-3 py-1.5 text-[0.85rem] focus:border-purple focus:outline-none"
+                    className="w-full rounded-lg border border-border-warm px-3 py-2.5 text-[0.85rem] focus:border-purple focus:outline-none"
                   />
                 </label>
               </article>

@@ -4,12 +4,14 @@ import { Link, useLocation } from 'react-router-dom';
 import { useCms } from '../../context/CmsContext';
 import { ENDPOINTS } from '../../router/endpoints';
 import { BrandLogo } from '../common/BrandMark';
+import footerLogoImg from '../../assets/images/footer-logo.png';
+import footerBrainImg from '../../assets/images/footer-brain.png';
 
 const NAV_LINKS = [
   { label: 'Home', to: ENDPOINTS.HOME },
   { label: 'About', to: ENDPOINTS.ABOUT },
   { label: 'Programs', to: ENDPOINTS.PROGRAMS },
-  { label: 'How It Works', to: ENDPOINTS.HOW_IT_WORKS },
+  { label: 'Our Products', to: ENDPOINTS.PRODUCTS },
   { label: 'Benefits', to: ENDPOINTS.BENEFITS },
   { label: 'Contact', to: ENDPOINTS.CONTACT },
 ];
@@ -48,7 +50,7 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col bg-cream text-ink overflow-x-clip">
       <header
-        className={`sticky top-0 z-40 w-full transition-colors duration-200 ${
+        className={`sticky top-0 z-40 w-full ${
           scrolled
             ? 'bg-white/98 backdrop-blur-md border-b border-purple-border shadow-(--shadow-paper)'
             : 'bg-white border-b border-border-subtle'
@@ -167,8 +169,30 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
           <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
             {/* Brand column */}
             <div className="lg:col-span-4 space-y-5">
-              <Link to={ENDPOINTS.HOME} aria-label="SharpBrain IQ home">
-                <BrandLogo variant="light" size="md" transparent />
+              <Link
+                to={ENDPOINTS.HOME}
+                aria-label="SharpBrain IQ home"
+                className="inline-flex items-center gap-2.5"
+              >
+                <img
+                  src={footerBrainImg}
+                  width={160}
+                  height={160}
+                  loading="lazy"
+                  decoding="async"
+                  alt=""
+                  aria-hidden="true"
+                  className="h-11 sm:h-13 w-auto object-contain shrink-0"
+                />
+                <img
+                  src={footerLogoImg}
+                  width={480}
+                  height={160}
+                  loading="lazy"
+                  decoding="async"
+                  alt="SharpBrain IQ"
+                  className="h-12 sm:h-14 w-auto object-contain"
+                />
               </Link>
               <p className="max-w-sm text-[0.92rem] leading-relaxed text-[#CBBCE0]">
                 {store.siteContent.footerDescription}
@@ -216,6 +240,67 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
                   ));
                 })()}
               </div>
+
+              {(() => {
+                const formatStoreUrl = (url?: string) => {
+                  const trimmed = (url ?? '').trim();
+                  if (!trimmed) return '';
+                  return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+                };
+                const playUrl = formatStoreUrl(store.siteContent.playStoreUrl);
+                const appUrl = formatStoreUrl(store.siteContent.appStoreUrl);
+                if (!playUrl && !appUrl) return null;
+
+                return (
+                  <div className="flex flex-wrap items-center gap-2.5 pt-2">
+                    {playUrl && (
+                      <a
+                        href={playUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Get SharpBrain App on Google Play"
+                        className="inline-flex items-center gap-2.5 rounded-xl border border-white/20 bg-[#1B0930] px-3.5 py-2 text-white transition-colors hover:border-gold hover:bg-[#240D3F]"
+                      >
+                        <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" aria-hidden="true">
+                          <path fill="#00D2FF" d="M3.6 2.3C3.3 2.6 3.1 3.1 3.1 3.8v16.4c0 .7.2 1.2.5 1.5l.1.1 9.2-9.2v-.2L3.7 2.2l-.1.1z" />
+                          <path fill="#00F076" d="M16 15.6l-3.1-3.1v-.2L16 9.2l.1.1 3.6 2.1c1 .6 1 1.5 0 2.1l-3.6 2.1H16z" />
+                          <path fill="#FF3A44" d="M16.1 15.5L12.9 12.3 3.6 21.6c.3.4.9.4 1.6 0l10.9-6.1z" />
+                          <path fill="#FFD900" d="M16.1 8.5L5.2 2.4c-.7-.4-1.3-.4-1.6 0l9.3 9.3 3.2-3.2z" />
+                        </svg>
+                        <span className="flex flex-col leading-none text-left">
+                          <span className="text-[0.62rem] uppercase tracking-[0.06em] text-[#D8CAE8]">
+                            Get it on
+                          </span>
+                          <span className="text-[0.86rem] font-semibold tracking-tight text-white">
+                            Google Play
+                          </span>
+                        </span>
+                      </a>
+                    )}
+                    {appUrl && (
+                      <a
+                        href={appUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Download SharpBrain App on the App Store"
+                        className="inline-flex items-center gap-2.5 rounded-xl border border-white/20 bg-[#1B0930] px-3.5 py-2 text-white transition-colors hover:border-gold hover:bg-[#240D3F]"
+                      >
+                        <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 fill-current" aria-hidden="true">
+                          <path d="M16.4 12.7c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.6-1.3-.1-2.5.8-3.1.8-.6 0-1.6-.7-2.7-.7-1.4 0-2.7.8-3.4 2.1-1.5 2.5-.4 6.3 1 8.3.7 1 1.5 2.1 2.6 2.1 1 0 1.4-.7 2.7-.7 1.3 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-2 .8-1.1 1.1-2.2 1.1-2.3-.1 0-2.2-.9-2.2-3.5zM14.3 6.5c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 2-.5 2.5-1.2z" />
+                        </svg>
+                        <span className="flex flex-col leading-none text-left">
+                          <span className="text-[0.62rem] uppercase tracking-[0.06em] text-[#D8CAE8]">
+                            Download on the
+                          </span>
+                          <span className="text-[0.86rem] font-semibold tracking-tight text-white">
+                            App Store
+                          </span>
+                        </span>
+                      </a>
+                    )}
+                  </div>
+                );
+              })()}
             </div>
 
             {/* Quick Navigation */}
@@ -237,6 +322,11 @@ export function PublicLayout({ children }: { children: React.ReactNode }) {
                 <li>
                   <Link to={ENDPOINTS.PROGRAMS} className="inline-block text-[#CBBCE0] hover:text-white hover:translate-x-0.5 transition-all">
                     Programs
+                  </Link>
+                </li>
+                <li>
+                  <Link to={ENDPOINTS.PRODUCTS} className="inline-block text-[#CBBCE0] hover:text-white hover:translate-x-0.5 transition-all">
+                    Our Products
                   </Link>
                 </li>
                 <li>

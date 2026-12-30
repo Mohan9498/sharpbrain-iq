@@ -1,0 +1,13 @@
+# SharpBrain IQ
+
+> Early learning and cognitive development platform for children aged 1.5 to 8 years.
+
+## Key Pages
+- [Home](https://sharpbrainiq.example/)
+- [About SharpBrain IQ](https://sharpbrainiq.example/about)
+- [Cognitive Programs](https://sharpbrainiq.example/programs)
+- [How It Works](https://sharpbrainiq.example/how-it-works)
+- [Everyday Benefits](https://sharpbrainiq.example/benefits)
+- [Interactive Showcase](https://sharpbrainiq.example/showcase)
+- [Contact Us](https://sharpbrainiq.example/contact)
+- [Get Started](https://sharpbrainiq.example/get-started)

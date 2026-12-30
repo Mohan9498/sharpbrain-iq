@@ -51,14 +51,14 @@ export function Reveal({
           setVisible(isIntersecting);
         }
       },
-      { threshold: 0.12, rootMargin: once ? '0px 0px -10px 0px' : '-40px 0px -40px 0px' }
+      { threshold: 0.14, rootMargin: once ? '0px 0px -36px 0px' : '-40px 0px -40px 0px' }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
   }, [once, visible]);
 
-  const effectiveDelay = Math.min(delay, 0.18);
+  const effectiveDelay = Math.min(delay * 1.4, 0.42);
 
   // Subtle masked clip-up reveal matching editorial agency motion
   const hiddenTransform =
@@ -77,7 +77,7 @@ export function Reveal({
         style={{
           opacity: visible ? 1 : 0,
           transform: visible ? 'translate3d(0, 0, 0) scale(1)' : hiddenTransform,
-          transition: `transform 480ms cubic-bezier(0.16, 1, 0.3, 1) ${effectiveDelay}s, opacity 360ms ease ${effectiveDelay}s`,
+          transition: `transform 900ms cubic-bezier(0.16, 1, 0.3, 1) ${effectiveDelay}s, opacity 780ms ease ${effectiveDelay}s`,
           willChange: visible ? 'auto' : 'transform, opacity',
         }}
       >
